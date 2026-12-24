@@ -71,6 +71,12 @@ que c'est le vocabulaire ordinaire du travail bien fait.
 | Charpente | vue commune : qui porte quoi dans la maison |
 | Établi | rendez-vous hebdomadaire de 15 à 20 minutes |
 | Livre d'or | recueil des mercis et des ouvrages communs |
+| Apprenti, passeur (sans majuscule) | celui qui apprend un geste, celui qui le lui montre ; avec la majuscule, ce sont des brevets |
+| Carnet, trousseau | les gestes et les plis d'une personne ; ses clés |
+| Plaque | la marque d'un poste au tableau : à tenir, tenue, en attente |
+| Doublure | la personne qui accompagne un poste tenu sans le brevet |
+| Relève | un poste tenu par un autre, le jour même, à la place de son titulaire |
+| Reprise | l'état d'une clé dont le geste est à refaire une fois « avec » quelqu'un |
 
 **L'enfant voit** son carnet (gestes en cours, plis), son trousseau, les
 postes du jour. **Le parent voit** la même chose pour lui-même, plus sa
@@ -86,8 +92,8 @@ bouton pour donner, ni bouton pour retirer.
 | Geste | 4 quarts : ◔ vu, ◑ fait avec, ◕ fait seul, ● transmis | 96 gestes dans la carte standard (8 métiers × 3 brevets × 4 gestes) ; la famille peut en ajouter |
 | Brevet | 4 gestes au troisième quart + 1 chef-d'œuvre | 24 brevets, dans l'ordre Apprenti, Compagnon, Passeur |
 | Clé | un droit + une tenue | 25 clés au trousseau standard ; jamais retirée, parfois « en reprise » |
-| Poste | charge par jour de présence : 5 min (6 ans), 10 (7–8 ans), 15 (9–10 ans), 20 (11–12 ans) ; adultes : tout le reste, affiché en heures | plafond d'un enfant : 150 % de sa charge |
-| Usage | poste tenu 8 semaines cumulées | quitte le tableau, reste dans la charge |
+| Poste | charge par jour de présence : 5 min (6 ans et moins), 10 (7–8 ans), 15 (9–10 ans), 20 (11 ans et plus) ; adultes : tout le reste, affiché en heures (le total listé à J0, moins les minutes de semaine pleine que les enfants tiennent sans doublure) | plafond d'un enfant : 150 % de sa charge de la semaine, usages compris |
+| Usage | poste tenu 8 semaines cumulées, constaté à l'Établi | quitte le tableau, reste dans la charge |
 | Pli | compteur cumulatif ; « pli pris » à 30 fois | 3 plis en cours au plus ; jamais de remise à zéro |
 | Épaules | nombre de personnes qui détiennent un brevet | Charpente : 16 brevets « porteurs » (Apprenti et Compagnon) ; objectif : chacun sur 2 épaules, 3 dans un foyer d'au moins quatre personnes |
 | Merci | une ligne au Livre d'or | jamais compté |
@@ -102,15 +108,15 @@ Il n'y a **ni points, ni monnaie, ni niveau global** d'une personne.
    qu'il faut. Celui qui montre garde « les mains dans le dos » : il
    parle, il ne reprend pas l'outil.
 3. **Fait seul** : trois fois, à trois jours différents, sans qu'on me
-   dise les étapes. Pour un geste de routine, il faut que le pli soit pris
-   (30 fois).
+   dise les étapes. Pour un geste de routine, le pli pris (30 fois)
+   remplace ces trois fois.
 4. **Transmis** : une personne que j'ai accompagnée atteint son troisième
    quart ; c'est elle qui pose mon quatrième.
 
 L'apprenti pose **lui-même** ses trois premiers quarts ; personne ne
 valide. Deux règles. *Avant le seuil d'âge d'un brevet, on peut regarder
 et faire avec, jamais faire seul.* *On ne transmet qu'à qui le demande*
-(« tu me montres ? ») : l'apprenant choisit son passeur, et l'aîné ne
+(« tu me montres ? ») : l'apprenti choisit son passeur, et l'aîné ne
 « forme » pas le cadet de force.
 
 ### 3.3 Le brevet, le chef-d'œuvre, le témoin
@@ -118,12 +124,16 @@ et faire avec, jamais faire seul.* *On ne transmet qu'à qui le demande*
 - **La demande.** Quand quatre gestes sont au troisième quart, le bouton
   « je me sens prêt » apparaît. Seul l'apprenti l'actionne. Aucun adulte
   ne propose ni ne fixe de date. *L'ouvrage fait foi* : on peut demander
-  un chef-d'œuvre sans avoir rempli son carnet.
+  un chef-d'œuvre sans avoir rempli son carnet, depuis la carte ;
+  « acquis » porte alors les quatre gestes au troisième quart. L'âge et
+  l'ordre des brevets restent exigés.
 - **Le chef-d'œuvre.** Un ouvrage réel, utile à la maison, choisi par
   l'apprenti, fait un jour ordinaire : le dîner du jeudi, pas un dîner
   d'examen. Pas de public, sauf invitation.
 - **Le témoin.** Toute personne qui détient déjà ce brevet, enfant
-  compris ; à défaut, un adulte ; toujours un adulte pour les brevets
+  compris, ou tout adulte, du foyer ou de passage ; à défaut, tout membre
+  d'au moins 9 ans ; pour un brevet attesté par récits, l'une des
+  personnes qui les ont confirmés ; toujours un adulte pour les brevets
   marqués ▲ (feu, lames, produits, sorties, garde d'un plus petit). Il est
   dans les parages, occupé à autre chose : présent, pas surveillant.
 - **L'attestation.** L'apprenti parle le premier : « ce qui a marché, ce
@@ -137,11 +147,12 @@ et faire avec, jamais faire seul.* *On ne transmet qu'à qui le demande*
   dispute. L'attestation se fait par **récit confirmé** : après une
   situation réelle, l'apprenti raconte, la personne concernée confirme.
   Trois récits font un troisième quart.
-- **Passeur.** Il faut en plus deux gestes de niveau Compagnon au moins
-  portés au quatrième quart. Jamais à l'ancienneté.
+- **Passeur.** Il faut en plus deux gestes du même métier, de niveau
+  Compagnon au moins, portés au quatrième quart. Jamais à l'ancienneté.
 - **La remise.** À l'Établi. Le témoin dit une phrase qui commence par
   « j'ai vu que… » ; le breveté nomme qui lui a montré, et décide si on
-  l'annonce aux autres.
+  l'annonce aux autres. Le brevet compte dès le mot « acquis » ; la clé
+  n'est active qu'à la remise.
 
 ### 3.4 Les clés : droits, tenues, reprise
 
@@ -150,9 +161,9 @@ et faire avec, jamais faire seul.* *On ne transmet qu'à qui le demande*
 **Une clé ne se retire pas, mais elle peut passer « en reprise »**, dans
 deux cas : un incident de sécurité (constaté sur-le-champ par un adulte ;
 pour la clé d'un adulte, par tout titulaire de la même clé) ; trois oublis
-de tenue en 14 jours, constatés à l'Établi. La reprise consiste à refaire
-le geste **une fois « avec »** quelqu'un ; la clé redevient active
-aussitôt. La règle vaut pour les adultes. Une clé n'est jamais mise en
+de tenue en 14 jours, notés au jour le jour et comptés à l'Établi. La
+reprise consiste à refaire le geste **une fois « avec »** un titulaire de
+la même clé ou un adulte ; la clé redevient active aussitôt. La règle vaut pour les adultes. Une clé n'est jamais mise en
 reprise pour un motif qui lui est étranger (« tu as tapé ta sœur, donc
 plus de four » est interdit).
 
@@ -184,7 +195,8 @@ placés sur des tâches qui auraient lieu de toute façon. Et **l'Établi**,
 en cinq temps : (1) les mercis, lus à voix haute ; (2) le tour des postes
 — chacun, adultes compris, dit « tenu, pas tenu, ce dont j'ai besoin » ;
 (3) les envies : qui veut apprendre quoi, où placer les moments
-d'atelier ; (4) le choix des postes ; (5) l'ouvrage commun.
+d'atelier ; (4) le choix des postes, pour la semaine qui commence le
+lundi suivant ; (5) l'ouvrage commun.
 
 **La saison** (13 semaines). Un ouvrage commun, un objectif de Charpente
 (par défaut : 3 brevets porteurs de plus sur deux épaules), une revue des
@@ -200,7 +212,10 @@ ajoutent le témoin, la **doublure** (qui accompagne un poste) et le
 **meneur** de l'Établi, à tour de rôle dès 9 ans.
 
 Les adultes entrent par reconnaissance d'acquis : brevets Apprenti et
-Compagnon de ce qu'ils font seuls, jamais de brevet de Passeur. Règle
+Compagnon de ce qu'ils font seuls, jamais de brevet de Passeur. Leurs
+gestes de niveau Passeur sont reconnus, mais le brevet attend les deux
+transmissions ; il est alors remis à l'Établi sans chef-d'œuvre, et c'est
+l'apprenti qui dit la phrase. Règle
 **« aucun adulte sans chantier »** : chacun a en permanence au moins un
 geste en cours dans un métier où il est réellement apprenti. L'adulte
 **gagne** ses brevets de Passeur et une charge affichée qui diminue. Il
@@ -224,8 +239,10 @@ engagement de l'adulte : plus aucun rappel.
 
 #### Contribution au collectif
 Ce sont les **postes**, choisis à l'Établi, le plus jeune d'abord, un par
-tour jusqu'à la charge de chacun. Sans le brevet, on tient le poste **en
-doublure** ; il compte pleinement. Chaque poste a son critère « fait »,
+tour jusqu'à la charge de chacun (un repère, pas une obligation ; le
+plafond est à 150 %). Sans le brevet, on tient le poste **en doublure** ;
+il compte pleinement dans la charge de l'enfant, mais n'allège pas celle
+de l'adulte qui l'accompagne. Chaque poste a son critère « fait »,
 écrit dans la carte.
 
 #### Prosocial
@@ -265,7 +282,8 @@ Livre d'or.
   lit par métier.
 - Chaque enfant a un **métier d'élection**, où il est prioritaire pour les
   moments d'atelier.
-- Phrase produite à la demande : « Léna peut rentrer seule : brevet du Cap
+- Phrase produite à la demande (exemple chez les Lefèvre, une fois le
+  brevet de Léna obtenu) : « Léna peut rentrer seule : brevet du Cap
   Passeur et 11 ans. Tu auras l'âge dans deux ans ; le brevet, tu peux le
   préparer dès maintenant. » (Kowal & Kramer 1997, [[Fratrie et équité]].)
 
@@ -275,8 +293,8 @@ Un poste non tenu passe « en attente », en gris. Une seule phrase est
 prévue : « tu le tiens, tu l'échanges ou tu le laisses en attente ? »
 N'importe qui peut prendre la **relève**. À l'Établi, trois suites :
 garder, échanger, passer en doublure. Une semaine est « tenue » si le
-poste l'a été au moins une fois sur deux ; deux semaines non tenues
-obligent à changer. **On ne perd rien** : ni brevet, ni clé, ni écran. Les
+poste l'a été au moins la moitié des fois prévues (la relève ne compte
+pas) ; deux semaines non tenues de suite obligent à changer. **On ne perd rien** : ni brevet, ni clé, ni écran. Les
 conséquences sont celles de la vie (table non mise : chacun prend son
 assiette).
 
@@ -302,7 +320,7 @@ quotidien.**
    les initiales de ceux qui les portent ; les postes du jour (« ce soir,
    la table compte sur Tom ») ; l'ouvrage commun.
 2. **Mon carnet.** On touche son prénom : gestes en cours, trois gros
-   boutons (« regardé », « fait ensemble », « fait seul »), plis et
+   boutons (« vu », « fait avec », « fait seul »), plis et
    compteurs, bouton « je me sens prêt ».
 3. **La carte.** Les 8 métiers et 24 brevets, identiques pour tous :
    gestes, seuil d'âge et raison, clé et tenue.
@@ -342,10 +360,10 @@ pour les postes, le carnet pour les gestes.
 | Période | Ce qui s'efface | Ce qui tient |
 |---|---|---|
 | Semaines 1 à 4 | rien | Établi hebdomadaire, 2 moments d'atelier, plaques, plis |
-| Semaines 5 à 12 | les premiers plis pris quittent le carnet (vers la semaine 6) ; les premiers postes deviennent des usages (semaine 8) | idem |
-| Mois 4 à 6 | la Maison n'affiche plus que les postes nouveaux ; les quarts ne se saisissent plus qu'à l'Établi | Établi hebdomadaire |
-| Mois 7 à 9 | Établi une semaine sur deux ; moment d'atelier à la demande | carte et trousseau, à l'occasion |
-| Mois 10 à 12 | impression du Livre de la maison (usages, clés, qui peut montrer quoi) ; l'app passe en sommeil | Établi mensuel ; revue des seuils aux anniversaires ; réouverture pour une envie nouvelle |
+| Semaines 5 à 13 | les premiers plis pris quittent le carnet (vers la semaine 6) ; les premiers postes deviennent des usages (semaine 8) | idem |
+| Mois 4 à 6 (semaines 14 à 26) | la Maison n'affiche plus que les postes nouveaux ; les quarts ne se saisissent plus qu'à l'Établi | Établi hebdomadaire |
+| Mois 7 à 9 (semaines 27 à 39) | Établi une semaine sur deux ; moment d'atelier à la demande | carte et trousseau, à l'occasion |
+| Mois 10 à 12 (semaines 40 à 52) | impression du Livre de la maison (usages, clés, qui peut montrer quoi) ; l'app passe en sommeil | Établi mensuel ; revue des seuils aux anniversaires ; réouverture pour une envie nouvelle |
 
 Tout usage peut être **remis au tableau** à l'Établi, sans commentaire.
 
@@ -427,13 +445,13 @@ d'attestation ou de reconnaissance pour le reste.
 | Débarrasser, lancer le lave-vaisselle | 7+ | 10 min × 5 | 50 min (Table A) |
 | Goûter de la maisonnée, mercredi et samedi | 7+ | 15 min × 2 | 30 min (Table A) |
 | Le dîner d'un soir | 9+ | 40 min × 1 | 40 min (Table C ▲) |
-| Menus et liste de courses | 11+ | 20 min × 1 | 20 min (Table P) |
+| Menus et liste de courses | 11+ | 20 min × 1 | 20 min (Table P ▲) |
 | Trier et lancer une machine | 9+ | 10 min × 2 | 20 min (Linge C) |
 | Étendre, plier, distribuer | 7+ | 15 min × 2 | 30 min (Linge A) |
 | Tri et poubelles | 7+ | 5 min × 3 | 15 min (Logis A) |
 | Aspirateur du séjour | 9+ | 15 min × 1 | 15 min (Logis C) |
 | Plantes, poules ou chat | 6+ | 5 min × 7 | 35 min (Atelier A) |
-| Poulailler ou litière | 9+ | 20 min × 1 | 20 min (Atelier C) |
+| Poulailler ou litière | 9+ | 20 min × 1 | 20 min (Atelier C ▲) |
 | Le pain | 10+ | 15 min × 2 | 30 min (clé du pain) |
 | **Routine individuelle** | | | |
 | Routine du matin sans rappel | 7+ | 25 min | pli, 30 fois |
@@ -444,7 +462,7 @@ d'attestation ou de reconnaissance pour le reste.
 | Devoirs commencés seul, à l'heure choisie | 9+ | 20 à 30 min | pli, 30 fois |
 | Sac de sport ou de week-end | 9+ | 10 min | 3 fois seul |
 | **Prosocial** | | | |
-| Montrer un geste à qui le demande | tous | 10 à 20 min | quatrième quart, posé par l'apprenant |
+| Montrer un geste à qui le demande | tous | 10 à 20 min | quatrième quart, posé par l'apprenti |
 | Prendre la relève d'un poste | tous | variable | merci éventuel du titulaire |
 | S'occuper de quelqu'un de malade | 9+ | — | merci éventuel ; jamais compté |
 | Consoler, écouter | 7+ | — | merci éventuel ; jamais compté |
@@ -496,7 +514,7 @@ vient, mange, laisse son assiette. Elle débarrasse en vérifiant le
 cartable. À 21 h 15 elle s'assoit, téléphone en main, jusqu'à minuit. Tom
 n'a rien refusé : on ne lui a rien demandé.
 
-### J0 — un samedi de janvier
+### J0 — un samedi de janvier (le 2 janvier 2027)
 
 Élodie installe l'app sur son téléphone ; Tom reçoit un carnet de seize
 pages qu'elle a imprimé. Trente minutes à la table de la cuisine.
@@ -533,9 +551,10 @@ samedi, l'argent de poche, les week-ends chez papa.
 *Postes de la première semaine.* Tom part chez son père vendredi à 18 h :
 cinq jours de présence, 75 minutes. Il prend la table du dîner (5 min × 4
 soirs = 20), débarrasser et lave-vaisselle (10 min × 4 = 40) et le tri
-(5 min × 3 = 15), en doublure.
+(5 min × 3 = 15), tous trois en doublure avec Élodie, puisqu'il n'a
+encore aucun brevet.
 
-### La première semaine
+### La première semaine (du lundi 4 au dimanche 10 janvier)
 
 **Lundi.** Tom met la table seul — il en était au deuxième quart — et
 coche un premier « seul ». Pour le lave-vaisselle, il regarde Élodie
@@ -565,7 +584,8 @@ l'échanges ou tu le laisses en attente ? — En attente. — Alors je prends
 la relève. » Au dessert, premier Établi, dix-huit minutes. Tour des
 postes : table 4 sur 4, débarras 3 sur 4, tri 2 sur 3, reste vendredi.
 « Ce dont j'ai besoin : pas le lave-vaisselle le jeudi. — Tu l'échanges
-contre quoi ? — Les plantes. » Élodie fait son tour aussi : « Je n'ai pas
+contre quoi ? — Les plantes. » Deux arrosages par semaine : dix minutes
+contre dix. Élodie fait son tour aussi : « Je n'ai pas
 tenu "ne pas refaire derrière", ni lundi ni mardi. » Tom écrit de lui-même
 une ligne au Livre d'or : *Merci maman pour la relève.* Ce soir-là, elle
 fait défiler son téléphone au lit jusqu'à 23 h : pas de coche.
@@ -579,11 +599,12 @@ téléphone dans l'entrée les deux soirs. Dimanche, 18 h : « Papa a changé
 la chambre à air de mon vélo. J'ai tout regardé. » Un geste vu ailleurs
 compte : premier quart de « réparer une crevaison ».
 
-*Bilan.* Tom a tenu 65 minutes sur 75, dix en relève. Un geste au
-troisième quart, trois au deuxième, un au premier. Plis : tenue du
-lendemain 5 sur 30 (dimanche soir compris), matin sans rappel 3 sur 30
-(jeudi, elle a rappelé deux fois les chaussures). Élodie : téléphone 6 sur 30, « ne pas refaire
-derrière » 3 sur 30. Charpente : toujours 0 sur 16.
+*Bilan.* Tom a tenu 65 minutes sur 75, dix en relève. Gestes travaillés
+dans la semaine : un passé au troisième quart, trois au deuxième, un au
+premier. Plis : tenue du lendemain 5 sur 30 (dimanche soir compris),
+matin sans rappel 3 sur 30 (quatre matins d'école, pas de classe le
+mercredi ; jeudi, elle a rappelé deux fois les chaussures). Élodie :
+téléphone 6 sur 30, « ne pas refaire derrière » 3 sur 30. Charpente : toujours 0 sur 16.
 
 ### Le mois 1
 
@@ -639,7 +660,8 @@ fumé. » La clé des feux est rouge. Le dîner du mardi est désormais à lui.
 Tom détient sept brevets : Table (Apprenti, Compagnon), Atelier, Cap
 (semaine 15, après une semaine d'école sans un seul rappel), Logis
 (semaine 16), Écrans (semaine 20), Linge (semaine 23). Élodie a ajouté
-l'Atelier, les Écrans (semaine 18) et l'Entente (semaine 24). Sept brevets
+l'Atelier, les Écrans (semaine 18, Mamie Jo témoin) et l'Entente
+(semaine 24). Sept brevets
 tiennent sur deux épaules : 7 sur 16.
 
 La clé du matin a changé les matins plus que tout le reste : Élodie n'a
@@ -651,8 +673,9 @@ collant trois fois en quatorze jours. « T'avais dit que ça se perdait
 pas ! — Le brevet reste. La clé demande une reprise : une fois avec moi. »
 Faite le soir même, en quatre minutes, en boudant.
 
-Sur le frigo, il reste deux plaques : la machine du samedi, en doublure,
-et l'aspirateur. Tom tient à peu près 1 h 30 par semaine ; la charge
+Sur le frigo, il reste deux plaques, toutes deux en doublure : la machine
+du samedi et l'aspirateur. Tom tient seul 1 h 30 par semaine pleine (la
+table, le tri, le dîner du mardi) ; la charge
 d'Élodie est passée de 11 h à 9 h 30. Le gain de temps est mince. Ce qui a
 changé, c'est qu'elle n'est plus seule à savoir.
 
@@ -678,7 +701,7 @@ casserole. Rien n'est noté nulle part ; le carnet est dans un tiroir.
 
 ## 6. Récit court — chez les Lefèvre
 
-**J0, un dimanche.** La vieille tablette reste dans la cuisine.
+**J0, un dimanche (le 3 janvier 2027).** La vieille tablette reste dans la cuisine.
 Reconnaissance d'acquis en vingt-cinq minutes : Léna a sept brevets (Table
 Apprenti et Compagnon, Linge, Logis, Soin, Cap Apprenti et Compagnon),
 Malo deux (Atelier, Cap), Zoé aucun, mais cinq gestes « faits avec ».
@@ -694,7 +717,8 @@ David taille dans une chute de chêne les clés du trousseau de l'entrée.
 **Une semaine type.** Dimanche 18 h, Établi mené par Malo. La plus jeune
 choisit d'abord. Zoé (5 minutes par jour) : nourrir les poules, 35
 minutes, en doublure avec Malo. Malo (105 minutes) : poules 35, poulailler
-20, table 35, tri 15. Léna (140 minutes) : dîner du mercredi 40, deux
+20, table 35, tri 15 — ces trois derniers en doublure avec un parent, tant
+qu'il n'a pas les brevets. Léna (140 minutes) : dîner du mercredi 40, deux
 machines en doublure avec sa mère 20, étendre et plier 30, débarras cinq
 soirs 50. Le samedi, Aurélie travaille : c'est le « samedi d'atelier » de
 David. Malo scie ses tasseaux ; Zoé regarde et tient la planche — avant le
@@ -934,3 +958,49 @@ devient un examen).
 paient un geste — un droit qui s'achète n'atteste plus rien ; avec
 l'option 1 si les pouvoirs de la fiction doublent les clés réelles.
 L'Établi se confond sans peine avec le rituel de l'option 3.
+
+## 12. Journal des corrections
+
+Audit de cohérence du 24 décembre 2026, mené avec un script de rejeu du
+récit (dates, quarts, plis, postes, Charpente, charge). Aucun choix de
+conception n'a changé : les corrections lèvent des ambiguïtés ou alignent
+un chiffre, un mot ou une date. Le détail des décisions prises pour le
+démonstrateur figure dans [[option-4-dossier]].
+
+| N° | Endroit | Avant | Après | Raison |
+|---|---|---|---|---|
+| 1 | § 2, tableau du vocabulaire | sept termes employés sans être définis | lignes ajoutées : apprenti et passeur (rôles, sans majuscule), carnet et trousseau, plaque, doublure, relève, reprise | chaque terme d'usage doit avoir une définition unique ; « Apprenti » désignait à la fois un brevet et un rôle |
+| 2 | § 3.1, ligne « Poste » | « 5 min (6 ans) … 20 (11–12 ans) ; adultes : tout le reste » ; « plafond d'un enfant : 150 % de sa charge » | « 6 ans et moins », « 11 ans et plus » ; charge adulte = total listé à J0 moins les minutes de semaine pleine tenues par les enfants sans doublure ; plafond sur la charge de la semaine, usages compris | les âges hors tranche n'étaient pas couverts ; la charge d'Élodie (11 h, 9 h 45, 9 h 35, 9 h 30, 9 h 15) ne se recalculait pas sans formule |
+| 3 | § 3.1, ligne « Usage » | « poste tenu 8 semaines cumulées » | « …, constaté à l'Établi » | le récit fait passer les postes en usages à l'Établi de la semaine 8, pas un jour quelconque |
+| 4 | § 3.2, troisième quart | « Pour un geste de routine, il faut que le pli soit pris (30 fois). » | « …le pli pris (30 fois) remplace ces trois fois. » | la phrase laissait croire que les deux conditions se cumulaient |
+| 5 | § 3.2 et § 4.3 | « l'apprenant » | « l'apprenti » | un seul mot pour un seul rôle |
+| 6 | § 3.3, « L'ouvrage fait foi » | « on peut demander un chef-d'œuvre sans avoir rempli son carnet » | ajout : la demande se fait depuis la carte ; « acquis » porte les quatre gestes au troisième quart ; l'âge et l'ordre des brevets restent exigés | l'effet sur le carnet n'était pas dit, et la voie ne devait pas contourner les seuils d'âge |
+| 7 | § 3.3, « Le témoin » | « Toute personne qui détient déjà ce brevet, enfant compris ; à défaut, un adulte » | « …enfant compris, ou tout adulte, du foyer ou de passage ; à défaut, tout membre d'au moins 9 ans ; pour un brevet attesté par récits, l'une des personnes qui les ont confirmés » | le récit fait témoigner Mamie Jo pour un brevet qu'Élodie détient (« à défaut » était donc contredit) ; Élodie, seule adulte du foyer, n'avait aucun témoin possible aux Écrans (semaine 18) ; à l'Entente (semaine 24), c'est Tom, qui a confirmé ses récits |
+| 8 | § 3.3, « Passeur » | « deux gestes de niveau Compagnon au moins » | « deux gestes du même métier, de niveau Compagnon au moins » | sans cette précision, deux transmissions à la Table ouvraient le brevet de Passeur du Linge |
+| 9 | § 3.3, « La remise » | rien sur le moment où le brevet compte | « Le brevet compte dès le mot “acquis” ; la clé n'est active qu'à la remise. » | le récit compte « 3 sur 16 » le mardi, mais accroche la clé le jeudi |
+| 10 | § 3.4, reprise | « trois oublis de tenue en 14 jours, constatés à l'Établi » ; reprise « avec quelqu'un » | oublis « notés au jour le jour et comptés à l'Établi » ; reprise avec « un titulaire de la même clé ou un adulte » | il fallait dire qui note et quand, et qui peut accompagner la reprise (Tom accompagne celle d'Élodie) |
+| 11 | § 3.6, reconnaissance d'acquis | « jamais de brevet de Passeur » à J0, sans suite | ajout : les gestes de niveau Passeur sont reconnus ; le brevet attend les deux transmissions, puis est remis à l'Établi sans chef-d'œuvre, l'apprenti disant la phrase | le récit fait d'Élodie une « Passeuse de la Table » à la semaine 6 sans dire par quelle voie |
+| 12 | § 3.7, le collectif | « un par tour jusqu'à la charge de chacun » ; doublure : « il compte pleinement » | la charge est un repère, le plafond est à 150 % ; la doublure compte pour l'enfant mais n'allège pas l'adulte | à la semaine 2, Tom tient 100 minutes pour une charge de 105 ; la charge d'Élodie reste à 11 h tant que tout est en doublure |
+| 13 | § 3.9, phrase produite | exemple « Léna peut rentrer seule… » donné comme acquis | marqué comme exemple, « une fois le brevet de Léna obtenu » | au § 6, Léna ne détient pas encore le Cap Passeur |
+| 14 | § 3.10 | « au moins une fois sur deux ; deux semaines non tenues obligent à changer » | « au moins la moitié des fois prévues (la relève ne compte pas) ; deux semaines non tenues de suite » | le dénominateur et la notion de suite manquaient |
+| 15 | § 3.13, carnet | boutons « regardé », « fait ensemble », « fait seul » | « vu », « fait avec », « fait seul » | mêmes mots que les quarts du § 3.2 |
+| 16 | § 3.5, l'Établi | « (4) le choix des postes » | « …pour la semaine qui commence le lundi suivant » | l'Établi a lieu le jeudi : l'échange « lave-vaisselle contre plantes » ne peut pas modifier la semaine en cours |
+| 17 | § 3.16, plan d'effacement | « Semaines 5 à 12 », puis des mois sans semaines | « Semaines 5 à 13 » ; mois 4 à 6 = semaines 14 à 26 ; mois 7 à 9 = 27 à 39 ; mois 10 à 12 = 40 à 52 | la semaine 13 n'appartenait à aucune étape ; les étapes suivent maintenant les saisons de treize semaines |
+| 18 | § 4.3, postes | « (Table P) », « (Atelier C) » | « (Table P ▲) », « (Atelier C ▲) » | ces deux brevets exigent un témoin adulte au § 4.1 |
+| 19 | § 5, J0 et première semaine | « un samedi de janvier », sans date | « le 2 janvier 2027 » ; « du lundi 4 au dimanche 10 janvier » | le décompte par semaine exige un calendrier ; les semaines impaires sont celles du week-end chez le père |
+| 20 | § 5, J0, postes | « …et le tri (5 min × 3 = 15), en doublure » | « …tous trois en doublure avec Élodie, puisqu'il n'a encore aucun brevet » | la doublure semblait ne porter que sur le tri |
+| 21 | § 5, Établi du jeudi | l'échange contre les plantes, sans durée | « Deux arrosages par semaine : dix minutes contre dix. » | le catalogue donne 5 min × 7 (35 minutes), ce qui aurait dépassé l'échange ; chez les Garnier, les plantes s'arrosent le lundi et le jeudi |
+| 22 | § 5, bilan de la semaine | « Un geste au troisième quart, trois au deuxième, un au premier. » | « Gestes travaillés dans la semaine : un passé au troisième quart… » | Tom avait déjà six gestes au troisième quart à J0 : le total réel est 7, 3 et 1 |
+| 23 | § 5, bilan de la semaine | « matin sans rappel 3 sur 30 (jeudi, elle a rappelé…) » | ajout : « quatre matins d'école, pas de classe le mercredi » | sans cette précision, cinq matins moins un donnaient 4 sur 30 |
+| 24 | § 5, mois 6 | « les Écrans (semaine 18) » | « (semaine 18, Mamie Jo témoin) » | application de la règle du témoin (n° 7) |
+| 25 | § 5, mois 6 | « la machine du samedi, en doublure, et l'aspirateur. Tom tient à peu près 1 h 30 par semaine » | « deux plaques, toutes deux en doublure… Tom tient seul 1 h 30 par semaine pleine (la table, le tri, le dîner du mardi) » | Tom n'a pas le Logis Compagnon ; 35 + 15 + 40 = 90 minutes expliquent le passage de 11 h à 9 h 30 |
+| 26 | § 6, J0 | « J0, un dimanche. » | « J0, un dimanche (le 3 janvier 2027). » | date commune aux autres options |
+| 27 | § 6, postes de Malo | « poules 35, poulailler 20, table 35, tri 15 » | ajout : les trois derniers en doublure avec un parent | Malo ne détient ni la Table, ni le Logis, ni l'Atelier Compagnon |
+
+Vérifié sans correction : les 24 brevets et 96 gestes de la carte, les
+25 clés, les douze lignes de postes (durée × fréquence), les jours de la
+semaine de toutes les dates du récit, le bilan de la première semaine
+(65 minutes sur 75, dix en relève ; table 4 sur 4, débarras 3 sur 4, tri
+2 sur 3 au jeudi ; plis 5, 3, 6 et 3 sur 30), la Charpente à chaque date
+(0, 1, 2, 3, 7 puis 11 sur 16), les charges des Lefèvre (35, 105 et
+140 minutes) et leur « 5 sur 16 ».

@@ -1,7 +1,7 @@
 ---
 type: index
 projet: FQ — gamification de la vie familiale
-maj: 2026-09-19
+maj: 2026-12-24
 ---
 
 # FQ — index du vault
@@ -13,6 +13,15 @@ concepts, journal.
 ## Cadrage et recherche
 - [[axes-de-recherche]] — 8 axes de recherche, hypothèses de départ, lectures prioritaires ; cadrage validé le 2026-09-19 (7–12 ans, produit, parents joueurs, tablette).
 - [[cadre-theorique]] — 🟡 phase 1 : thèse, 7 principes de conception, grille SDT d'évaluation des mécaniques, tableau des preuves.
+
+## Conception — options de réalisation (🟡 à valider)
+- [[comparatif]] — **à lire en premier** : les cinq options côte à côte, le socle commun sur lequel elles convergent, les six vrais choix, trois pistes de combinaison.
+- [[personas]] — cinq familles fictives et onze situations-tests, banc d'essai commun.
+- [[option-1-equipage]] — fiction partagée et rôles complémentaires (Classcraft transposé) ; récit chez les Morel.
+- [[option-2-monde-commun]] — un lieu vivant bâti ensemble, sans score individuel ; récit chez les Lefèvre.
+- [[option-3-conseil]] — le rituel hebdomadaire et les engagements choisis, jeu minimal ; récit chez les Benali-Rousseau.
+- [[option-4-compagnonnage]] — maîtrise de savoir-faire réels et droits durables ; récit chez les Garnier.
+- [[option-5-comptoir]] — économie de jetons encadrée, à retrait programmé ; récit chez les Petit-Diallo.
 
 ## Lectures
 _(aucune note de lecture pour l'instant — déposer les PDF dans `lectures/` puis ingérer)_
@@ -26,3 +35,4 @@ _(aucune note de lecture pour l'instant — déposer les PDF dans `lectures/` pu
 
 ## Journal
 - [[2026-09-19]]
+- [[2026-12-24]]

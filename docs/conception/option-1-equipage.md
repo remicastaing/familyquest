@@ -17,7 +17,7 @@ tags: [conception, option, ludicisation, rôles, fiction, classcraft, phase-2]
 ## 1. Le pari
 
 **En une phrase.** La famille devient l'équipage d'un voilier d'expédition :
-chacun, parent ou enfant, y tient un poste doté de pouvoirs à effet réel qui
+chacun, parent ou enfant, y tient un rôle doté de pouvoirs à effet réel qui
 ne servent qu'aux autres, et le bateau n'avance que si tous s'y mettent.
 
 **En un paragraphe.** L'Équipage mise d'abord sur la [[Ludicisation]] : selon
@@ -49,17 +49,17 @@ C'est le test direct de **H3** (la fiction compte plus que les points) et de
 
 **Choix : le voilier d'expédition.** Son vocabulaire existe déjà et désigne
 exactement la vie domestique d'un groupe embarqué : cabines, cambuse,
-quart, carré, journal de bord (hypothèse de conception : un mot réel
+quart, carré, livre de bord (hypothèse de conception : un mot réel
 vieillit mieux qu'un mot inventé). Il ne suppose ni magie ni combat : rien
 de l'univers médiéval-fantastique de Classcraft. Et la traversée, avec ses
 escales, épouse le rythme des périodes scolaires. Ni pirates, ni trésor, ni
-mascotte : une goélette, des cartes marines, un journal de bord.
+mascotte : une goélette, des cartes marines, un livre de bord.
 
 **Pourquoi elle tient aux trois âges.** À 7 ans, on voit un bateau avancer
 vers une île parce qu'on a mis le couvert. À 12 ans, on trace la route, on
-écrit des cartes d'événement et l'on peut signaler une brèche quand un
+écrit des cartes Météo et l'on peut signaler une brèche quand un
 parent enfreint le règlement. À 40 ans, on dit « pavillon gris » pour « je
-suis à plat ce soir » sans se sentir déguisé. Le ton est celui d'un carnet
+suis à plat ce soir » sans se sentir déguisé. Le ton est celui d'un livre
 de bord : sobre, un peu pince-sans-rire, jamais de jingle.
 
 ### Lexique
@@ -68,14 +68,18 @@ de bord : sobre, un peu pince-sans-rire, jamais de jingle.
 |---|---|
 | **poste** | les routines personnelles, en trois blocs : matin, retour, soir |
 | **Souffle** | jauge personnelle (0 à 10) remplie par le poste, dépensée en pouvoirs et permissions |
-| **manœuvre** | une tâche faite pour la maison |
+| **manœuvre** | une tâche faite pour la maison ; **de fond** (la même toute la semaine), **du jour** (prise au tableau) ou **orpheline** (laissée par son marin) |
+| **initiative** | une manœuvre en plus, ou un « j'ai vu que… alors j'ai… » ; une par jour, enfants seulement |
 | **quart** | la part quotidienne de chacun : deux manœuvres |
 | **mille** | unité d'avancée du bateau, toujours collective |
+| **étape** | distance entre deux escales, fixée à l'embarquement |
+| **Livre de bord** | le fil de tout ce qui est déclaré ; l'application elle-même |
 | **pouvoir** | action à effet réel attachée à un rôle, au service d'un autre marin |
 | **permission** | petit privilège personnel |
 | **pavillon gris** | droit, une fois par semaine, d'être à plat sans reproche |
 | **coup de sifflet** | un rappel ; un seul par chose et par jour |
 | **brèche** | une règle commune enfreinte ; se referme par une **réparation** |
+| **à la cape** | bateau arrêté tant que trois brèches restent ouvertes |
 | **trêve** | cinq minutes de séparation, demandées pendant une dispute |
 | **fanal** | lanterne allumée le jour où un merci a été écrit |
 | **point du soir** | deux minutes en fin de dîner, Livre de bord ouvert |
@@ -120,35 +124,44 @@ Tri à partir du tableau « Transposition à la famille » de [[Classcraft]].
 Trois unités étanches : aucune ne s'échange contre une autre.
 
 - **Souffle** (personnel). +1 par bloc de poste tenu : 3 blocs en semaine,
-  2 le week-end, soit 19 au plus par semaine. Départ 5, **plafond 10** : ce
-  n'est pas un compte en banque, le plafond oblige à s'en servir.
+  2 le week-end (matin et soir ; le bloc du retour n'est pas dû), soit 19 au
+  plus par semaine. Départ 5, **plafond 10** : ce n'est pas un compte en
+  banque, le plafond oblige à s'en servir, et ce qui le dépasse est perdu.
+  Un marin absent ne peut tenir que le bloc qu'il a prévu pour l'absence
+  (la liaison radio) : +1 au plus par jour.
 - **Milles** (collectifs). 5 par manœuvre, quelle que soit sa taille. Une
   **étape** vaut 8 milles par marin et par jour de présence dans la
-  semaine, arrondi à la dizaine. Jamais affichés par personne.
+  semaine, arrondi à la dizaine la plus proche ; calculée à l'embarquement
+  sur la semaine type (ou la moyenne du cycle de garde), elle ne change
+  plus de la traversée. Jamais affichés par personne.
 - **Fanaux** (collectifs). Un fanal s'allume chaque jour où un merci a été
   écrit : 7 au plus par semaine. Ils n'achètent rien.
 
 ### 3.3 Les rôles
 
 Cinq rôles. Chacun rend **un seul type de service** et possède deux
-pouvoirs, un privilège et un devoir de poste. Règle d'or : **un pouvoir ne
+pouvoirs, un privilège et un devoir. Règle d'or : **un pouvoir ne
 sert jamais son seul porteur.** Qui veut reporter sa manœuvre le demande au
 Barreur ; le Barreur, lui, dépend du Gabier. C'est la raison structurelle
 de s'entraider, et la faiblesse de chaque rôle : il ne peut rien pour
 lui-même.
 
-| Rôle | Service | Pouvoir 1 (coût en Souffle) | Pouvoir 2 | Privilège de poste | Devoir de poste |
+| Rôle | Service | Pouvoir 1 (coût en Souffle) | Pouvoir 2 | Privilège du rôle | Devoir du rôle |
 |---|---|---|---|---|---|
 | **Vigie** | voit et fait voir | *Dernier appel* (1) : un second coup de sifflet, amical, après lequel la chose compte encore | *Bien vu* (3) : double les milles d'une manœuvre faite par un autre aujourd'hui | choisit sa place en premier (table, canapé, banquette) | annonce le programme du jour au petit-déjeuner |
-| **Gabier** | prête ses bras | *Main-forte* (3) : fait la manœuvre d'un marin qui l'accepte ; elle compte pour lui | *Tous sur le pont* (4) : cinq minutes, tous les présents sur un même chantier, +10 milles | réserve en premier sa manœuvre du jour | vérifie le soir que l'entrée est dégagée |
+| **Gabier** | prête ses bras | *Main-forte* (3) : fait la manœuvre d'un marin qui l'accepte ; elle compte pour le marin aidé | *Tous sur le pont* (4) : cinq minutes, tous les présents sur un même chantier, +10 milles | réserve en premier sa manœuvre du jour | vérifie le soir que l'entrée est dégagée |
 | **Coq** | réconforte | *Ration chaude* (2) : prépare une boisson ou un goûter à un marin, qui gagne 2 Souffle | *Table du coq* (4) : change un dîner ordinaire en repas de bord (pique-nique au salon, bougies) | choisit un dîner par semaine dans la liste | annonce le menu, met l'eau et le pain |
 | **Barreur** | donne le tempo | *Changement d'amure* (2) : reporte au lendemain, sans perte, la manœuvre d'un autre | *Veille prolongée* (4) : quinze minutes de plus avant l'extinction des feux pour un autre, vendredi ou samedi | choisit la musique (voiture, petit-déjeuner du samedi) | annonce « départ dans dix minutes » le matin |
-| **Navigateur** | trace la route | *Échange de quarts* (2) : permute les manœuvres de deux marins consentants | *Route libre* (4) : fait retirer la carte Météo de la semaine | prépare les trois propositions d'escale | reporte la position sur la carte au carré |
+| **Navigateur** | trace la route | *Échange de quarts* (2) : permute les manœuvres de deux marins consentants | *Route libre* (4) : fait écarter la carte Météo de la semaine ; le Bosco en tire une autre | prépare les trois propositions d'escale | reporte la position sur la carte au carré |
 
 Le privilège est suspendu les jours où le devoir n'est pas fait.
+*Main-forte* se fait à la mesure du Gabier : si la manœuvre du marin aidé
+dépasse sa taille, il en prend une au tableau, à sa propre taille, qui
+compte à la place.
 
 **Le Bosco** n'est pas un rôle mais une fonction qui tourne chaque lundi, du
-plus jeune au plus âgé. Il ouvre le Livre au point du soir, tire la carte
+plus jeune au plus âgé, sans interruption : vacances, relâche et mouillage
+font passer le tour. Il ouvre le Livre au point du soir, tire la carte
 Météo, préside le carré, tranche en premier ressort, et tient pour la
 semaine le rôle resté vacant.
 
@@ -177,8 +190,11 @@ modèle ([[Apprentissage social]]).
 **Le jour.**
 1. Chacun tient son poste et déclare ses blocs d'un doigt.
 2. Chacun fait son quart : une **manœuvre de fond** (la même toute la
-   semaine, choisie au carré) et une **manœuvre du jour** (prise librement
-   au tableau, premier arrivé premier servi), à sa taille ou au-dessus.
+   semaine, choisie au carré, qui peut être d'une taille en dessous si le
+   carré l'accepte) et une **manœuvre du jour** (prise librement au
+   tableau, premier arrivé premier servi, à sa taille ou au-dessus). Chaque
+   manœuvre ne se fait qu'une fois par jour ; celle de fond d'un marin
+   absent est libre ce jour-là.
 3. Un enfant peut ajouter une **initiative** par jour (+5 milles) : une
    troisième manœuvre, ou n'importe quel « j'ai vu que… alors j'ai… ». Les
    initiatives des adultes ne rapportent pas de milles : sinon les parents
@@ -194,7 +210,7 @@ de voix sur les choix de la semaine.
 
 **L'escale.** Les escales sont des points fixes sur la route. Quand le
 cumul de milles en atteint un, l'escale a lieu le premier soir de week-end
-qui suit, une seule par week-end. Rien n'est jamais remis à zéro.
+(samedi ou dimanche) qui suit, une seule par week-end. Rien n'est jamais remis à zéro.
 
 **La traversée.** Six étapes, sur une période scolaire. À l'embarquement :
 destination, rôles, un **défi de traversée**, un **cap personnel** par
@@ -209,7 +225,7 @@ Une mécanique par type, selon [[Typologie des comportements]].
 
 #### Routine individuelle : le poste
 
-Trois blocs de deux à quatre gestes, composés par chaque marin. Un bloc est
+Trois blocs d'un à quatre gestes, composés par chaque marin. Un bloc est
 tenu si tout est fait à l'heure dite avec un coup de sifflet au plus : +1
 Souffle, déclaré par le marin lui-même. C'est la seule part du système qui
 ressemble à une économie de jetons, et la première qui s'efface. Le récit
@@ -238,11 +254,14 @@ les prépare (ordre du jour, minuteur) et en garde la trace.
 #### Régulation : le Règlement de bord
 
 Quatre à six règles négociées à l'installation, valables pour tous, parents
-compris (liste en 4.5). Une règle enfreinte ouvre une **brèche**,
+compris (liste en 4.5), plus une règle constitutive, toujours en vigueur. Une règle enfreinte ouvre une **brèche**,
 enregistrée **sans nom**, que referme la réparation prévue, faite par celui
 ou ceux qui l'ont ouverte.
-**On ne change le Règlement qu'au carré** : c'est la règle qui tient les
-deux parents ensemble ([[Parentalité soutenant l'autonomie]]).
+**On ne change le Règlement qu'au carré** : c'est la règle constitutive,
+celle qui tient les deux parents ensemble
+([[Parentalité soutenant l'autonomie]]). Quand un parent a levé une règle de
+son propre chef, la brèche se referme par la réparation de cette règle-là,
+et les enfants qui en ont profité ne doivent rien.
 
 ### 3.6 Ce que l'on obtient
 
@@ -290,8 +309,9 @@ sous une seule forme, le **retard partagé**.
 - **Refus** : quatre issues, dans cet ordre — pavillon gris (un par
   semaine), demander un *Changement d'amure*, demander un *Échange* ou une
   *Main-forte*, ou laisser filer. Aucun reproche après un pavillon gris.
-- **Manœuvre bâclée** : celui qui en pâtit dit « à reprendre » ; elle
-  retourne au tableau.
+- **Manœuvre bâclée** : celui qui en pâtit dit « à reprendre », le jour
+  même ; elle retourne au tableau, et ses milles ne comptent qu'une fois
+  refaite.
 - **Fausse déclaration** : les milles indus sont retirés, eux seuls, et
   pendant trois jours les déclarations du marin sont contresignées : la
   « navigation à vue ».
@@ -307,7 +327,9 @@ parent qui ne le supporte pas la débarrasse, sans milles ni commentaire.
 Une carte Météo par semaine, tirée le lundi d'un **paquet de douze cartes
 que chacun peut lire en entier**. Tous les effets sont collectifs ; aucun
 ne retire quoi que ce soit ; la famille écarte les cartes qui lui
-déplaisent.
+déplaisent. Quand une carte dit « un jour » ou « un soir », le Bosco le
+fixe au tirage. Une carte jouée ne revient pas avant la traversée
+suivante ; une carte écartée par *Route libre* retourne au paquet.
 
 ### 3.10 L'arbitrage sans maître du jeu
 
@@ -331,8 +353,8 @@ Chacun déclare pour soi en touchant son portrait : trois boutons pour le
 poste, deux pour le quart. Ni mot de passe, ni validation par un parent :
 le contrôle est la lecture à voix haute du point du soir. **Charge pour un
 adulte : environ 20 secondes de saisie par jour, plus les deux minutes
-partagées du point du soir.** Aucune notification. Trois jours sans
-saisie : le bateau se met seul au mouillage.
+partagées du point du soir.** Aucune notification. Trois jours de
+suite sans point du soir : le bateau se met seul au mouillage.
 
 ### 3.12 Les écrans
 
@@ -378,8 +400,8 @@ séquencement de [[Tension SDT vs behaviorisme]].
 | Période (départ le 4 janvier 2027) | Ce qui change |
 |---|---|
 | Traversée 1, janvier – mi-février | règles complètes |
-| Traversée 2, mars – avril | **postes à la semaine** : plus de saisie quotidienne ; au carré, chacun évalue ses trois blocs (tenu 3, à moitié 2, pas tenu 1 Souffle) |
-| Traversée 3, mai – début juillet | **Souffle fixe** de 6 par semaine ; **une touche par jour** : la journée est jugée ensemble au point du soir (belle 10, moyenne 5, à la cape 0 mille par marin présent) |
+| Traversée 2, mars – avril | **postes à la semaine** : plus de saisie quotidienne des blocs ; au carré, chacun évalue ses trois blocs (tenu 3, à moitié 2, pas tenu 1 Souffle) |
+| Traversée 3, mai – début juillet | **Souffle fixe** de 6 par semaine, versé le lundi, plafond inchangé ; **une touche par jour** : la journée est jugée ensemble au point du soir (belle 10, moyenne 5, en panne 0 mille par marin présent) |
 | Été | grand carénage : aucun jeu |
 | Traversée 4, septembre – octobre | tablette le dimanche seulement ; trois cartes de pouvoir en carton par marin et par semaine ; l'étape est jugée au carré |
 | Traversée 5, novembre – décembre | **navigation sans instruments** : plus de milles ; restent les rôles, les mercis, le carré ; **désarmement** au dernier carré |
@@ -405,6 +427,7 @@ au port. Le désengagement mène à la simplification, pas à la relance.
 | Ses affaires rangées en rentrant (chaussures, veste, sacoche) | **parent** | 2 min |
 | Liaison radio : appel à 19 h 30 quand on est en déplacement | **parent** | 5 min |
 | Ne pas refaire derrière un marin : dire « à reprendre » ou laisser | **parent** | — |
+| « Je ne change pas de cap tout seul » : aucune règle levée sans le carré | **parent** | — |
 
 ### 4.2 Les manœuvres (contribution au collectif) — 5 milles chacune
 
@@ -457,6 +480,10 @@ au port. Le désengagement mène à la simplification, pas à la relance.
 | On frappe avant d'entrer dans une cabine | tous | s'excuser, ressortir, frapper |
 | On ne change le Règlement qu'au carré | **parents** | le dire au point du soir et porter la proposition au carré |
 
+Les quatre premières sont les règles par défaut ; la cinquième est un
+exemple de règle proposée par les enfants ; la dernière est la règle
+constitutive, hors du compte des « quatre à six ».
+
 ### 4.6 Permissions et déblocages
 
 Les dix pouvoirs de rôle et leurs coûts figurent au tableau 3.3.
@@ -478,7 +505,7 @@ Les dix pouvoirs de rôle et leurs coûts figurent au tableau 3.3.
 | Tête-à-tête de 30 min avec le marin de son choix | gratuit, une fois par traversée |
 | Galon du rôle | rôle tenu une traversée entière |
 | Changement de taille | anniversaires de 9 et 11 ans |
-| Brevet d'officier | 11 ans |
+| Brevet d'officier | 11 ans, remis au carré |
 | Jours de relâche | traversée finie en avance |
 
 ### 4.7 Le paquet Météo (douze cartes)
@@ -553,8 +580,8 @@ de marin, 26 × 8 = 208, arrondi à **210 milles** par étape. Six étapes :
 Les rôles. Le dé donne l'ordre : Hugo, Sacha, Claire, Julien. Hugo prend
 Navigateur. Sacha fond en larmes : il voulait Navigateur.
 
-— À la prochaine traversée tu choisis le premier, et Hugo n'aura pas le
-droit de le reprendre, dit Claire en montrant la règle.
+— À la prochaine traversée l'ordre s'inverse : tu choisis avant Hugo, et il
+n'aura pas le droit de le reprendre, dit Claire en montrant la règle.
 — Alors Gabier. C'est lui qui grimpe au mât.
 
 Claire prend Barreur. Julien hérite de Coq.
@@ -579,9 +606,16 @@ répète deux fois la même chose, c'est moi qui ouvre une brèche.
 — Sérieux ? Et n'importe qui peut la signaler ?
 — N'importe qui.
 
-Hugo décroise les bras. Manœuvres de fond : le couvert pour Sacha, le
-lave-vaisselle pour Hugo, le linge pour Claire, la cuisine du soir pour
-Julien. Pour l'escale d'Ouessant, Hugo propose film, crêpes ou tournoi de
+Hugo décroise les bras. Au tableau, les manœuvres par défaut, plus trois
+que Claire ajoute pour les adultes, qui n'en avaient que quatre à leur
+taille : la cuisine remise en ordre après le dîner, le ménage à fond d'une
+pièce, les trajets d'activités. Manœuvres de fond : le couvert pour Sacha,
+le lave-vaisselle pour Hugo (une taille en dessous, le carré l'accepte), le
+linge pour Claire, la cuisine du soir pour Julien. Défi de traversée : vider
+le garage pour y installer une table de ping-pong. Caps personnels : être
+prêt le matin sans coup de sifflet (Sacha), cuisiner le dîner du samedi
+(Hugo), ne plus repasser derrière les enfants (Claire), être rentré pour le
+dîner du vendredi (Julien). Pour l'escale d'Ouessant, Hugo propose film, crêpes ou tournoi de
 console à quatre : tournoi, à l'unanimité. Chacun part avec 5 Souffle.
 
 ### Lundi 4 janvier
@@ -677,6 +711,15 @@ qu'une manœuvre. Hugo aussi. **140 milles.** Pas de fanal ce jeudi.
 
 ### Vendredi 8 janvier
 
+Claire, rentrée d'une journée dure, hisse le pavillon gris.
+
+— Les parents aussi ils ont le droit ?
+— Un par semaine, comme toi.
+
+Julien, Coq, lance une *Ration chaude* : un thé, et c'est lui qui fait les
+pâtes. Deux Souffle en moins pour lui (de 10 à 8), deux en plus pour Claire
+(de 8 à 10). Elle lui écrit un merci.
+
 Au point du soir, Julien se racle la gorge.
 
 — La brèche d'hier, c'est moi. J'ai changé de cap tout seul. Je la répare :
@@ -685,15 +728,7 @@ console en plus le soir où je rentre, si le poste du retour est tenu.
 — Et nous, on doit rendre les minutes ? s'inquiète Sacha.
 — Non. Ce n'est pas vous qui avez ouvert la brèche.
 
-La marque rouge s'efface. Claire, rentrée d'une journée dure, hisse le
-pavillon gris.
-
-— Les parents aussi ils ont le droit ?
-— Un par semaine, comme toi.
-
-Julien, Coq, lance une *Ration chaude* : un thé, et c'est lui qui fait les
-pâtes. Deux Souffle en moins pour lui (de 10 à 8), deux en plus pour Claire
-(de 8 à 10). Elle lui écrit un merci. **180 milles** : trente de Ouessant.
+La marque rouge s'efface. **180 milles** : trente de Ouessant.
 
 ### Samedi 9 janvier : le moment réussi
 
@@ -704,18 +739,37 @@ courses faits, *Le Narval* est à 195.
 
 Quatre Souffle, de 10 à 6. Julien, Hugo et Sacha attaquent le salon cinq
 minutes, minuteur sur la table basse : +10, soit 205. Hugo regarde l'écran
-et prend l'aspirateur sans rien dire. **210. Ouessant.**
+et prend l'aspirateur sans rien dire. **210. Ouessant.** Julien, témoin, lui
+écrit un merci.
 
 Le soir, tournoi à quatre. Julien dépense 4 Souffle pour une *Table du
-coq* : pique-nique devant l'écran. Claire perd tous ses matchs. Hugo
+coq* : pique-nique sur le tapis du salon, manettes posées. Claire perd tous ses matchs. Hugo
 s'achète un *Quart d'heure de rab*. La journée finit à **225 milles**.
 
 ### Dimanche 10 janvier : le premier carré
 
-**255 milles**, quatre fanaux sur sept. Sacha déplace le bateau ; on lit les
-mercis. Point « à voir » : la veille de retour, adoptée à quatre voix —
+**255 milles**, quatre fanaux sur sept. Hugo, Navigateur, reporte la
+position sur la carte ; on lit les mercis. Point « à voir » : la veille de retour, adoptée à quatre voix —
 Claire lève la main la dernière. Puis Sacha passe le sifflet à Hugo, Bosco
 de la semaine 2.
+
+**Tableau de marche de la semaine 1.** Le détail par marin est donné ici
+pour vérification : l'application ne l'affiche jamais.
+
+| Jour | Milles du jour (Sacha, Hugo, Claire, Julien, commun) | Cumul | Souffle en fin de journée (S, H, C, J) | Fanal |
+|---|---|---|---|---|
+| lundi 4 | 15 + 10 + 10 + 10 = 45 | 45 | 8, 3, 8, 7 | oui |
+| mardi 5 | 0 + 15 + 10 + absent = 25 | 70 | 10, 6, 10, 8 | oui |
+| mercredi 6 | 15 + 15 + 10 + absent = 40 | 110 | 10, 9, 7, 9 | non |
+| jeudi 7 | 10 + 5 + 10 + 5 = 30 | 140 | 10, 10, 8, 10 | non |
+| vendredi 8 | 15 + 15 + 0 + 10 = 40 | 180 | 10, 10, 10, 10 | oui |
+| samedi 9 | 10 + 10 + 5 + 10, et 10 de *Tous sur le pont* = 45 | 225 | 8, 7, 10, 8 | oui |
+| dimanche 10 | 10 + 10 + 5 + 5 = 30 | 255 | 10, 9, 10, 10 | non |
+
+Julien, en déplacement mardi et mercredi, n'y tient que sa liaison radio
+(+1 chaque soir). Vendredi, les deux enfants prennent chacun une
+initiative ; samedi, Claire, qui travaille, ne fait que sa manœuvre de
+fond ; dimanche, tout est fait avant le carré.
 
 ### Mois 1
 
@@ -731,9 +785,10 @@ ni le carré ne font de total par personne. Le soir, Julien frappe à la
 cabine d'Hugo et lui propose son tête-à-tête. Hugo vide son sac : cocher
 des cases, « c'est pour les petits » ; et Sacha « se la raconte » depuis
 qu'il lui a fait une *Main-forte* devant tout le monde. Deux décisions
-suivent, dans les règles : Hugo, 11 ans, reçoit son brevet d'officier et
-dessinera la traversée 2 ; et il change de manœuvre de fond — il cuisinera
-le samedi soir. Semaine 4 : 190 milles, cumul 810, escale de
+suivent, dans les règles : Hugo, 11 ans, reçoit enfin son brevet d'officier — il y
+avait droit depuis l'armement, personne n'y avait pensé — et dessinera la
+traversée 2 ; et il change de manœuvre de fond le samedi : ce soir-là, il
+cuisinera. Semaine 4 : 190 milles, cumul 810, escale de
 Cork. Au 31 janvier : trois escales, un week-end en mer, aucune brèche
 ouverte.
 
@@ -744,8 +799,8 @@ pont* (1 255), Hugo prend une manœuvre orpheline : **1 260. Reykjavik.**
 ### Mois 3
 
 Traversée 2, dessinée par Hugo : Reykjavik – Horta, aux Açores, « pour les
-cachalots ». Sacha choisit le premier : Navigateur, enfin. Hugo prend Coq,
-Claire Gabier, Julien Barreur. Les postes passent à la semaine. En semaine
+cachalots ». L'ordre s'inverse : Julien prend Barreur, Claire Gabier,
+et tous deux laissent à Sacha Navigateur, enfin. Hugo prend Coq. Les postes passent à la semaine. En semaine
 10, mi-mars, Julien s'absente trois nuits et Claire travaille de nuit :
 trois jours sans point du soir, mouillage automatique. Au carré, Hugo,
 Bosco, lit la question : lever l'ancre, alléger, ou rester au port ?
@@ -812,7 +867,7 @@ main sur la pile.
 
 — Maman. Ton poste.
 
-Elle repose le tee-shirt et ne prend pas son bouchon. Mercredi, Tom est
+Elle repose le tee-shirt ; dimanche, elle comptera ce bloc « à moitié ». Mercredi, Tom est
 chez Mamie Jo, **pilote du mercredi** : elle ne joue pas, mais elle signe le
 carnet quand Tom a fait ses manœuvres chez elle — éplucher, mettre la
 table — et c'est elle qui lui apprend les pâtes. Jeudi, Élodie rentre
@@ -917,7 +972,7 @@ S'il maintient : « à voir au carré », où le classement d'une manœuvre peut
 ### S3 — Le parent débordé
 
 Les enfants déclarent pour eux-mêmes : rien ne dépend d'une validation. Si
-plus personne ne saisit, mouillage automatique au troisième jour. Écran :
+le point du soir ne se tient plus, mouillage automatique au troisième soir. Écran :
 « *Le Narval* est au mouillage depuis mercredi. Rien n'est perdu. » Reprise
 en une touche, « lever l'ancre », avec un rattrapage facultatif : chacun dit
 de mémoire ses deux derniers jours.
@@ -1091,3 +1146,50 @@ est-elle supportée ? 5. Que reste-t-il trois mois après le désarmement ?
 Avec tout classement, même amical. Avec un Compagnonnage où les droits se
 gagnent par brevets : ici les pouvoirs viennent du rôle, pas du mérite ; les
 deux logiques ne coexistent que si les brevets remplacent les galons.
+
+## 12. Journal des corrections
+
+Audit de cohérence du 24 décembre 2026. Les chiffres du récit ont été
+recalculés par script à partir des règles ; tous étaient justes (étape de
+210 milles, cumuls de 45 à 255 en semaine 1, 620, 810, 1 260, Souffle jour
+par jour) et les dates tombent sur les bons jours. Les retouches ci-dessous
+portent sur le vocabulaire, les règles manquantes ou ambiguës et quelques
+détails du récit ; aucun choix de conception n'a été modifié. Les décisions
+prises pour le démonstrateur sont dans
+[[option-1-dossier]].
+
+| N° | Endroit | Avant | Après | Raison |
+|---|---|---|---|---|
+| 1 | §1 | « y tient un poste doté de pouvoirs » | « un rôle doté de pouvoirs » | « poste » désigne la routine ; un seul nom par objet |
+| 2 | §2 | « journal de bord » (deux fois), « carnet de bord », « cartes d'événement » | « livre de bord », « cartes Météo » | un seul nom par objet |
+| 3 | §2, lexique | manœuvre sans ses variantes ; « initiative », « étape », « Livre de bord », « à la cape » absents | variantes de fond, du jour, orpheline ; quatre entrées ajoutées | termes employés dans les règles sans être définis |
+| 4 | §3.2, Souffle | « deux le week-end » | précise : matin et soir, le bloc du retour n'est pas dû | le compte de 19 par semaine en dépend |
+| 5 | §3.2, Souffle | rien sur le dépassement du plafond ni sur le marin absent | l'excédent est perdu ; l'absent ne tient que son bloc d'absence, +1 par jour | règle manquante ; Julien gagne 1 Souffle le mardi et le mercredi |
+| 6 | §3.2, milles | « arrondi à la dizaine » | « à la dizaine la plus proche », calculée à l'embarquement, fixe pour la traversée | 31,5 jours × 8 = 252 → 250 : l'arrondi devait être dit |
+| 7 | §3.3 | « un privilège et un devoir de poste » ; colonnes « de poste » | « un privilège et un devoir » ; colonnes « du rôle » | même confusion poste / rôle |
+| 8 | §3.3, *Main-forte* | « elle compte pour lui » | « pour le marin aidé » | pronom ambigu |
+| 9 | §3.3, *Main-forte* | — | « à la mesure du Gabier » : si la manœuvre dépasse sa taille, il en prend une à sa taille, qui compte à la place | un Gabier de 8 ans ne peut pas faire une manœuvre XL (Garnier, Morel) |
+| 10 | §3.3, *Route libre* | « fait retirer la carte » | « fait écarter la carte ; le Bosco en tire une autre » | « retirer » se lisait « tirer à nouveau » ou « enlever » ; le récit fait retirer |
+| 11 | §3.3, Bosco | rotation sans précision | « sans interruption : vacances, relâche et mouillage font passer le tour » | seule lecture qui donne Claire en semaine 3 et Hugo en semaine 10 |
+| 12 | §3.4, quart | manœuvre de fond « à sa taille ou au-dessus » pour tout | la manœuvre de fond peut être d'une taille en dessous si le carré l'accepte ; une manœuvre par jour ; celle d'un absent est libre | Hugo (L) a le lave-vaisselle (M), Tom (M) le couvert (S) ; Hugo prend le couvert de Julien absent |
+| 13 | §3.4, escale | « le premier soir de week-end » | ajoute « (samedi ou dimanche) » | le vendredi soir n'est pas compté |
+| 14 | §3.5, routine | « trois blocs de deux à quatre gestes » | « d'un à quatre gestes » | les blocs des parents n'ont qu'un geste (4.1) |
+| 15 | §3.5, régulation | quatre à six règles | « plus une règle constitutive, toujours en vigueur » | 4.5 en liste six, dont « on ne change le Règlement qu'au carré » |
+| 16 | §3.5, régulation | rien sur la brèche née d'une règle levée par un parent | elle se referme par la réparation de la règle constitutive ; les enfants ne doivent rien | le jeudi du récit : qui répare la brèche de la console ? |
+| 17 | §3.8 | « à reprendre » sans délai ni effet | le jour même ; les milles ne comptent qu'une fois la manœuvre refaite | règle ambiguë ; le mercredi du récit |
+| 18 | §3.9 | — | le Bosco fixe le jour d'une carte « un jour » ou « un soir » ; carte jouée : pas avant la traversée suivante ; carte écartée : retour au paquet | règles manquantes (Calme plat « mardi soir ») |
+| 19 | §3.11 et S3 | « trois jours sans saisie » ; « si plus personne ne saisit… au troisième jour » | « trois jours de suite sans point du soir » ; « … au troisième soir » | deux déclencheurs différents pour le même mouillage |
+| 20 | §3.15, traversée 2 | « plus de saisie quotidienne » | « plus de saisie quotidienne des blocs » | les manœuvres se déclarent encore |
+| 21 | §3.15, traversée 3 | « Souffle fixe de 6 par semaine » ; verdict « à la cape 0 » | « versé le lundi, plafond inchangé » ; « en panne 0 » | « à la cape » désigne déjà l'arrêt à trois brèches |
+| 22 | §4.1 | pas de poste « ne pas changer de cap » | ligne ajoutée pour un parent | c'est le poste que Julien ne tient pas le jeudi |
+| 23 | §4.5 | six règles sans statut | note : quatre par défaut, une des enfants, une constitutive hors compte | accord avec « quatre à six » |
+| 24 | §4.6 | « Brevet d'officier : 11 ans » | « 11 ans, remis au carré » | Hugo a 11 ans à J0 et ne le reçoit qu'en semaine 3 |
+| 25 | §5, J0 | « À la prochaine traversée tu choisis le premier, et Hugo n'aura pas le droit de le reprendre » | « À la prochaine traversée l'ordre s'inverse : tu choisis avant Hugo, et il n'aura pas le droit de le reprendre » | l'ordre inversé met Julien premier, pas Sacha |
+| 26 | §5, J0 | tableau, défi et caps non nommés | trois manœuvres XL ajoutées par Claire ; lave-vaisselle d'Hugo « une taille en dessous » ; défi (garage) ; quatre caps personnels | deux adultes n'avaient que quatre manœuvres à leur taille ; éléments de règle absents du récit |
+| 27 | §5, vendredi 8 | réparation au point du soir racontée avant le pavillon gris de la fin d'après-midi | paragraphes remis dans l'ordre du jour | chronologie ; le Souffle se suit ainsi : 8 → 10 pour Claire avant les blocs |
+| 28 | §5, samedi 9 | quatre fanaux annoncés le dimanche, trois mercis racontés | « Julien, témoin, lui écrit un merci » | le quatrième fanal manquait |
+| 29 | §5, samedi 9 | « pique-nique devant l'écran » | « sur le tapis du salon, manettes posées » | contredit la règle « pas d'écran à table » |
+| 30 | §5, dimanche 10 | « Sacha déplace le bateau » | « Hugo, Navigateur, reporte la position » ; tableau de marche de la semaine ajouté | c'est le devoir du Navigateur ; le tableau rend les chiffres vérifiables |
+| 31 | §5, mois 1 | « reçoit son brevet d'officier » ; « il change de manœuvre de fond — il cuisinera le samedi soir » | « reçoit enfin son brevet… il y avait droit depuis l'armement, personne n'y avait pensé » ; « il change de manœuvre de fond le samedi : ce soir-là, il cuisinera » | accord avec 4.6 ; la manœuvre de fond ne change que le samedi (le lave-vaisselle reste la sienne en semaine) |
+| 32 | §5, mois 3 | « Sacha choisit le premier : Navigateur. Hugo prend Coq, Claire Gabier, Julien Barreur » | « L'ordre s'inverse : Julien prend Barreur, Claire Gabier, et tous deux laissent à Sacha Navigateur. Hugo prend Coq » | même contradiction qu'au n° 25 ; la répartition finale est inchangée |
+| 33 | §6, Garnier | Élodie « ne prend pas son bouchon » | « dimanche, elle comptera ce bloc “à moitié” » | les Garnier cotent les postes à la semaine dès le départ |

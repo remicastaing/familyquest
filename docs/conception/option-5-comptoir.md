@@ -62,6 +62,7 @@ n'offre aucun « second niveau d'interprétation » ([[Ludicisation]], Sanchez
 | **Étal** | catalogue de ce que l'on obtient (personnel, du soir, commun) |
 | **Réglage** | rythme de paiement : pas à pas, par bloc, à la semaine |
 | **Escalier, palier** | plan de retrait d'une routine, et l'étape où elle en est |
+| **Relais** | deux sens, toujours précisés : le *relais de ligne* (faire la ligne d'un autre à sa demande, § 3.6) et le *palier Relais* (palier 4 de l'Escalier, § 3.18) |
 | **Acquis, droit acquis** | routine sortie du comptoir ; liberté permanente qui la remplace |
 | **Marché du dimanche** | réunion hebdomadaire de 15 à 20 minutes |
 | **Caissier, Témoin** | rôles tournants : tenir le registre ; contresigner les adultes |
@@ -92,12 +93,18 @@ chose, sa propre colonne comprise, plus le Journal et le Miroir des adultes (§
 - **Part de briques.** Une brique par année d'âge et par semaine de présence
   (8 ans : 8 briques, soit 40 minutes ; 12 ans : 12 briques, une heure).
   Adultes : 24 briques déclarées par convention ; le reste de leur travail
-  est hors comptoir et l'écran Règles le dit.
+  est hors comptoir et l'écran Règles le dit. Le plafond de 150 % s'arrondit
+  à l'entier inférieur (10 ans : 15 ; 11 ans : 16). Une semaine incomplète
+  réduit la part au prorata des jours de présence, arrondie à l'entier
+  supérieur (cinq jours sur sept pour un adulte : 18).
 - **Minutes des adultes.** 30 minutes d'écran personnel entre 18 h et 21 h
   les jours où des enfants sont là. Un écran regardé ensemble ne compte pour
   personne.
 - **Rien n'expire, rien ne rapporte d'intérêt.** Les galets non dépensés
-  s'éteignent seulement à la sortie du comptoir.
+  s'éteignent seulement à la sortie du comptoir. Deux précisions : le
+  plafond de la bourse se constate au Marché (ce qui dépasse 60 après les
+  échanges s'éteint) ; les Minutes sont un budget du jour, dont seul le
+  report de 30 passe au week-end.
 
 ### 3.2 Pourquoi rien ne se convertit
 
@@ -192,7 +199,8 @@ compte cinq à huit lignes, dont au moins deux privilèges et deux temps à deux
 aucun. Le produit n'a **pas de champ en euros** et n'affiche jamais de taux.
 L'argent de poche, s'il existe, est versé à date fixe, sans condition, hors
 comptoir : le produit propose à l'installation un « gel » (la moyenne des
-trois derniers mois devient un forfait). Une famille peut créer une **ligne
+trois derniers mois devient un forfait ; le montant se fixe entre adultes,
+l'app n'enregistre que l'engagement). Une famille peut créer une **ligne
 maison** de type objet : une seule par étal, au prix plafond de 60 galets,
 avec un avertissement affiché une fois. Ce que le produit ne peut pas
 empêcher : un parent qui écrit « 5 € » dans le nom d'une ligne, ou qui paie de
@@ -237,7 +245,9 @@ adultes.
 
 **Le ratio.** Le comptoir compte pour chaque personne les inscriptions
 positives (galets, lignes de briques, mercis reçus) et négatives (rappels,
-débits de Minutes). Cible : **au moins 8 pour 1**. En dessous de 5 pour 1 sur
+débits de Minutes) : un galet, une ligne faite, un merci, un rappel, un jour
+débité comptent chacun pour une inscription. Le ratio se lit à la clôture de
+la semaine. Cible : **au moins 8 pour 1**. En dessous de 5 pour 1 sur
 une semaine, l'écran Règles propose d'alléger la routine (une étape de moins,
 une heure de fin plus tardive), jamais d'augmenter le prix.
 
@@ -345,7 +355,7 @@ tablette.
 | Minutes | âge × 5 ; adultes 30 entre 18 h et 21 h |
 | Étals | 5 lignes par personne, choisies avec elle ; étal commun de 7 lignes |
 | Règles de maison | 5 au plus |
-| Fermeture | installation + 12 mois |
+| Fermeture | installation + 12 mois (le 52ᵉ dimanche) |
 
 Avant l'installation, une **semaine de relevé** (palier 0) : on compte sans
 payer ni commenter combien de fois chaque routine est faite sans rappel.
@@ -378,9 +388,12 @@ commence en S3 ; « à la semaine », en S6.
   palier 1, blocs sans rappel au palier 2, quatre jours sur cinq aux
   paliers 3 et 4).
 - **Rester** : entre 50 % et 80 %.
+- Les critères se calculent **par routine** ; le passage se constate au
+  Marché qui clôt la semaine et vaut dès le lundi suivant.
 - **Si le comportement s'effondre** (moins de 50 % sur une semaine) : on
   redescend d'**un** palier pour deux semaines, la bourse intacte, puis on
-  remonte par un **demi-palier** (le bloc coupé en deux moitiés de 2 galets).
+  remonte par un **demi-palier** (le bloc coupé en deux moitiés de 2 galets),
+  tenu deux semaines de présence à 80 % avant de retrouver le palier entier.
   Deux retours au plus par routine ; au troisième, le Marché **redéfinit** la
   routine (moins d'étapes, autre horaire) au lieu de la repayer. On ne monte
   jamais le prix.
@@ -486,7 +499,7 @@ G = galets, B = briques.
 | Adulte — Choisir le programme du dimanche après-midi | personnel | 20 G |
 | Adulte — Grasse matinée du dimanche jusqu'à 9 h 30 | personnel | 25 G |
 | Crêpes du dimanche soir | commun | 25 B |
-| Soirée film et pop-corn | commun | 40 B |
+| Soirée à la maison au choix : film et pop-corn, match, tournoi de console | commun | 40 B |
 | Soirée jeux, coucher + 30 min pour tous | commun | 50 B |
 | Pique-nique et vélo | commun | 80 B |
 | Piscine | commun | 120 B |
@@ -507,7 +520,7 @@ somme d'argent, 1 temps pour soi (adulte).
 | 5 | Agenda vu seulement sur demande de l'enfant | Travail | 11–12 |
 | 6 | Aller seul à la boulangerie | Matin ou Soir | 8–10 |
 | 7 | Heure d'extinction décidée par soi le vendredi et le samedi | Soir ou Départ | 10–12 |
-| 8 | Gérer seul ses Minutes, sans sablier | routine d'écran | 11–12 |
+| 8 | Gérer seul ses Minutes, sans sablier | régulation : budget d'écran tenu, téléphone au panier (§ 4.1) | 11–12 |
 | 9 | Organiser seul sa chambre : plus de contrôle du samedi | Chambre | 9–12 |
 | 10 | Adulte — Une soirée libre par mois, garantie par l'autre adulte | toute routine | adulte |
 
@@ -656,8 +669,10 @@ Karim commence : « Ce que je n'ai pas tenu : mon dos, trois jours sur cinq,
 et douze minutes vendredi. » Grande Caisse : 82 briques pour un objectif de
 78 briques. Vote : crêpes ce soir (25). Reste 57 ; on vise la piscine (120).
 Ilyès échange 20 galets contre une partie de console avec son père ;
-bourse : 12. Ratio d'Emma : 42 inscriptions positives pour 5 rappels, soit
-8,4 pour 1.
+bourse : 12. Aux paliers, une seule descente : le Dos de Karim, tenu deux
+jours sur cinq, donc sous 50 %, repasse au pas à pas pour deux semaines — la
+règle vaut pour les adultes. Ratio d'Emma : 42 inscriptions positives
+(34 galets, 7 lignes, 1 merci) pour 5 rappels, soit 8,4 pour 1.
 
 Jules attaque : « Emma a des galets même quand elle finit pas. Moi c'est le
 jour entier ou rien. » Sophie ouvre la fiche : « Pas à pas paie l'étape, parce
@@ -674,16 +689,18 @@ soirée « kebab maison et match » (40), reste 27. Ilyès gagne 34 galets ;
 bourse : 46.
 
 **Le lundi de reprise (18 janvier).** Emma revient de chez son père, où rien
-de tout cela n'existe. La semaine est dure : 27 sur 40 (67,5 %) ; même sans le
-jour de reprise, elle reste sous 80 %. Palier 1 maintenu. La Grande Caisse
-reçoit 80 briques : 137, de quoi payer la piscine du samedi (120) ; reste 17.
+de tout cela n'existe. La semaine est dure : 27 étapes sur 40 (67,5 % ;
+13 sur 20 le matin, 14 le soir) ; même sans le jour de reprise, chaque routine
+reste sous 80 % (12 sur 16). Palier 1 maintenu. La Grande Caisse reçoit
+80 briques : 137, de quoi payer la piscine (120), fixée au samedi 6 février,
+prochaine semaine à cinq ; reste 17.
 
 **Première monnaie de singe.** Un matin, Emma, devant la porte : « Je mets pas
 mon manteau si j'ai pas un galet. » Sophie : « Le manteau n'est pas au
 comptoir. Il fait deux degrés. » Emma met son manteau en pleurant. C'est le
 coût attendu de l'option ; il se présente dès la troisième semaine.
 
-**Karim et le Journal.** Fin janvier, Jules lance : « De toute façon tu
+**Karim et le Journal.** Le lundi 1ᵉʳ février, à son retour, Jules lance : « De toute façon tu
 préfères Ilyès, tu lui passes tout. » Karim ouvre le Journal : en quatre
 semaines il a donné 9 rappels à Ilyès, 6 à Emma, 0 à Jules, et validé les
 mêmes lignes au même prix pour les trois. Jules regarde, puis : « Ouais. Parce
@@ -696,13 +713,15 @@ d'arbitraire ; il ne lui donne pas une place. Ce soir-là, il n'a rien d'autre
 Ilyès a tenu ses matins à 80 %, 100 %, 80 % : palier 3 fin janvier, relais
 mi-février, **acquis le 14 mars**. Droit choisi : « plus personne n'entre dans
 ma chambre le matin » — pour celui dont la maison est envahie un lundi sur
-deux, c'est le bon. Il prend une nouvelle routine cible, le sac de foot.
+deux, c'est le bon. Il prend une nouvelle routine cible, le Sac de sport (son
+sac de foot).
 
-**La crise.** En février, Emma tient 33 puis 34 étapes sur 40 : début mars,
+**La crise.** En février, Emma tient 33 puis 34 étapes sur 40, les deux
+routines au-dessus de 80 % : début mars,
 elle passe « par bloc » — quatre gestes à l'heure ou rien. Le Soir tient
 (quatre blocs sur cinq). Le Matin s'effondre : un bloc sur cinq. Le jeudi, à
-8 h 06, elle renverse son bocal vide : « J'ai zéro ! J'y arrive pas ! Avant
-j'en avais trois ! » Sophie, au Point des adultes : « On l'a fait monter trop
+8 h 06, elle renverse son bocal — pas un galet du matin depuis lundi : « J'ai
+zéro ! J'y arrive pas ! Avant j'en avais trois ! » Sophie, au Point des adultes : « On l'a fait monter trop
 vite. » Au Marché, la règle s'applique : moins de 50 %, retour d'un palier
 pour deux semaines, **pour le Matin seulement**. « Un palier de moins. Ta
 bourse ne bouge pas. — Je suis rétrogradée ? — Le Matin redescend. Le Soir, tu
@@ -769,12 +788,14 @@ la décaler, ou demander un relais. » Il ne la fait pas ; sa part finira à
 à cinq briques. — Une brique, c'est cinq minutes. Pour tout le monde. » Jeudi,
 Julien rentre de déplacement et lance une soirée console : première **levée**
 du mois, déclarée, visible. Samedi, la deuxième. Le jeudi suivant, la
-troisième s'inscrit « hors quota ». Le dimanche, la Caisse affiche 164 briques
+troisième s'inscrit « hors quota ». Le dimanche de cette troisième semaine, la
+Caisse affiche 164 briques
 en trois semaines ; ils en dépensent 40 pour un tournoi de console à quatre,
 hors Minutes — le seul moment de la semaine où les frères sont dans le même
 camp, contre leurs parents.
 
-Au Point des adultes, le Miroir montre : Claire, 14 rappels ; Julien, 1 ;
+Au Point des adultes du dimanche suivant, le Miroir montre : Claire,
+14 rappels ; Julien, 1 ;
 levées : 0 contre 3. Julien : « Je suis le méchant du tableau, quoi. — Non. Tu
 es le seul à qui ils ne demandent jamais combien. » Ce que le Miroir ne montre
 pas : la pièce de 2 € glissée à Hugo pour qu'il laisse la manette à son frère.
@@ -935,7 +956,8 @@ tienne au-delà — c'est exactement ce que H1 ([[axes-de-recherche]]) conteste.
 | Fading | **+1** sur le papier, **0** tant que non éprouvé | Retrait par routine, critères chiffrés, règle d'effondrement, fermeture datée. Rien ne garantit ce qui reste. |
 | Rôle du parent | **0** | Joueur, banque à personne, Témoin. Mais avec un enfant « pas à pas », l'adulte demeure celui devant qui l'on gagne. |
 
-Total : +3. Aucun −1 pour l'option prise entière ; un −1 local sur les Galets,
+Total : +3, le Fading compté 0 tant qu'il n'est pas éprouvé (+4 sur le
+papier). Aucun −1 pour l'option prise entière ; un −1 local sur les Galets,
 que la règle éliminatoire de [[cadre-theorique]] condamnerait si l'on jugeait
 mécanique par mécanique.
 
@@ -1032,3 +1054,37 @@ vocabulaire de registre dissout la fiction ; il faudrait rebaptiser les
 unités. Avec le Conseil : compatible si le Comptoir n'est qu'un outil
 temporaire que le Conseil ouvre et ferme pour une routine donnée — c'est sans
 doute sa forme la plus défendable.
+
+## 12. Journal des corrections
+
+Audit de cohérence du 2026-12-24 : tous les chiffres des sections 5 et 6 ont
+été recalculés par script à partir des règles de la section 3 (bourses jour
+par jour, relevés, Caisses, pourcentages, ratio, dates et jours de la
+semaine). Les totaux de la première semaine étaient justes ; les retouches
+ci-dessous réparent des incohérences de calendrier ou de catalogue et lèvent
+des ambiguïtés, sans changer aucun choix de conception. Les décisions de
+détail sont dans [[option-5-dossier]] (section 2).
+
+| Endroit | Avant | Après | Raison |
+|---|---|---|---|
+| § 2, vocabulaire | « relais » employé sans distinction | ligne « Relais » : *relais de ligne* et *palier Relais* | un même mot désignait deux objets |
+| § 3.1, part de briques | plafond de 150 % sans arrondi ; aucun prorata | arrondi à l'entier inférieur ; part au prorata des jours de présence, arrondie au supérieur | 150 % d'une part impaire ; les 18 briques de Julien (§ 6) |
+| § 3.1, « rien n'expire » | plafond de la bourse et Minutes non précisés | plafond constaté au Marché ; Minutes : budget du jour, report de 30 | la bourse d'Ilyès dépasse 60 en semaine 3 ; les Minutes non utilisées ne s'accumulent pas |
+| § 3.7, gel | « la moyenne des trois derniers mois devient un forfait » | ajout : le montant se fixe entre adultes, l'app n'enregistre que l'engagement | contredisait « pas de champ en euros » |
+| § 3.9, ratio | unité de compte implicite | un galet, une ligne, un merci, un rappel, un jour débité = une inscription ; lu à la clôture de la semaine | seule lecture qui donne 42 pour 5 |
+| § 3.17, fermeture | « installation + 12 mois » | ajout : « le 52ᵉ dimanche » | le 2 janvier 2028 est J0 + 52 semaines, non + 12 mois de date à date |
+| § 3.18, critères | — | critères par routine ; passage constaté au Marché, effet le lundi | la crise d'Emma ne touche que le Matin ; « acquis le 14 mars » est le dimanche qui clôt S12 |
+| § 3.18, demi-palier | durée non dite | deux semaines de présence à 80 % | règle manquante |
+| § 4.2, étal commun | « Soirée film et pop-corn » | « Soirée à la maison au choix : film et pop-corn, match, tournoi de console » | le « kebab maison et match » (§ 5) et le tournoi de console (§ 6), à 40 briques, n'étaient pas au catalogue |
+| § 4.3, droit n° 8 | origine : « routine d'écran » | « régulation : budget d'écran tenu, téléphone au panier (§ 4.1) » | aucune routine d'écran n'existe au barème |
+| § 5, premier Marché | paliers non évoqués | le Dos de Karim (deux jours sur cinq) repasse au pas à pas pour deux semaines | conséquence directe de § 3.18, que le récit taisait |
+| § 5, premier Marché | « 42 inscriptions positives pour 5 rappels » | ajout du détail : 34 galets, 7 lignes, 1 merci | rendre le ratio vérifiable |
+| § 5, mois 1 | « 27 sur 40 (67,5 %) ; … elle reste sous 80 % » | détail par routine : 13 et 14 sur 20 ; 12 sur 16 hors reprise | critères par routine |
+| § 5, mois 1 | « la piscine du samedi (120) » | « la piscine (120), fixée au samedi 6 février, prochaine semaine à cinq » | le samedi suivant tombait en semaine à trois |
+| § 5, mois 1 | « Fin janvier, Jules lance » | « Le lundi 1ᵉʳ février, à son retour, Jules lance » | Jules est chez son père du 25 au 31 janvier |
+| § 5, mois 3 | « 33 puis 34 étapes sur 40 » | ajout : « les deux routines au-dessus de 80 % » | critères par routine |
+| § 5, mois 3 | « elle renverse son bocal vide » | « elle renverse son bocal — pas un galet du matin depuis lundi » | le Soir tenant quatre blocs sur cinq, la bourse ne pouvait pas être vide |
+| § 5, mois 3 | « le sac de foot » | « le Sac de sport (son sac de foot) » | nom de la ligne du catalogue |
+| § 6, semaine type | « Le dimanche, la Caisse affiche 164 » ; « Au Point des adultes » | « Le dimanche de cette troisième semaine » ; « Au Point des adultes du dimanche suivant » | la troisième levée (jeudi de la quatrième semaine) précède le Miroir qui en compte trois |
+| § 9 (a), total | « Total : +3. » | « Total : +3, le Fading compté 0 tant qu'il n'est pas éprouvé (+4 sur le papier). » | la somme des cotes affichées faisait +4 |
+

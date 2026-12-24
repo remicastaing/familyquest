@@ -57,6 +57,7 @@ sans le supprimer.
 |---|---|
 | La Vallée | la maison et la vie de famille, vues ensemble |
 | Habitant | chaque membre de la famille, parents compris |
+| Visage, marque, ruban | le médaillon que l'on touche pour saisir ; le signe dessiné au doigt qui signe cairns et ouvrages ; la couleur de l'habitant |
 | Coup de main | une contribution faite pour la maison |
 | Ouvrage, chantier | ce que la famille bâtit ; l'ouvrage en cours |
 | La Veillée | la réunion de famille hebdomadaire (15 minutes) |
@@ -81,7 +82,7 @@ convertit en une autre ; aucune n'appartient à quelqu'un.
 
 | Matière | Type | Elle naît quand… | Valeur | Plafond |
 |---|---|---|---|---|
-| **Bûche** | contribution au collectif | quelqu'un fait un coup de main pour la maison | 1 (moins de 5 min), 2 (5 à 15 min), 3 (plus de 15 min) ; +1 si fait à plusieurs | 3 coups de main comptés par habitant et par jour |
+| **Bûche** | contribution au collectif | quelqu'un fait un coup de main pour la maison | 1 (jusqu'à 5 min), 2 (plus de 5 min, jusqu'à 15), 3 (plus de 15 min) ; +1 si fait à plusieurs | 3 coups de main comptés par habitant et par jour |
 | **Pierre** | régulation | un accord est examiné à la Veillée (1), tenu par tous (+1) ; une dispute est réparée (1) | — | 1 réparation par jour |
 | **Braise** | rituels | la famille partage un moment | 1, 2 ou 3 (§ 4.1) | 3 par jour hors Veillée ; le Feu en garde 20 |
 | **Fleur** | prosocial | celui qui a été aidé dit merci | aucune : elle ne s'échange pas | 2 offertes par habitant et par jour |
@@ -102,7 +103,8 @@ pierres et braises, produites par la famille entière, sont fixes.
 | Grand ouvrage (un par saison) | 60 par habitant | 20 | 12 | 7 |
 
 Le surplus reste dans les tas. **Choisir** : à la Veillée, l'application
-propose trois ouvrages de saison, chacun peut en ajouter un ; un habitant,
+propose trois ouvrages de saison, chacun peut en ajouter un (pris dans
+tout le catalogue, hors saison compris) ; un habitant,
 une voix (celle de l'enfant de 6 ans vaut celle d'un parent) ; égalité : le
 Gardien tranche. **Signer** : à l'inauguration, les choix (emplacement,
 forme, couleur, détail, nom…) sont distribués par le **tour de signature**,
@@ -174,7 +176,8 @@ L'initiative est honorée par l'écoute, à la Veillée, pas par un supplément.
 Au-delà de trois coups de main comptés dans la journée, l'écran dit « Tes
 bras sont pleins » : le geste entre au Journal, sans bûche. **Journée à
 toutes mains** : si chaque habitant présent a fait au moins un coup de
-main, la Vallée reçoit 1 bûche par habitant présent.
+main, la Vallée reçoit 1 bûche par habitant présent, et un soleil se lève
+sur la carte.
 
 #### Prosocial — les fleurs
 Une fleur ne peut être offerte que par **celui qui a été aidé** (ou par un
@@ -219,7 +222,8 @@ qu'on a rapporté.** Six traces, aucune chiffrée.
 5. **Les fleurs**, qui portent « de… à… ».
 6. **Le Carnet d'habitant** : sa pousse, ses arbres, ses cairns, et la
    grille des savoir-faire ★ en trois états — pas encore, avec quelqu'un,
-   tout seul. C'est là qu'un enfant voit qu'il progresse.
+   tout seul. C'est là qu'un enfant voit qu'il progresse. La grille part
+   des ★ du catalogue ; la famille en ajoute à la Veillée.
 
 Chaque carnet est visible de tous, mais aucun écran ne met deux habitants
 côte à côte. La comparaison reste possible (« Léna a plus de cairns ») ;
@@ -236,7 +240,7 @@ mécaniques travaillent indirectement :
 - le **+1 à plusieurs** rend rentable d'inviter celui qui ne fait rien ;
 - la **journée à toutes mains** donne une raison de l'attendre — un bonus,
   jamais un malus ;
-- les **braises** ne viennent que de la présence de tous ;
+- les **braises** ne viennent que du temps passé ensemble ;
 - le **« montré par »** valorise celle qui apprend à son frère, pas celle
   qui fait à sa place — ce qui ne donne d'ailleurs aucune fleur si
   l'intéressé ne dit pas merci.
@@ -253,7 +257,8 @@ Gardien) et des traces (§ 4.2).
 - La valeur suit le **temps donné** : dix minutes de Zoé valent dix minutes
   de David.
 - **Règle des petites mains** : avant 8 ans, un coup de main fait seul
-  compte une taille au-dessus (3 au plus). L'appui long l'explique à voix
+  compte une taille au-dessus (3 au plus), sauf pour un « J'ai vu que… »,
+  dont on choisit soi-même la taille. L'appui long l'explique à voix
   haute (§ 5, lundi).
 - Même plafond et même rythme de pousse pour tous ; c'est la **difficulté**
   de l'habitude qui change avec l'âge.
@@ -266,7 +271,7 @@ La différence est acceptable parce qu'elle est justifiée (Kowal & Kramer
 Rien ne fane, ne s'écroule, ne se perd. Un jardin qui dépérit quand
 l'enfant n'a pas « joué » est un *dark pattern* : il transforme l'aversion
 à la perte en culpabilité dirigée vers un enfant, comme une série punitive
-(contrainte 9). Après trois jours sans aucune saisie, la Vallée entre en
+(contrainte 9). Au troisième jour sans aucune saisie, la Vallée entre en
 **brume** : une image belle et immobile. À la première saisie : « La brume
 se lève. Rien n'a bougé. » Aucune notification, jamais. La brume se
 désactive dans les réglages.
@@ -292,8 +297,8 @@ la famille peut refuser la carte et en tirer une autre, une fois.
 N'importe qui peut saisir pour quelqu'un d'autre (« j'ai vu Maman… ») :
 cela compte dans le plafond de la personne vue. Une saisie se défait par
 appui long dans le Journal. **Aucune validation parentale.** **Récolte de
-mémoire** : à la Veillée, chacun peut ajouter jusqu'à trois coups de main
-oubliés. Charge du parent : **moins d'une minute par jour**, plus la
+mémoire** : à la Veillée (étape 2), chacun peut ajouter jusqu'à trois coups
+de main oubliés, hors plafond du jour. Charge du parent : **moins d'une minute par jour**, plus la
 Veillée.
 
 ### 3.13 Les écrans
@@ -321,7 +326,7 @@ Cette variante convient surtout à partir du grain de la semaine (§ 3.16).
 
 | Réglage (30 minutes, tous ensemble) | Valeur par défaut |
 |---|---|
-| Habitants, marque dessinée au doigt, date de naissance | — |
+| Habitants : marque dessinée au doigt, couleur de ruban, date de naissance | — |
 | Besoins du jour | 8, choisis au catalogue |
 | Charte | 3 accords |
 | Première pousse de chacun | 1 par habitant |
@@ -346,7 +351,9 @@ prévue et décidé à la Veillée (report possible de quatre semaines).
 | après 52 | éteint | Veillée sans tablette ; Album imprimé | — |
 
 Fleurs, « J'ai vu que… » et pierres restent saisissables jusqu'à la semaine
-35 : ce sont les gestes que l'on veut voir survivre.
+35 : ce sont les gestes que l'on veut voir survivre. Les gouttes se
+touchent chaque jour jusqu'à la semaine 17, puis se déclarent à la Veillée
+jusqu'à la semaine 35.
 
 ## 4. Catalogues d'exemples
 
@@ -381,7 +388,7 @@ Fleurs, « J'ai vu que… » et pierres restent saisissables jusqu'à la semaine
 | ★ Étendre ou plier le linge | 7+ | 15 min | 2 |
 | Rentrer le bois, arroser le potager | 8+ | 10 min | 2 |
 | Ranger une pièce commune (pas sa chambre) | 6+ | 10 min | 2 |
-| Passer l'aspirateur dans une pièce commune | 8+ | 15 min | 2 |
+| Passer l'aspirateur ou le balai dans une pièce commune | 8+ | 15 min | 2 |
 | ★ Préparer le goûter pour tous | 7+ | 10 min | 2 |
 | ★ Lancer une machine | 9+ | 10 min | 2 |
 | Nettoyer le lavabo, la salle de bains | 9+ | 15 min | 2 |
@@ -470,6 +477,8 @@ Coûts pour cinq habitants (bûches / pierres / braises).
 | La halle | grand | 300/20/12 | automne | un repas avec invités |
 
 ### 4.4 Cartes de la semaine (10 des 20)
+
+Les dix autres figurent dans [[option-2-dossier]] (§ 9.6).
 
 | Carte | Invitation | S'installe |
 |---|---|---|
@@ -596,7 +605,8 @@ père et ne saisit rien ; Malo le fait pour elle (2). Aurélie rentre, mange
 la soupe, et laisse une fleur à David.
 — On n'a pas le soleil, dit Malo. Maman a rien fait.
 — Maman a travaillé toute la journée, dit David.
-Ils ouvrent l'Atelier : Aurélie sera « absente » le samedi. 13 bûches
+Ils ouvrent l'Atelier : Aurélie sera « absente » le samedi, à partir du
+suivant. 13 bûches
 (total 79), 10 braises.
 
 **Dimanche.** Aurélie plie le linge sur le canapé ; Léna s'assoit et plie
@@ -650,13 +660,13 @@ arbre du Verger. Le moulin est inauguré le 21 février.
 
 ### Le mois 3
 
-Début mars : inventaire au magasin, cuisine à livrer pour David. Neuf jours
-sans une saisie, pas de Veillée. Le dimanche suivant, Zoé touche la
-tablette : « La brume se lève. Rien n'a bougé. » Récolte de mémoire : chacun
+Fin février : inventaire au magasin, cuisine à livrer pour David. Neuf jours
+sans une saisie, du vendredi 26 février au samedi 6 mars, pas de Veillée le
+28. Le dimanche 7 mars, Zoé touche la tablette : « La brume se lève. Rien n'a bougé. » Récolte de mémoire : chacun
 ajoute ses trois coups de main, 22 bûches en tout.
 
-Depuis le 8 mars (semaine 9), la saisie est au **grain du jour** : une
-brassée par habitant, 2 bûches. Le 21 mars, Fête d'hiver : le refuge n'est
+Depuis le 8 mars (semaine 9), comme décidé à cette Veillée, la saisie est
+au **grain du jour** : une brassée par habitant, 2 bûches. Le 21 mars, Fête d'hiver : le refuge n'est
 pas fini (212 bûches sur 300, 17 pierres sur 20). Il passe la saison. On
 imprime la Page d'hiver.
 
@@ -666,8 +676,9 @@ Léna : « J'ai vu qu'il était sept heures et que Papa était encore à
 l'atelier, alors on a fait des pâtes avec Malo. Zoé a mis la table. C'est
 Malo qui a égoutté. » Un cairn : *premier repas sans adulte — Léna*. Dans le
 carnet de Malo, « cuisiner un plat chaud » passe à « avec quelqu'un — montré
-par Léna ». Aurélie laisse une fleur à chacun des trois. Personne n'avait
-rien demandé.
+par Léna ». Aurélie laisse une fleur à Léna et une à Malo — deux par jour,
+pas plus ; celle de Zoé, c'est David qui l'offre en rentrant de l'atelier.
+Personne n'avait rien demandé.
 
 ### Le mois 6
 
@@ -696,8 +707,9 @@ dessiné le plan, Malo a poncé, Zoé a verni ce qui était à sa hauteur. On l'
 inauguré avec un feu.
 
 En janvier, l'Album est imprimé : quatre pages, et la carte en affiche dans
-le couloir — neuf ouvrages, quatorze arbres, vingt-trois cairns, plus de
-cent fleurs. La tablette est éteinte. Restent la Veillée du dimanche (dix
+le couloir — neuf ouvrages (huit bâtis à l'écran, et le banc réel, dessiné
+à son tour sur la carte), quatorze arbres, vingt-trois cairns, plus de cent
+fleurs. La tablette est éteinte. Restent la Veillée du dimanche (dix
 minutes, sans écran), le dîner du samedi fait par Léna et Malo deux fois par
 mois, et une expression de famille : « j'ai vu que ». Zoé, 7 ans, regrette
 de ne plus rien toucher ; on lui a laissé des gommettes de fleurs pour
@@ -824,7 +836,7 @@ tricher est faible ; elle n'est pas nulle.
 
 ### S5 — Semaine 10
 Prévu : depuis la semaine 9, la saisie est d'une touche par jour, et la
-nouvelle saison apporte une zone et des ouvrages. Si personne n'ouvre
+nouvelle saison apporte ses ouvrages et ses couleurs. Si personne n'ouvre
 l'application de la semaine, la Veillée et sa récolte de mémoire suffisent.
 Aucune relance. Si la Veillée meurt aussi, l'option s'éteint en silence :
 c'est son point de rupture.
@@ -964,3 +976,35 @@ avec consentement, puisque l'application ne l'affiche pas ; (3) le nombre de
 | Tour de signature indépendant de l'apport | non | n'a de sens que sans score ; contradictoire avec un mérite individuel |
 | Absence totale de compte par personne | non | c'est l'option elle-même ; incompatible avec le Comptoir, en tension avec le Compagnonnage |
 | Journée à toutes mains | avec prudence | devient une pénalité collective dès qu'un malus existe ailleurs |
+
+## 12. Journal des corrections
+
+Audit de cohérence du 2026-12-24 : tous les chiffres du récit (§ 5 et § 6)
+ont été rejoués par script à partir des règles du § 3, et les dates
+vérifiées sur le calendrier de 2027 (J0 = dimanche 10 janvier 2027). La
+première semaine concorde sans écart : 13, 24, 37, 48, 66, 79 puis 96
+bûches ; 16 braises et 5 pierres à la Veillée ; 46, 2 et 13 après la ruche.
+Les retouches ci-dessous réparent des contradictions ou lèvent des
+ambiguïtés, sans changer aucun choix de conception. Les décisions de détail
+sont consignées dans [[option-2-dossier]] (§ 2).
+
+| Endroit | Avant | Après | Raison |
+|---|---|---|---|
+| § 2, vocabulaire | « visage », « marque » et « ruban » employés sans définition | une ligne les définit | trois mots pour l'identité d'un habitant, jamais distingués |
+| § 3.1, bûche | 1 (moins de 5 min), 2 (5 à 15 min) | 1 (jusqu'à 5 min), 2 (plus de 5 min, jusqu'à 15) | le catalogue donne 1 bûche aux gestes de 5 minutes (poules, table) et le récit les compte ainsi |
+| § 3.2, vote | « chacun peut en ajouter un » | précision : pris dans tout le catalogue, hors saison compris | le 17 janvier, Léna vote pour le kiosque, ouvrage d'été |
+| § 3.5, toutes mains | le « soleil » n'apparaît que dans une réplique de Malo (samedi) | « un soleil se lève sur la carte » | signe utilisé par le récit, jamais introduit |
+| § 3.6, carnet | grille limitée aux ★ du catalogue (cinq) | la famille ajoute des ★ à la Veillée | 23 cairns au mois 12 et les ★ « percer », « recoudre » des Benali-Rousseau dépassent le catalogue |
+| § 3.7 | les braises « ne viennent que de la présence de tous » | « que du temps passé ensemble » | le catalogue compte une braise pour un moment à deux |
+| § 3.9, petites mains | règle muette sur « J'ai vu que… » | exception écrite | Noé, 7 ans, reçoit 1 bûche pour un « petit » (§ 6) |
+| § 3.10, brume | « après trois jours » | « au troisième jour » | S3 dit « au troisième jour » ; un seul seuil |
+| § 3.12, récolte | place dans la Veillée et rapport au plafond non dits | étape 2, hors plafond du jour | quinze coups de main ajoutés d'un coup le 7 mars |
+| § 3.15, habitants | marque et date de naissance | ajout de la couleur de ruban | le ruban jaune de Zoé (7 février) n'était réglé nulle part |
+| § 3.16 | sort des gouttes selon le grain non dit | une phrase | les arbres passent de onze à quatorze après la semaine 18 |
+| § 4.1 | « passer l'aspirateur » | « l'aspirateur ou le balai » | lundi, Zoé veut balayer : le geste manquait au catalogue |
+| § 4.4 | dix cartes sur vingt, sans renvoi | renvoi au dossier de réalisation | paquet complété ailleurs |
+| § 5, samedi | Aurélie « absente » le samedi | « à partir du suivant » | sinon la journée serait à toutes mains et le total ne serait plus 79 |
+| § 5, mois 3 | « début mars », neuf jours, « le dimanche suivant » | du 26 février au 6 mars, Veillée du 28 sautée, reprise le dimanche 7 mars | le grain du jour commence le 8 mars et se décide à une Veillée |
+| § 5, 10 avril | Aurélie offre trois fleurs le même jour | deux par Aurélie, une par David | plafond de deux fleurs offertes par habitant et par jour |
+| § 5, mois 12 | « neuf ouvrages » | huit à l'écran et le banc réel | le dernier chantier « n'était pas sur l'écran » |
+| § 8, S5 | la saison « apporte une zone et des ouvrages » | « ses ouvrages et ses couleurs » | les zones s'ouvrent par les ouvrages (§ 4.2), non par les saisons |

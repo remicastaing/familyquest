@@ -1,7 +1,7 @@
 ---
 type: index
 projet: FQ — gamification de la vie familiale
-maj: 2026-09-19
+maj: 2026-12-24
 ---
 
 # FQ — index du vault
@@ -25,4 +25,5 @@ _(aucune note de lecture pour l'instant — déposer les PDF dans `lectures/` pu
 - À écrire : [[Autonomie]], [[Compétence]], [[Relation]], [[Fading des récompenses]], [[Grille SDT]] (pour l'instant dans [[cadre-theorique#3. Grille SDT d'évaluation des mécaniques]]), [[Interface tangible]], [[Éthique de la gamification pour enfants]]
 
 ## Journal
+- [[2026-12-24]]
 - [[2026-09-19]]

@@ -46,13 +46,13 @@ tags: [conception, option, conseil, autonomie, gouvernance, rituel, effacement, 
 
 | Unité | Valeur | Plafond |
 |---|---|---|
-| Conseil | 1 par semaine, 25 min (court : 15 ; minimal : 10 ; Grand Conseil : 45, tous les 13 conseils) | 30 min : au-delà, le Gardien du temps lève la séance |
+| Conseil | 1 par semaine, 25 min (court : 15 ; minimal : 10 ; Grand Conseil : 45, toutes les 13 semaines) | 30 min pour un conseil ordinaire : au-delà, le Gardien du temps lève la séance |
 | Prise de parole | 1 minute, au sablier | 1 « passe » par tour |
 | Sujet | 1 problème (8 min) ou 2 demandes (4 min chacune) par conseil | 3 en attente par personne, dont 1 prioritaire ; traité sous 3 conseils ou retiré |
 | Engagement | 1 par personne les 4 premières semaines, puis 2 | un parent qui en a deux en a un « pour nous » |
 | Encoche | 1 par occasion tenue | 1 par jour et par engagement |
 | Seuil | fixé par la personne | au moins la moitié des occasions |
-| Verdict | **tenu** (encoches ≥ seuil), **à moitié** (≥ moitié du seuil, arrondie au-dessus), **pas tenu** | prononcé par soi seul |
+| Verdict | **tenu** (encoches ≥ seuil), **à moitié** (≥ moitié du seuil, arrondie au-dessus), **pas tenu** | prononcé par soi seul ; le calcul n'est qu'un repère affiché |
 | Acquis | 4 verdicts « tenu », consécutifs ou non | — |
 | Charte | Socle : 7 règles ; règles communes : 12 ; accords : 3 par enfant | pour ajouter, on retire |
 | Essai | 2 conseils | renouvelable une fois |
@@ -71,22 +71,22 @@ tags: [conception, option, conseil, autonomie, gouvernance, rituel, effacement, 
 | 6. Engagements | 3 min | Chacun garde, ajuste ou change ; on choisit le Défi ; on tire les Guetteurs. | le gabarit « quand… alors je… » ; le tirage |
 | 7. Clôture | 2 min | Le Scribe relit les décisions ; chacun signe du doigt ; « Le conseil est levé. » | la page du Grand Livre |
 
-**Quatre rôles tournent d'un cran chaque semaine** sur la Roue, dont l'ordre est tiré au sort une fois. La **Présidence** mène l'ordre du jour et donne l'objet de parole. Le **Gardien du temps** tient sablier et gong, et coupe tout le monde, adultes compris. Le **Scribe** dicte ou dessine les décisions et choisit le merci qui entre au Grand Livre. L'**Hôte** a la bougie, la boisson, la question du jour lue au dîner toute la semaine, et choisit le **temps doux** : dix minutes de jeu après le conseil, hors minutage. À cinq s'ajoute le **Veilleur**, qui vérifie que chacun a parlé ; à trois, Temps et Hôte fusionnent ; à deux, il reste deux paires. Chaque rôle a son insigne en carton. Tant que chacun n'a pas présidé deux fois, la tablette affiche au Président son texte mot à mot ; avant 8 ans, il peut se choisir un **copilote**. Si quelqu'un quitte la table, on passe en conseil minimal et aucun sujet le concernant n'est traité.
+**Quatre rôles tournent d'un cran chaque semaine** sur la Roue, dont l'ordre est tiré au sort une fois. La **Présidence** mène l'ordre du jour et donne l'objet de parole. Le **Gardien du temps** tient sablier et gong, et coupe tout le monde, adultes compris. Le **Scribe** dicte ou dessine les décisions et choisit le merci qui entre au Grand Livre. L'**Hôte** a la bougie, la boisson, la question du jour lue au dîner toute la semaine, et choisit le **temps doux** : dix minutes de jeu après le conseil, hors minutage. À cinq s'ajoute le **Veilleur**, qui vérifie que chacun a parlé ; à trois, Temps et Hôte fusionnent ; à deux, il reste deux paires (Présidence et Hôte ; Temps et Scribe). Chaque rôle a son insigne en carton. Tant que chacun n'a pas présidé deux fois, la tablette affiche au Président son texte mot à mot ; avant 8 ans, il peut se choisir un **copilote**. Si quelqu'un quitte la table, on passe en conseil minimal et aucun sujet le concernant n'est traité.
 
-**Pour l'enfant de 7 ans qui ne tient pas en place.** Un rôle à gestes, Temps ou Hôte, au moins une semaine sur deux ; les mains occupées (dessiner, pétrir) ; le droit de parler debout ; après le temps 4, une **minute de bougeotte** où tout le monde fait le tour de la table. Si cela ne suffit pas, **conseil court** : 1 + 3 + 4 + 1 + 4 + 1 + 1 = 15 minutes, un seul sujet de type demande, les problèmes renvoyés à un second conseil court en semaine. Le **conseil minimal** (ouverture, mercis, bilan, engagements : 1 + 3 + 4 + 2 = 10 minutes) sauve les semaines impossibles.
+**Pour l'enfant de 7 ans qui ne tient pas en place.** Un rôle à gestes, Temps ou Hôte, au moins une semaine sur deux (au besoin par échange avec l'Hôte de la semaine) ; les mains occupées (dessiner, pétrir) ; le droit de parler debout ; après le temps 4, une **minute de bougeotte** où tout le monde fait le tour de la table. Si cela ne suffit pas, **conseil court** : 1 + 3 + 4 + 1 + 4 + 1 + 1 = 15 minutes, un seul sujet de type demande, les problèmes renvoyés à un second conseil court en semaine. Le **conseil minimal** (ouverture, mercis, bilan, engagements : 1 + 3 + 4 + 2 = 10 minutes) sauve les semaines impossibles.
 
 ### 3.3 L'engagement
 
 1. **Forme.** « Quand [moment précis], alors je [geste observable]. » — gabarit inspiré des intentions d'implémentation de Gollwitzer, piste de [[axes-de-recherche]] non encore lue. La personne fixe ses occasions de la semaine, son **seuil** et son **critère de fini** (« table mise : couverts, verres, eau, pain »). Un geste qui ne se compte pas reçoit un verdict **au ressenti**, sans encoche.
 2. **Qui choisit.** Soi, toujours. Les autres n'ont droit qu'à deux questions : « C'est quand, exactement ? » et « Tu es sûr de ton seuil ? »
 3. **Deux familles, une semaine.** « Pour moi » (routine personnelle) ou « pour nous » (contribution à la maison) ; à chaque conseil on garde, on ajuste ou on change.
-4. **Mesure.** Chacun touche sa propre photo : *fait* (encoche), *pas fait*, ou *pas eu l'occasion* (occasions et seuil baissent de un). Personne ne touche la page d'un autre.
-5. **Quand ce n'est pas tenu.** Pas de punition, quatre conséquences : (a) on le dit soi-même au conseil ; (b) on choisit obligatoirement une sortie — **réduire**, **déplacer**, ou **demander un allié**, qui fera un seul rappel sous la forme convenue ; (c) si quelqu'un a dû faire à ma place, je lui propose une **réparation** (§ 4.4) ; (d) après deux « pas tenu » de suite, l'engagement doit être reformulé : c'est lui qui est mal taillé, pas la personne.
+4. **Mesure.** Chacun touche sa propre photo : *fait* (encoche), *pas fait*, ou *pas eu l'occasion* (occasions et seuil baissent de un, le seuil restant au moins égal à la moitié des occasions restantes). Personne ne touche la page d'un autre.
+5. **Quand ce n'est pas tenu.** Pas de punition, quatre conséquences : (a) on le dit soi-même au conseil ; (b) on choisit obligatoirement une sortie — **réduire**, **déplacer**, ou **demander un allié**, qui fera un seul rappel sous la forme convenue (après un « à moitié », les mêmes sorties sont proposées sans être imposées) ; (c) si quelqu'un a dû faire à ma place, je lui propose une **réparation** (§ 4.4) ; (d) après deux « pas tenu » de suite, l'engagement doit être reformulé : c'est lui qui est mal taillé, pas la personne.
 6. **Acquis.** Au quatrième « tenu », l'engagement peut être déclaré acquis : il quitte l'écran, reçoit sa page au Grand Livre, et le conseil demande une fois, quatre conseils plus tard : « Ça tient toujours ? »
 
 ### 3.4 La charte : Socle, règles communes, accords
 
-**Le Socle (non négociable).** Une famille n'est pas une démocratie. Les adultes écrivent le Socle avant J0 : sept règles au plus, chacune avec sa raison, dans ces seuls domaines — sécurité ; santé (sommeil, soins, traitements) ; scolarité ; intégrité des personnes (ni coups, ni insultes, ni humiliation, et **le conseil ne punit jamais personne**) ; argent, travail, logement ; calendrier de garde ; cadre légal des écrans. Il s'affiche à part, sous un cadenas et la signature des adultes. Trois garde-fous le rendent explicite plutôt qu'arbitraire : (1) **« le quoi est aux parents, le comment se négocie »** — que les devoirs soient faits est au Socle, où et quand ne l'est pas ; (2) tout membre peut poser une **question au Socle**, et les adultes lui doivent une raison au conseil suivant ; (3) chaque « ceci touche au Socle » opposé à une idée est inscrit au Grand Livre avec son motif. Une règle que les deux adultes ne signent pas n'y entre pas.
+**Le Socle (non négociable).** Une famille n'est pas une démocratie. Les adultes écrivent le Socle avant J0 : sept règles au plus, chacune avec sa raison, dans ces seuls domaines — sécurité ; santé (sommeil, soins, traitements) ; scolarité ; intégrité des personnes (ni coups, ni insultes, ni humiliation, et **le conseil ne punit jamais personne**) ; argent, travail, logement ; calendrier de garde ; cadre légal des écrans ; présence au conseil. Il s'affiche à part, sous un cadenas et la signature des adultes. Trois garde-fous le rendent explicite plutôt qu'arbitraire : (1) **« le quoi est aux parents, le comment se négocie »** — que les devoirs soient faits est au Socle, où et quand ne l'est pas ; (2) tout membre peut poser une **question au Socle**, et les adultes lui doivent une raison au conseil suivant ; (3) chaque « ceci touche au Socle » opposé à une idée est inscrit au Grand Livre avec son motif. Une règle que les deux adultes ne signent pas n'y entre pas.
 
 **Les règles communes (négociées).** Une règle naît d'un sujet de la Boîte, traité en cinq pas. Elle se décide par **consentement**, non à la majorité : pouce levé (d'accord), à plat (je peux vivre avec), baissé (non, et je propose autre chose). Elle part à l'essai deux conseils, puis elle est adoptée, modifiée ou abandonnée ; toutes sont relues au Grand Conseil. Faute de consentement après deux conseils, les adultes prennent une **décision provisoire**, marquée comme telle et rediscutée quatre conseils plus tard. Par défaut, une règle s'applique à tous, adultes compris, et dit comment on se la rappelle, y compris d'un enfant vers un parent.
 
@@ -98,7 +98,7 @@ tags: [conception, option, conseil, autonomie, gouvernance, rituel, effacement, 
 
 **Le jour — les six autres jours.** L'écran reste allumé dans la cuisine, comme un cadre. Cinq gestes le font vivre, aucun n'est obligatoire : faire son encoche (5 s) ; déposer un sujet ou un merci, parlé, dessiné ou écrit (20 s) ; avancer le compteur du Défi ; écouter la **question du jour** que l'Hôte lit au dîner ; lancer une **Pause** quand le ton monte. Le mercredi, un **point de trois minutes** à table : chacun montre un pouce sur son engagement. « Mets-le à la Boîte » devient la phrase qui diffère un conflit sans l'enterrer.
 
-**La semaine.** Le conseil (§ 3.2). **La saison.** Treize conseils, clos par un Grand Conseil : relecture de la charte, nouvel Inventaire (§ 3.6.2), « fierté de la saison » de chacun, choix d'un **projet de saison**. Quatre saisons font une année et un Grand Livre imprimé.
+**La semaine.** Le conseil (§ 3.2). **La saison.** Treize semaines, closes par un Grand Conseil : relecture de la charte, nouvel Inventaire (§ 3.6.2), « fierté de la saison » de chacun, choix d'un **projet de saison**. Quatre saisons font une année et un Grand Livre imprimé.
 
 **Les absences.** Un calendrier de présence met en pause les engagements des absents ; la Roue ne tourne que sur les présents ; rien de ce qui concerne un absent ne se décide sans lui.
 
@@ -113,7 +113,7 @@ Engagement « pour moi », plus un **plan de route** : une carte de trois à cin
 Trois canaux : les règles communes, les engagements « pour nous », le Défi. À J0 puis à chaque Grand Conseil, **l'Inventaire** : la famille trie les cartes de tout ce qui fait tourner la maison selon qui le fait aujourd'hui. Le décompte rend visible le travail des adultes, et leur déséquilibre ; il attaque le « dilemme de dépendance » de [[Contribution domestique]] (Ochs & Izquierdo 2009). Les enfants choisissent dans le tas ; les adultes gardent le reste, à la vue de tous. Défis types : cinq dîners tous ensemble avec la question du jour ; trois soirées jeu sans écran ; quatre départs à l'école sans courir ; un objet utile fabriqué ensemble en quatre étapes ; six chapitres d'un roman lu à voix haute ; six soirées téléphones au panier.
 
 #### 3.6.3 Prosocial
-Jamais mesuré, jamais compté, jamais récompensé (Warneken & Tomasello 2008 ; Fabes et al. 1989 ; [[Effet de surjustification]]). Deux dispositifs : les **mercis** déposés puis lus au conseil, sans total par personne ; le **Guetteur**, qui garantit à chacun un merci précis par semaine, y compris à l'enfant qui en reçoit peu. Un Défi ne compte jamais des gestes d'entraide.
+Jamais mesuré, jamais compté, jamais récompensé (Warneken & Tomasello 2008 ; Fabes et al. 1989 ; [[Effet de surjustification]]). Deux dispositifs : les **mercis** déposés puis lus au conseil, sans total par personne ; le **Guetteur**, qui garantit à chacun un merci précis par semaine, y compris à l'enfant qui en reçoit peu. Un Défi ne compte jamais des gestes d'entraide, et un engagement de ce type se juge toujours au ressenti, sans encoche.
 
 #### 3.6.4 Rituels
 Le conseil, le temps doux, la question du jour, le Grand Conseil. L'application prépare et archive ; pendant, elle se tait.
@@ -131,7 +131,7 @@ Le conseil, le temps doux, la question du jour, le Grand Conseil. L'application 
 | 4. Le choix | 2 min | on écarte ce qui touche au Socle, puis pouces ; on retient une idée sans pouce baissé |
 | 5. L'essai | 1 min | qui fait quoi, dès quand, à quel signe on saura que ça marche, date de revue |
 
-**Écrans.** Plafond et contenus sont au Socle. À l'intérieur, un **accord écrans** : l'enfant lance lui-même le minuteur ; tout dépassement **se rend minute pour minute** à la session suivante, sans majoration ; deux dépassements dans la semaine mettent l'accord en révision, et le cadre du Socle s'applique jusqu'au conseil. Les adultes prennent un engagement ou une règle sur leurs propres écrans.
+**Écrans.** Plafond et contenus sont au Socle. À l'intérieur, un **accord écrans** : l'enfant lance lui-même le minuteur ; tout dépassement **se rend minute pour minute** à la session suivante, sans majoration ; deux dépassements dans la semaine mettent l'accord en révision, et le cadre par défaut du Socle (session plus courte, minuteur lancé par un adulte) s'applique jusqu'au conseil. Les adultes prennent un engagement ou une règle sur leurs propres écrans.
 
 ### 3.7 Ce que l'on obtient
 Rien ne s'achète : des pouvoirs de rôle, des droits par accord, des règles qui lient les parents, un merci précis par semaine, une page d'acquis et, quand le Défi est tenu, un temps doux doublé (§ 4.2).
@@ -171,13 +171,13 @@ L'option n'a pas de récompense à retirer ([[Fading des récompenses]]) : ce qu
 | Cahier | mois 7 à 9 | la dictée : on écrit dans un cahier, on en photographie la page |
 | Mémoire | mois 10 à 12 | le reste : l'application devient l'archive rouverte aux quatre Grands Conseils, et l'imprimeur du Grand Livre |
 
-Critère de passage : trois conseils de suite tenus à l'étape en cours. Critère de sortie : trois conseils tenus sans tablette. Le retour en arrière est libre. Après trois conseils sautés, l'application pose une fois la question « On reprend, on fait une pause, ou on arrête ? » et accepte les trois réponses.
+Critère de passage : trois conseils de suite tenus à l'étape en cours. Critère de sortie : trois conseils tenus sans tablette. Le retour en arrière est libre. Après trois conseils sautés, l'application pose une fois la question « On reprend, on met le conseil en vacances, ou on arrête ? » et accepte les trois réponses.
 
 ## 4. Catalogues d'exemples
 
 ### 4.1 Engagements, règles et rituels : 40 lignes
 
-Il n'y a pas de barème. La « valeur » d'une ligne est sa **forme** — E : engagement, avec occasions / seuil conseillés ou verdict au ressenti ; R : règle commune ; A : accord ; L : geste libre, jamais mesuré — et sa durée, à comparer à la pointure. Types : RI routine individuelle, CC contribution au collectif, PS prosocial, RT rituel, RG régulation. Chacun réécrit sa phrase dans ses mots ; les défis collectifs sont au § 3.6.2.
+Il n'y a pas de barème. La « valeur » d'une ligne est sa **forme** — E : engagement, avec occasions / seuil conseillés ou verdict au ressenti ; R : règle commune ; A : accord ; L : geste libre, jamais mesuré ; ou, à défaut, le nom du dispositif qui la porte (Roue, rôle, rituel) — et sa durée, à comparer à la pointure. Types : RI routine individuelle, CC contribution au collectif, PS prosocial, RT rituel, RG régulation. Chacun réécrit sa phrase dans ses mots ; les Défis types sont au § 3.6.2.
 
 | # | Qui | Quand… → alors je… | Type | Forme | Durée |
 |---|---|---|---|---|---|
@@ -206,7 +206,7 @@ Il n'y a pas de barème. La « valeur » d'une ligne est sa **forme** — E : en
 | 23 | Tous | Déposer un merci précis dans la Boîte | PS | L | 20 s |
 | 24 | Tous | Guetter les bons coups de la personne tirée au sort | PS | rituel | — |
 | 25 | 7+ | mon frère ou ma sœur bloque → je demande « tu veux un coup de main ? » avant d'aider | PS | E ressenti | — |
-| 26 | 9+ | c'est mardi soir → je lis une histoire au plus jeune | PS | E 1/1 | 10 min |
+| 26 | 9+ | c'est mardi soir → je lis une histoire au plus jeune | PS | E ressenti | 10 min |
 | 27 | Tous | Être l'allié de quelqu'un : un seul rappel, sous la forme convenue | PS | L | 10 s |
 | 28 | Parent | un enfant me parle → je pose ce que j'ai en main et je le regarde | PS | E ressenti | — |
 | 29 | Parent | je vois un geste d'entraide → je le décris au lieu de le noter (« tu as vu que…, alors tu as… ») | PS | E ressenti | — |
@@ -329,11 +329,11 @@ Défi : cinq dîners à quatre avec la question du jour. Guetteurs tirés au sor
 
 *Sujet, 18 h 13.* Thomas réunit les deux dessins : « la chambre partagée ». Les besoins — Inès : « Que mon côté reste comme je l'ai laissé. » Noé : « Que mes constructions restent plusieurs jours. Sinon ça sert à rien de commencer. » Les parents se regardent : le « jamais fini » de Noé avait donc une cause. Quatre idées : une ligne de scotch au sol (Noé), une planche-chantier glissée sous le lit (Thomas), une étagère-musée (Inès), jouer au salon (Samia). Le choix : la planche. Ce qui est dessus reste sept jours et personne n'y touche ; ce qui est par terre à 19 h retourne au bac, par Noé. Trois pouces levés, celui d'Inès à plat. Essai de deux conseils ; signe que ça marche : aucun Lego sous un pied, aucune construction cassée. Le sujet de Thomas, le choix du film du samedi, attendra : Noé a frappé le gong.
 
-*Engagements, 18 h 22.* Les trois autres gardent le leur. Défi tiré au chapeau : fabriquer la planche, quatre étapes. Nouveaux Guetteurs. Inès relit la page, quatre doigts signent. Levé à 18 h 26 ; Samia choisit une bataille corse, vingt minutes.
+*Engagements, 18 h 21.* Les trois autres gardent le leur. Défi tiré au chapeau : fabriquer la planche, quatre étapes. Nouveaux Guetteurs. Inès relit la page, quatre doigts signent. Levé à 18 h 26 ; Samia choisit une bataille corse, vingt minutes.
 
 ### Le mois 1
 
-Au deuxième conseil, Noé préside, Thomas pour copilote. Il frappe trois fois le gong « pour être sûr », oublie le Défi, lève la séance en vingt-deux minutes et demande à présider encore dimanche prochain ; la Roue tourne quand même. Au troisième, la planche devient la règle n° 1 ; Inès demande si les câbles de télétravail de Papa sont aussi « par terre à 19 h », et la règle est réécrite pour tous. Noé enchaîne tenu, tenu, à moitié (deux sur quatre, semaine de rhume), tenu, tenu : quatre « tenu » au cinquième conseil. Personne ne lui parle de série rompue, il n'y a pas de série. Sa page d'acquis s'intitule « Le manteau de Noé ».
+Au deuxième conseil, Noé préside, Thomas pour copilote. Il répète trois fois « Le conseil est ouvert », « pour être sûr », oublie le Défi, lève la séance en vingt-deux minutes et demande à présider encore dimanche prochain ; la Roue tourne quand même. Au troisième, la planche devient la règle n° 1 ; Inès demande si les câbles de télétravail de Papa sont aussi « par terre à 19 h », et la règle est réécrite pour tous. Noé enchaîne tenu, tenu, à moitié (deux sur quatre, semaine de rhume), tenu, tenu : quatre « tenu » au cinquième conseil. Personne ne lui parle de série rompue, il n'y a pas de série. Sa page d'acquis s'intitule « Le manteau de Noé ».
 
 ### Le mois 2 : la crise
 
@@ -345,13 +345,13 @@ Les mêmes semaines, Thomas, en pleine mise en production, annonce deux « pas t
 
 ### Le mois 3
 
-Treizième conseil, Grand Conseil. La charte compte six règles au Socle, cinq règles communes, deux accords (Inès lit jusqu'à 21 h 30 le week-end ; écrans du week-end). Trois acquis : le manteau de Noé, le thé de Samia, la table d'Inès. Nouvel Inventaire : Samia 14, Thomas 13, Inès 5, Noé 4. Projet de saison : un week-end à chercher des fossiles sur une plage — l'ammonite a pesé dans la décision.
+Treizième conseil, Grand Conseil. La charte compte six règles au Socle, cinq règles communes, deux accords (Inès lit jusqu'à 21 h 30 le vendredi et le samedi ; écrans du week-end). Trois acquis : le manteau de Noé, le thé de Samia, la table d'Inès. Nouvel Inventaire : Samia 14, Thomas 13, Inès 5, Noé 4. Projet de saison : un week-end à chercher des fossiles sur une plage — l'ammonite a pesé dans la décision.
 
 ### Le mois 6
 
 Depuis le mois 4, la tablette reste retournée pendant le conseil ; Noé préside sans texte ni copilote ; on donne son verdict de mémoire. Le moment réussi vient de lui. Il dépose : « Il se passe que je fais mes devoirs tout seul dans la chambre et que je pense à autre chose. » Son idée est retenue : les faire dans la cuisine pendant que quelqu'un cuisine. Cela tient trois soirs sur quatre — son seuil. Un mardi, Inès trouve son frère en larmes devant une poésie. Elle demande : « Tu veux un coup de main ? », s'assoit, ne récite pas à sa place. Rien ne s'affiche nulle part ; le dimanche, le merci vient de Noé.
 
-Bilan honnête : vingt-deux conseils tenus sur vingt-six dimanches, dont deux minimaux ; deux pauses déclarées, deux dimanches sautés. Les devoirs de Noé restent irréguliers. Le perfectionnisme d'Inès n'a pas disparu, mais elle fixe ses seuils à quatre sur cinq. Thomas n'a toujours pas d'acquis.
+Bilan honnête : vingt-deux conseils tenus sur vingt-six dimanches, dont deux minimaux ; deux dimanches où le conseil était déclaré en vacances, deux dimanches sautés. Les devoirs de Noé restent irréguliers. Le perfectionnisme d'Inès n'a pas disparu, mais elle fixe ses seuils à quatre sur cinq. Thomas n'a toujours pas d'acquis.
 
 ### Le mois 12
 
@@ -385,12 +385,12 @@ Ce qui marche : rien ne se gagne ni ne se compte, donc moins de carburant pour l
 
 ### Les Lefèvre
 
-Ce qui marche : aucune saisie quotidienne n'est demandée aux parents, condition de survie ici ; Léna entre par les accords (téléphone) et la Présidence ; Malo reçoit chaque semaine un merci précis et préside une semaine sur cinq : il devient visible ; David retrouve dans le défi « fabriquer ensemble » sa façon de montrer. Ce qui coince : à cinq, le bilan déborde ; Zoé, 6 ans, ne lit pas et ne tiendra pas vingt-cinq minutes ; le dimanche soir est déjà chargé.
+Ce qui marche : aucune saisie quotidienne n'est demandée aux parents, condition de survie ici ; Léna entre par les accords (téléphone) et la Présidence ; Malo reçoit chaque semaine un merci précis et préside une semaine sur cinq : il devient visible ; David retrouve dans le Défi « fabriquer ensemble » sa façon de montrer. Ce qui coince : à cinq, le bilan déborde ; Zoé, 6 ans, ne lit pas et ne tiendra pas vingt-cinq minutes ; le dimanche soir est déjà chargé.
 
 | Réglage | Valeur |
 |---|---|
 | Format | deux conseils courts de 15 min : dimanche (mercis, bilan, engagements), mercredi (un problème) |
-| Zoé, hors tranche | dépôts à la voix, plan de route en images, Hôte une semaine sur deux, engagement facultatif |
+| Zoé, hors tranche | dépôts à la voix, plan de route en images, rôle à gestes au moins une semaine sur deux (§ 3.2), engagement facultatif |
 | Bilan | par paires tirées au sort, deux minutes, puis un mot chacun |
 
 ### Élodie Garnier et Tom
@@ -418,7 +418,7 @@ Cinq jours sans qu'un adulte touche la tablette : rien ne s'accumule, puisque ri
 Hugo coche une table qu'il n'a pas mise. Il n'y gagne rien d'échangeable, seulement de dire « tenu » dimanche. L'application ne vérifie rien et nul ne conteste un verdict au bilan. Deux recours : Claire, seule à seul — « J'ai vu la table vide mardi et jeudi, et deux encoches. Qu'est-ce qui rend "pas fait" difficile à écrire ? » — ou le dépôt du fait : « Il se passe que la table n'était pas mise mardi. » Contre le travail bâclé, le critère de fini. Seuls les accords, où un droit est en jeu, exigent un signe vérifiable par tous. Limite assumée : un enfant peut embellir ses verdicts longtemps sans que le système le voie.
 
 ### S5 — Semaine 10
-Plus personne n'ouvre l'application spontanément : c'est prévu, il n'y a rien à y ouvrir. La Table est un cadre, le conseil est dans l'agenda ; le seul indicateur qui compte est qu'il se tienne. Contre l'usure du conseil lui-même : la carte Fantaisie, la Présidence qui tourne, le Grand Conseil de la semaine 13 en vue, le conseil minimal. Après trois conseils sautés, la question unique du § 3.15 : reprendre, faire une pause, ou arrêter.
+Plus personne n'ouvre l'application spontanément : c'est prévu, il n'y a rien à y ouvrir. La Table est un cadre, le conseil est dans l'agenda ; le seul indicateur qui compte est qu'il se tienne. Contre l'usure du conseil lui-même : la carte Fantaisie, la Présidence qui tourne, le Grand Conseil de la semaine 13 en vue, le conseil minimal. Après trois conseils sautés, la question unique du § 3.15 : reprendre, mettre le conseil en vacances, ou arrêter.
 
 ### S6 — Le geste spontané
 Inès aide Noé pour sa poésie. À l'écran : rien ; aucune encoche n'existe pour cela. Noé, ou le Guetteur de la semaine, peut déposer un merci, lu dimanche et jamais totalisé. La fiche « comment le dire » souffle au parent témoin une phrase qui décrit sans noter : « Tu as vu qu'il bloquait et tu es restée à côté : il a fini tout seul. »
@@ -491,3 +491,28 @@ Peu d'états, aucune économie à équilibrer. Les trois composants coûteux : (
 | Effacement vers le cahier | partiel | suppose que le cœur soit un rituel, pas un compteur |
 
 **Incompatibilités.** Avec le Comptoir : payer un engagement en jetons fait du bilan une fiche de paie ; les deux ne cohabitent que cloisonnés (des jetons pour deux routines d'un enfant, décidés et datés en conseil). Avec toute pénalité collective ou tout classement : contraire au Socle 4. Avec une fiction forte : compatible si le conseil reste le lieu où l'on parle en son nom propre.
+
+## 12. Journal des corrections
+
+Audit de cohérence du 2026-12-24 : tous les chiffres des sections 5 et 6 ont été recalculés à partir des règles de la section 3, jour par jour, par un script de rejeu (encoches, seuils, verdicts, compteur du Défi, Boîte, Roue, minutage, décomptes de l'Inventaire, calendrier des vingt-six premiers dimanches). Les retouches sont minimales ; aucun choix de conception n'a changé. Les ambiguïtés qui ne demandaient pas de retoucher ce texte sont tranchées dans le dossier de réalisation ([[option-3-dossier]], section 2).
+
+| # | Endroit | Avant | Après | Raison |
+|---|---|---|---|---|
+| 1 | § 5, dimanche | « Engagements, 18 h 22 » | « Engagements, 18 h 21 » | 18 h 13 + 8 min de sujet = 18 h 21, et 18 h 21 + 3 + 2 = 18 h 26, heure de levée donnée par le récit. |
+| 2 | § 5, mois 1 | Noé, président, « frappe trois fois le gong » | il « répète trois fois “Le conseil est ouvert” » | Au deuxième conseil, la Roue fait d'Inès le Gardien du temps : le gong n'est pas au Président (§ 3.2, § 4.2 n° 2). |
+| 3 | § 3.4, domaines du Socle | liste close par « cadre légal des écrans » | ajout de « présence au conseil » | Le Socle 7 de la charte-type (§ 4.3) et S8 reposent sur cette règle, qui n'entrait dans aucun domaine permis. |
+| 4 | § 3.1 et § 3.5 | Grand Conseil « tous les 13 conseils » ; saison de « treize conseils » | « toutes les 13 semaines » ; « treize semaines » | Avec 22 conseils tenus en 26 dimanches (mois 6), un décompte en conseils tenus ne donnerait que trois Grands Conseils dans l'année, contre quatre au mois 12. |
+| 5 | § 3.1, plafond du conseil | « 30 min : au-delà… » | « 30 min pour un conseil ordinaire : au-delà… » | Le Grand Conseil dure 45 minutes : le plafond de 30 ne peut pas valoir pour lui. |
+| 6 | § 3.1, verdict | « prononcé par soi seul » | ajout : « le calcul n'est qu'un repère affiché » | Lève le doute entre verdict calculé et verdict prononcé ; conforme à S4 et au mois 6 (« verdict de mémoire »). |
+| 7 | § 3.3, point 5 (b) | sortie « obligatoire », sans distinction | ajout : après un « à moitié », les sorties sont proposées sans être imposées | Le récit tend les sorties à Inès après un « à moitié », mais Noé garde son engagement inchangé après le sien (mois 1). |
+| 8 | § 3.3, point 4 | « occasions et seuil baissent de un » | ajout : le seuil reste au moins égal à la moitié des occasions restantes | Sans cela, un seuil bas pouvait passer sous le plancher du § 3.1. |
+| 9 | § 3.6.3 et § 4.1 n° 26 | engagement prosocial n° 26 en « E 1/1 » (avec encoche) | règle ajoutée : toujours au ressenti ; n° 26 en « E ressenti » | Le prosocial n'est « jamais compté » : une encoche le comptait. |
+| 10 | § 4.1, légende | formes E, R, A, L seulement | ajout des dispositifs (Roue, rôle, rituel) ; « défis collectifs » devient « Défis types » | Quatre lignes du tableau (n° 24, 30, 31, 40) portaient une forme absente de la légende ; nom unique du Défi. |
+| 11 | § 3.6.5, écrans | « le cadre du Socle s'applique » | « le cadre par défaut du Socle (session plus courte, minuteur lancé par un adulte) » | Le plafond du Socle contient l'accord ; ce qui s'applique en révision est un cadre plus étroit, comme le montre S10 (30 min). |
+| 12 | § 5 mois 6, § 3.15, S5 | « deux pauses déclarées » ; « on fait une pause » | « conseil déclaré en vacances » ; « on met le conseil en vacances » | « Pause » désigne déjà l'arrêt à chaud d'un conflit (§ 3.6.5) ; S9 nomme l'autre objet « le conseil est en vacances ». |
+| 13 | § 3.2, rôles | « à deux, il reste deux paires » ; rôle à gestes « une semaine sur deux » | paires nommées (Présidence et Hôte ; Temps et Scribe) ; « au besoin par échange avec l'Hôte » | Le Gardien du temps doit pouvoir couper le Président ; à cinq, la Roue seule ne donne un rôle à gestes que deux semaines sur cinq. |
+| 14 | § 7, Lefèvre | Zoé « Hôte une semaine sur deux » | « rôle à gestes au moins une semaine sur deux (§ 3.2) » | Incompatible, à la lettre, avec « Malo préside une semaine sur cinq » ; l'échange avec l'Hôte tient les deux. |
+| 15 | § 5, mois 3 | Inès lit jusqu'à 21 h 30 « le week-end » | « le vendredi et le samedi » | Texte de l'accord aux § 4.2 et § 4.3 ; le dimanche est un soir d'école, couvert par le Socle 2. |
+| 16 | § 7, Lefèvre | « le défi “fabriquer ensemble” » | « le Défi “fabriquer ensemble” » | Nom unique. |
+
+Vérifié sans retouche : les quatre lignes d'encoches de la première semaine (Thomas 6 sur 7, Samia 3 sur 4, Inès 6 sur 7, Noé 3 sur 4) et leurs verdicts ; le Défi (1, 2, 2, 3, 3, 4, 5) ; les trois sujets en attente le samedi ; la Roue (Noé préside le 2e conseil, Inès le 7e, Samia le 8e ; chacun a présidé deux fois après le 8e) ; les formats de 25, 15 et 10 minutes ; les décomptes de l'Inventaire (36 = 19 + 12 + 4 + 1 = 14 + 13 + 5 + 4) ; les verdicts de Thomas au mois 2 (2 puis 1 encoche pour un seuil de 6) ; 22 + 2 + 2 = 26 dimanches ; les quarante minutes des semaines pleines chez les Petit-Diallo ; 45 − 25 = 20 minutes (S10) ; le total de la grille (+5).

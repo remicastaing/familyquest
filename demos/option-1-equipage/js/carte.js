@@ -14,18 +14,25 @@
     vestmann: 'e', rockall: 'o', porcupine: 'o', point_cachalot: 'o', flores: 'o', horta: 'e',
     ponta_delgada: 'e', funchal: 'o', las_palmas: 'o', dakhla: 'o', cap_blanc: 'o', dakar: 'o',
     mindelo: 'o', fernando: 'e', salvador: 'e', rio: 'e', mar_del_plata: 'e', cap_horn: 'e',
-    malouines: 'e', tristan: 'e', sainte_helene: 'e', praia: 'o'
+    malouines: 'e', tristan: 'e', sainte_helene: 'e', praia: 'o',
+    '2:reykjavik': 'so', '2:vestmann': 'e', '3:horta': 'so', '4:dakar': 'so', '4:mindelo': 'o',
+    '5:tristan': 'o', '5:sainte_helene': 'o', '5:horta': 'o', '5:saint_malo': 'o', '5:cap_horn': 'e'
   };
 
   /* Noms de mer que la route recouvrirait : déplacés au large (décision de dessin, notée au README). */
-  var AILLEURS = { 'mer Celtique': { lon: -14.5, lat: 49.3 } };
+  var AILLEURS = {
+    1: { 'mer Celtique': { lon: -14.5, lat: 49.3 } },
+    3: { 'Açores': null },
+    4: { 'océan Atlantique Sud': { lon: -27, lat: -31 } },
+    5: { 'EUROPE': null, 'golfe de Guinée': null, 'golfe de Gascogne': null, 'AFRIQUE': { lon: -5.5, lat: 21 }, 'océan Atlantique Sud': { lon: -24, lat: -26 } }
+  };
 
   function carteDe(traversee) {
     var c = G[traversee.carte] || G.detail_nord;
     var f = (c.fenetres && c.fenetres[traversee.numero]) || null;
     var lon0 = f ? f.lon[0] : c.lonMin, lon1 = f ? f.lon[1] : c.lonMin + c.largeur / c.kx;
     var lat1 = f ? f.lat[1] : c.latMax, lat0 = f ? f.lat[0] : c.latMax - c.hauteur / c.ky;
-    return { c: c, lon0: lon0, lon1: lon1, lat0: lat0, lat1: lat1,
+    return { c: c, f: f, lon0: lon0, lon1: lon1, lat0: lat0, lat1: lat1,
       x: (lon0 - c.lonMin) * c.kx, y: (c.latMax - lat1) * c.ky, w: (lon1 - lon0) * c.kx, h: (lat1 - lat0) * c.ky };
   }
   function P(c, lon, lat) { return [(lon - c.lonMin) * c.kx, (c.latMax - lat) * c.ky]; }
@@ -156,8 +163,11 @@
     var nomsDEscale = def.points.map(function (pt) { return pt.nom.toLowerCase(); }).join('|');
     (c.noms || []).forEach(function (nm) {
       if (nm.genre === 'ile' && nomsDEscale.indexOf(nm.texte.toLowerCase()) >= 0) { return; }     /* l'escale porte déjà ce nom */
-      var ou = AILLEURS[nm.texte] || nm;
+      var ail = AILLEURS[t.numero] || {};
+      if (ail[nm.texte] === null) { return; }
+      var ou = ail[nm.texte] || nm;
       var z = P(c, ou.lon, ou.lat), mer = nm.genre === 'mer' || nm.genre === 'ocean';
+      if (nm.genre === 'ile' && def.points.some(function (pt) { var q = P(c, pt.lon, pt.lat); return Math.abs(q[0] - z[0]) < 50 * k && Math.abs(q[1] - z[1]) < 26 * k; })) { return; }
       var taille = (nm.genre === 'ocean' ? 17 : (nm.genre === 'terre' ? 13 : 12)) * (nm.petit ? 0.85 : 1) * k;
       s += '<text x="' + n1(z[0]) + '" y="' + n1(z[1]) + '" font-size="' + n1(taille) + '" text-anchor="middle"' +
         (mer ? ' font-style="italic"' : '') + (nm.genre === 'terre' ? ' letter-spacing="' + n1(1.6 * k) + '" fill="#16242e" opacity="0.72"' : '') + '>' + esc(nm.texte) + '</text>';
@@ -167,7 +177,7 @@
     /* rose des vents */
     var rose = c.rose || { lon: ca.lon0 + (ca.lon1 - ca.lon0) * 0.17, lat: ca.lat0 + (ca.lat1 - ca.lat0) * 0.13, rayon: 46 };
     var rz = P(c, rose.lon, rose.lat), rr = Math.min(rose.rayon, 46) * k;
-    if (!c.rose) { rz = [ca.x + ca.w * 0.16, ca.y + ca.h * 0.86]; rr = 40 * k; }
+    if (!c.rose) { var fr = (ca.f && ca.f.rose) || [0.16, 0.86]; rz = [ca.x + ca.w * fr[0], ca.y + ca.h * fr[1]]; rr = 40 * k; }
     s += '<g transform="translate(' + n1(rz[0]) + ' ' + n1(rz[1]) + ')" stroke="#4a5a63" fill="none" stroke-width="' + n1(0.8 * k) + '">';
     s += '<circle r="' + n1(rr) + '"/><circle r="' + n1(rr * 0.72) + '" stroke-dasharray="' + n1(1.5 * k) + ' ' + n1(3 * k) + '"/>';
     for (var a = 0; a < 16; a++) {
@@ -186,6 +196,11 @@
     s += '<path d="' + toute + '" fill="none" stroke="#fffdf7" stroke-opacity="0.7" stroke-width="' + n1(4.5 * k) + '" stroke-linejoin="round"/>';
     s += '<path d="' + toute + '" fill="none" stroke="#9c1a5b" stroke-width="' + n1(1.7 * k) + '" stroke-dasharray="' + n1(1.2 * k) + ' ' + n1(5.5 * k) + '" stroke-linecap="round" stroke-linejoin="round"/>';
 
+    /* où est le bateau : les étiquettes s'écartent de lui */
+    var tpB = parametre(etat), posB = pointSur(segs, tpB);
+    function pres(x, y, d) { return Math.abs(x - posB.x) < d * k && Math.abs(y - posB.y) < d * k; }
+    var reperes = def.points.map(function (pt) { return P(c, pt.lon, pt.lat); });
+
     /* points du dimanche */
     var points = etat.historique.filter(function (h) { return (h.traversee || 1) === t.numero; });
     s += '<g font-family="IBM Plex Mono, ui-monospace, Menlo, monospace" font-size="' + n1(10.5 * k) + '">';
@@ -195,7 +210,8 @@
       var croix = '<path d="M' + n1(z.x - b) + ' ' + n1(z.y - b) + 'l' + n1(2 * b) + ' ' + n1(2 * b) + 'M' + n1(z.x + b) + ' ' + n1(z.y - b) + 'l' + n1(-2 * b) + ' ' + n1(2 * b) +
         '" stroke="#16242e" stroke-width="' + n1(1.3 * k) + '" fill="none"/>';
       if (grand) {
-        var dernier = i >= points.length - 4;
+        var dernier = i >= points.length - 4 && !pres(z.x, z.y, 46) &&
+          !reperes.some(function (q) { return Math.abs(q[0] - z.x) < 60 * k && Math.abs(q[1] - z.y) < 20 * k; });
         s += '<g class="point-dimanche" data-action="sillage" data-arg="' + h.semaine + '" tabindex="0" role="button" aria-label="' +
           esc('Point du ' + FQ.dateCourte(h.date)) + '"><circle cx="' + n1(z.x) + '" cy="' + n1(z.y) + '" r="' + n1(16 * k) + '" fill="#fffdf7" fill-opacity="0.01"/>' + croix +
           (dernier ? '<text x="' + n1(z.x + 9 * k) + '" y="' + n1(z.y + 13 * k) + '" fill="#16242e" stroke="#d7e6e6" stroke-width="' + n1(3 * k) + '" paint-order="stroke">' +
@@ -217,7 +233,13 @@
       } else {
         s += '<circle cx="' + n1(z[0]) + '" cy="' + n1(z[1]) + '" r="' + n1(4.2 * k) + '" fill="#fffdf7" stroke="#9c1a5b" stroke-width="' + n1(1.5 * k) + '"/>';
       }
-      var cote = COTE[pt.id] || 'o', dx = (cote.indexOf('e') >= 0 ? 11 : -11) * k, dy = (cote.indexOf('s') >= 0 ? 17 : (cote.indexOf('n') >= 0 ? -9 : 4.5)) * k;
+      var cote = COTE[t.numero + ':' + pt.id] || COTE[pt.id] || 'o', sousLeBateau = !o.sansBateau && pres(z[0], z[1], 20);
+      if (sousLeBateau) {
+        s += '<text x="' + n1(z[0]) + '" y="' + n1(z[1] + 24 * k) + '" text-anchor="middle" fill="#16242e" stroke="#f3eee1" stroke-opacity="0.85" stroke-width="' + n1(3.4 * k) +
+          '" paint-order="stroke" stroke-linejoin="round"' + (i === vue.segment + 1 && !vue.arrivee ? ' font-weight="600"' : '') + '>' + esc(pt.nom) + '</text>';
+        return;
+      }
+      var dx = (cote.indexOf('e') >= 0 ? 11 : -11) * k, dy = (cote.indexOf('s') >= 0 ? 17 : (cote.indexOf('n') >= 0 ? -9 : 4.5)) * k;
       s += '<text x="' + n1(z[0] + dx) + '" y="' + n1(z[1] + dy) + '" text-anchor="' + (dx > 0 ? 'start' : 'end') +
         '" fill="#16242e" stroke="#f3eee1" stroke-opacity="0.85" stroke-width="' + n1(3.4 * k) + '" paint-order="stroke" stroke-linejoin="round"' +
         (i === vue.segment + 1 && !vue.arrivee ? ' font-weight="600"' : '') + '>' + esc(pt.nom) + '</text>';
@@ -261,12 +283,16 @@
     if (grand || o.cartouche) {
       var cz = c.cartouche ? P(c, c.cartouche.lon, c.cartouche.lat) : [ca.x + ca.w * 0.045, ca.y + ca.h * 0.045 + 12 * k];
       if (!c.cartouche || cz[0] < ca.x + 2 * m) { cz = [ca.x + 2.4 * m, ca.y + 2.4 * m + 6 * k]; }
-      var titre = 'De ' + def.de + ' à ' + def.a, lg = Math.max(titre.length * 7.2, 150) * k;
+      if (ca.f && ca.f.cartouche) { cz = [ca.x + ca.w * ca.f.cartouche[0], ca.y + ca.h * ca.f.cartouche[1]]; }
+      var titre = 'De ' + def.de + ' à ' + def.a, l2 = 'Traversée ' + t.numero + ' — ' + def.nom,
+        l3 = sansChiffres ? '' : 'une étape : ' + FQ.nombre(t.etape) + ' milles',
+        lg = Math.max(titre.length * 7.7, l2.length * 6.1, 150) * k, ht = (l3 ? 68 : 50) * k;
       s += '<g font-family="Source Serif 4, Iowan Old Style, Palatino, Georgia, serif">' +
-        '<rect x="' + n1(cz[0]) + '" y="' + n1(cz[1]) + '" width="' + n1(lg + 22 * k) + '" height="' + n1(50 * k) + '" fill="#f3eee1" stroke="#16242e" stroke-width="' + n1(1 * k) + '"/>' +
-        '<text x="' + n1(cz[0] + 11 * k) + '" y="' + n1(cz[1] + 20 * k) + '" font-size="' + n1(14 * k) + '" font-weight="600" fill="#16242e">' + esc(titre) + '</text>' +
-        '<text x="' + n1(cz[0] + 11 * k) + '" y="' + n1(cz[1] + 39 * k) + '" font-size="' + n1(12 * k) + '" font-style="italic" fill="#4a5a63">' +
-        esc('Traversée ' + t.numero + ' — ' + def.nom + (sansChiffres ? '' : ' — une étape : ' + t.etape + ' milles')) + '</text></g>';
+        '<rect x="' + n1(cz[0]) + '" y="' + n1(cz[1]) + '" width="' + n1(lg + 22 * k) + '" height="' + n1(ht) + '" fill="#f3eee1" stroke="#16242e" stroke-width="' + n1(1 * k) + '"/>' +
+        '<rect x="' + n1(cz[0] + 3 * k) + '" y="' + n1(cz[1] + 3 * k) + '" width="' + n1(lg + 16 * k) + '" height="' + n1(ht - 6 * k) + '" fill="none" stroke="#16242e" stroke-width="' + n1(0.5 * k) + '"/>' +
+        '<text x="' + n1(cz[0] + 11 * k) + '" y="' + n1(cz[1] + 22 * k) + '" font-size="' + n1(14 * k) + '" font-weight="600" fill="#16242e">' + esc(titre) + '</text>' +
+        '<text x="' + n1(cz[0] + 11 * k) + '" y="' + n1(cz[1] + 40 * k) + '" font-size="' + n1(12 * k) + '" font-style="italic" fill="#4a5a63">' + esc(l2) + '</text>' +
+        (l3 ? '<text x="' + n1(cz[0] + 11 * k) + '" y="' + n1(cz[1] + 57 * k) + '" font-size="' + n1(11 * k) + '" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace" fill="#4a5a63">' + esc(l3) + '</text>' : '') + '</g>';
     }
     s += '</svg>';
     return s;

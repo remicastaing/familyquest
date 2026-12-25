@@ -164,6 +164,11 @@
       return s + H.titre('Escale en vue') + '<p class="escale-nom">' + picto('ancre', 22) + '<span><strong>' + esc(H.maj(na)) + '</strong> — ' +
         esc(H.escale(attendue.choix) || 'escale à choisir') + '</span></p><p class="note">Prévue ' + esc(FQ.dateLongue(attendue.prevueLe)) + '.</p></section>';
     }
+    if (etat.effacement >= 5 && v.positionEstimee) {      /* sans instruments : l'escale de la semaine, à l'estime */
+      var ee = FQ.escaleDe(etat, v.positionEstimee.id);
+      return s + H.titre('Escale de la semaine') + '<p class="escale-nom">' + picto('ancre', 22) + '<span><strong>' + esc(H.maj(v.positionEstimee.nom)) + '</strong> — ' +
+        (ee && ee.choix ? esc(H.escale(ee.choix)) : 'à choisir au carré') + (ee && ee.tenueLe ? ' (tenue)' : '') + '</span></p></section>';
+    }
     if (v.arrivee || !v.prochaineEscale) { return ''; }
     var pe = FQ.escaleDe(etat, v.prochaineEscale.id);
     s += H.titre('Prochaine escale') + '<p class="escale-nom">' + picto('ancre', 22) + '<span><strong>' + esc(H.maj(v.prochaineEscale.nom)) + '</strong> — ' +
@@ -312,9 +317,9 @@
           '<span class="tache-gestes">' + esc(b.gestes.join(' · ')) + '</span>' + H.etat(eb[0], eb[1], eb[2]) + '</button>';
       }).join('') + '</div></section>';
     } else if (e <= 3) {
-      s += '<section class="zone">' + H.titre('Poste') + m.blocs.map(function (b) {
-        return '<p class="ligne-lue"><strong>' + esc(b.nom) + '</strong> — ' + esc(b.gestes.join(', ')) + (e === 2 ? ' ' + H.etat('évalué au carré', 'gris') : '') + '</p>';
-      }).join('') + '</section>';
+      s += '<section class="zone">' + H.titre('Poste', e === 2 ? 'évalué au carré, dimanche' : '') + '<div class="blocs blocs--lus">' + m.blocs.map(function (b) {
+        return '<p class="ligne-lue"><strong>' + esc(b.nom) + '</strong> — ' + esc(b.gestes.join(', ')) + '</p>';
+      }).join('') + '</div></section>';
     }
     /* D. quart, E. pavillon gris */
     if (e <= 4) { s += zoneQuart(ctx, m); }

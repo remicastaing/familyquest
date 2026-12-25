@@ -15,6 +15,7 @@ const URL = 'file://' + path.join(RACINE, 'index.html');
 const CAPTURES = path.join(__dirname, 'captures');
 const FORMATS = { tablette: { width: 1180, height: 820 }, telephone: { width: 390, height: 844 } };
 const sauf = process.argv.includes('--sans-captures');
+const vite = process.argv.includes('--vite');          /* saute le Récit et la revue des écrans (mise au point) */
 const problemes = [];
 let etape = 'ouverture';
 
@@ -51,6 +52,7 @@ async function parcourir(navigateur, format) {
   await page.reload();
   await page.waitForSelector('.regie-pas');
 
+  if (!vite) {
   /* 1. le Récit, du premier au dernier pas */
   const total = await page.evaluate(() => FQ_DATA.recit.length);
   for (let n = 1; n <= total; n++) {
@@ -80,6 +82,8 @@ async function parcourir(navigateur, format) {
       if (ecran === 'armement') { await page.evaluate(() => { FQ_APP.ui.acteur = FQ_APP.ui.etat.membres.filter(m => m.adulte)[0].id; FQ_APP.rendre(); }); }
       await verifier(page, format + '-pas' + pas + '-' + ecran);
     }
+  }
+
   }
 
   /* 3. mode Libre : une journée jouée à la main, depuis le lundi 4 janvier */
@@ -172,6 +176,89 @@ async function parcourir(navigateur, format) {
   const tenu = await page.evaluate(() => FQ_APP.ui.etat.semaine.carreTenu && FQ_APP.ui.etat.escales[1].choix);
   if (tenu !== 'E03') { noter('le carré guidé n\u2019aboutit pas (escale : ' + tenu + ')'); }
 
+  /* 4 bis. gestes moins courants, chacun vérifié dans l'état du moteur */
+  const libre = async (pas, qui, ecran) => {
+    await page.evaluate(n => FQ_APP.allerAuPas(n, true), pas);
+    await clic(page, '[data-action="regie_mode"][data-arg="libre"]');
+    await page.evaluate(([q, e]) => { FQ_APP.ui.acteur = q; FQ_APP.ui.legende = false; location.hash = '#' + e; FQ_APP.rendre(); }, [qui, ecran]);
+    await page.waitForTimeout(40);
+  };
+  const lire = f => page.evaluate(f);
+  etape = format + ' geste pavillon';
+  await libre(3, 'claire', 'poste');
+  await clic(page, '[data-action="dialogue"][data-arg="pavillon"]');
+  await clic(page, '[data-action="valider"]');
+  if (!(await lire(() => FQ.vue(FQ_APP.ui.etat).pavillonsHisses.indexOf('claire') >= 0))) { noter('le pavillon gris de Claire n\u2019est pas hissé'); }
+  await verifier(page, format + '-geste-pavillon');
+  etape = format + ' geste permission';
+  await libre(8, 'claire', 'poste');
+  const avantPermission = await lire(() => FQ.membre(FQ_APP.ui.etat, 'claire').souffle);
+  await clic(page, '[data-action="permission"][data-arg="heure_tranquille"]');
+  if ((await lire(() => FQ.membre(FQ_APP.ui.etat, 'claire').souffle)) !== avantPermission - 6) { noter('Une heure tranquille ne coûte pas 6 Souffle'); }
+  await clic(page, '[data-action="permission"][data-arg="soiree_libre"]');
+  if (!/Souffle/.test(await page.locator('.bande--refus').innerText().catch(() => ''))) { noter('refus attendu : pas assez de Souffle'); }
+  await clic(page, '[data-action="dialogue"][data-arg="offrir"][data-arg2="premier_servi"]');
+  await clic(page, '#dialogue [data-action="choix"][data-arg2="sacha"]');
+  await verifier(page, format + '-geste-offrir');
+  await clic(page, '[data-action="valider"]');
+  if ((await lire(() => FQ.membre(FQ_APP.ui.etat, 'claire').souffle)) !== avantPermission - 7) { noter('offrir « Premier servi » ne coûte pas 1 Souffle'); }
+  etape = format + ' geste escale';
+  await libre(15, 'sacha', 'pont');
+  await clic(page, '[data-action="tenir_escale"]');
+  if ((await lire(() => FQ_APP.ui.etat.escales[0].tenueLe)) !== '2027-01-09') { noter('l\u2019escale d\u2019Ouessant n\u2019est pas tenue'); }
+  await verifier(page, format + '-geste-escale-tenue');
+  etape = format + ' geste à reprendre';
+  await libre(4, 'claire', 'livre');
+  await clic(page, 'button.ligne');
+  await verifier(page, format + '-geste-ligne');
+  await clic(page, '[data-action="ligne_geste"][data-arg="a_reprendre"]');
+  if (!(await lire(() => FQ_APP.ui.etat.journal.some(l => l.statut === 'a_reprendre')))) { noter('« à reprendre » ne marque aucune ligne'); }
+  etape = format + ' geste mouillage';
+  await libre(3, 'sacha', 'pont');
+  for (let k = 0; k < 3; k++) { await clic(page, '[data-action="regie_jour"]'); }
+  if ((await lire(() => FQ_APP.ui.etat.mode)) !== 'mouillage') { noter('trois jours sans point du soir : pas de mouillage'); }
+  await verifier(page, format + '-geste-mouillage');
+  await clic(page, '[data-action="lever_ancre"]');
+  if ((await lire(() => FQ_APP.ui.etat.mode)) !== 'navigation') { noter('lever l\u2019ancre ne remet pas en route'); }
+  etape = format + ' geste verdict';
+  await libre(28, 'claire', 'livre');
+  await clic(page, '.barre-livre [data-action="point_du_soir"]');
+  await verifier(page, format + '-geste-verdict');
+  await clic(page, '[data-action="verdict"][data-arg="belle"]');
+  if ((await lire(() => FQ_APP.ui.etat.jour.verdict)) !== 'belle') { noter('étape 3 : le verdict du soir ne s\u2019enregistre pas'); }
+  etape = format + ' geste voile';
+  await libre(31, 'julien', 'pont');
+  await clic(page, '[data-action="regie_jour"]');
+  if (!(await page.locator('.voile').count())) { noter('étape 4 : la tablette ne dort pas le lundi'); }
+  await verifier(page, format + '-geste-voile');
+  await clic(page, '[data-action="voile_lever"]');
+  if (await page.locator('.voile').count()) { noter('le voile ne se lève pas'); }
+  etape = format + ' geste désarmement';
+  await libre(32, 'claire', 'carre');
+  await clic(page, '[data-action="ouvrir_carre"]');
+  await page.evaluate(() => { FQ_APP.ui.temps = 6; FQ_APP.rendre(); });
+  await clic(page, '[data-action="dialogue"][data-arg="desarmer"]');
+  await verifier(page, format + '-geste-desarmer');
+  await clic(page, '[data-action="valider"]');
+  if ((await lire(() => FQ_APP.ui.etat.mode)) !== 'desarme') { noter('le désarmement n\u2019aboutit pas'); }
+  if ((await page.locator('.rail-lien').count()) !== 2) { noter('désarmé : le rail devrait ne garder que le Livre et la Carte'); }
+  etape = format + ' Le Poulpe';
+  await libre(1, 'claire', 'armement');
+  await clic(page, '[data-action="famille"][data-arg="garnier"]');
+  if ((await lire(() => FQ_APP.ui.etat.bateau.nom)) !== 'Le Poulpe') { noter('Le Poulpe ne se charge pas'); }
+  await clic(page, '[data-action="regie_jour"]');
+  await clic(page, '.bord-portraits [data-arg="tom"]');
+  await page.evaluate(() => { location.hash = '#poste'; });
+  await page.waitForTimeout(40);
+  await clic(page, '[data-action="fond"]');
+  if ((await lire(() => FQ_APP.ui.etat.navire.cumul)) !== 5) { noter('Le Poulpe n\u2019avance pas de 5 milles'); }
+  await verifier(page, format + '-poulpe-poste');
+  for (const ecran of ['pont', 'manoeuvres', 'livre', 'carre', 'carte', 'armement']) {
+    await page.evaluate(e => { location.hash = '#' + e; }, ecran);
+    await page.waitForTimeout(40);
+    await verifier(page, format + '-poulpe-' + ecran);
+  }
+
   /* 5. régie : repli, réinitialisation */
   etape = format + ' régie';
   await clic(page, '.regie-plier');
@@ -199,5 +286,5 @@ async function parcourir(navigateur, format) {
     problemes.slice(0, 60).forEach(p => console.error(' - ' + p));
     process.exit(1);
   }
-  console.log('Parcours : tout passe (Récit de 1 à 34, écrans, mode Libre, carré guidé, régie), en 1180 × 820 et en 390 × 844.');
+  console.log('Parcours : tout passe (Récit de 1 à 34, écrans, mode Libre, carré guidé, gestes moins courants, Le Poulpe, régie), en 1180 × 820 et en 390 × 844.');
 })();

@@ -7,11 +7,11 @@ travail est interrompu, reprendre à la première case non cochée.
 - [x] 2. Ossature de l'interface (navigation, régie, Récit, Libre, réinitialisation, sauvegarde)
 - [x] 3. Les sept écrans et le Carré guidé
 - [x] 4. Étapes d'effacement et états de saut
-- [ ] 5. Finition visuelle, test de parcours, README
+- [x] 5. Finition visuelle, test de parcours, README
 
 ## État
 
-Jalons 1 à 4 terminés. `node --test tests/` passe (27 tests) ; `node tests/parcours.js`
+Les cinq jalons sont terminés. `node --test tests/` passe (27 tests) ; `node tests/parcours.js`
 passe aux deux formats (Récit de 1 à 34, sept écrans à six moments, une journée
 en mode Libre, carré guidé, gestes moins courants — pavillon, permission,
 escale, « à reprendre », mouillage, verdict du soir de l'étape 3, voile de
@@ -24,4 +24,10 @@ ni texte « undefined ». Rien n'a été corrigé dans le dossier.
 cartons), étape 5 (sans instruments, escale de la semaine à l'estime),
 étape 6 (page de garde, rail réduit).
 
-Reste : la dernière passe visuelle sur captures (jalon 5).
+Finition : captures regardées aux deux formats (1180 × 820 et 390 × 844) à
+plusieurs reprises ; corrigés en chemin le cartouche et la rose des cinq cartes,
+les étiquettes qui se chevauchaient, la frise du Carré, la page de garde, le
+poste de l'étape 5, la trêve (qui laisse voir la régie), les dialogues hauts.
+
+Fragile ou manquant : voir « Limites connues » dans `README.md`. Second lot :
+Le Poulpe se charge depuis l'Armement, en mode Libre, et le parcours le joue.

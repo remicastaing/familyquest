@@ -399,7 +399,7 @@ tbody th .med { vertical-align: middle; margin-right: 4px; }
 
 /* ------------------------------------------------------------------ dialogues, bandes, voiles */
 .fond-dialogue { position: fixed; inset: 0; z-index: 50; background: rgba(15, 28, 38, 0.5); display: grid; place-items: center; padding: 16px 16px calc(16px + var(--regie)); overflow-y: auto; }
-.dialogue { width: min(560px, 100%); max-height: 100%; display: flex; flex-direction: column; background: var(--papier); border: 1px solid var(--encre); box-shadow: 4px 4px 0 rgba(15, 28, 38, 0.35); }
+.dialogue { width: min(560px, 100%); max-height: calc(100vh - 32px - var(--regie)); display: flex; flex-direction: column; background: var(--papier); border: 1px solid var(--encre); box-shadow: 4px 4px 0 rgba(15, 28, 38, 0.35); }
 .dialogue--large { width: min(860px, 100%); }
 .dialogue:focus { outline: none; }
 .dialogue-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 20px; border-bottom: 1px solid var(--encre); background: var(--blanc); }
@@ -448,9 +448,10 @@ tbody th .med { vertical-align: middle; margin-right: 4px; }
 }
 .bande .picto { margin-top: 3px; color: var(--bleu); }
 .bande--refus { border-left-color: var(--rouge); }
+.fond-dialogue ~ .bande--annonce { display: none; }
 .bande--refus .picto { color: var(--rouge); }
 
-.treve { position: fixed; inset: 0; z-index: 58; background: var(--nuit); color: var(--papier); display: grid; place-items: center; padding: 24px 24px calc(24px + var(--regie)); }
+.treve { position: fixed; inset: 0 0 var(--regie) 0; z-index: 58; background: var(--nuit); color: var(--papier); display: grid; place-items: center; padding: 24px; }
 .treve-cadre { text-align: center; max-width: 560px; display: grid; gap: 10px; justify-items: center; }
 .treve-titre { font-size: 64px; line-height: 1; margin-top: 8px; }
 .treve-texte { font-size: 24px; line-height: 1.3; }

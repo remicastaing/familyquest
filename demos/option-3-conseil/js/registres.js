@@ -111,10 +111,10 @@
       (p.partis && p.partis.length ? '<p class="note">' + p.partis.map(prenom).join(', ') + ' a quitté la table : conseil minimal.</p>' : '') +
       (fant ? '<p class="note">Carte Fantaisie : ' + esc(fant.titre) + '.</p>' : '') +
       (p.merci ? '<figure class="merci-garde">' + I.cadre(p.merci.dessin) + '<figcaption><span class="main">' + esc(p.merci.texte) + '</span><span class="note">' + esc(prenom(p.merci.de)) + ' à ' + esc(prenom(p.merci.pour)) + ' — dessiné par le Scribe (illustration simulée)</span></figcaption></figure>' : '') +
-      (p.verdicts.length ? '<h3>Les verdicts</h3><ul class="verdicts">' + p.verdicts.map(function (v) {
+      (p.verdicts.some(function (v) { return v.verdict !== 'non_dit'; }) ? '<h3>Les verdicts</h3><ul class="verdicts">' + p.verdicts.map(function (v) {
         return '<li>' + marque(v.membre, 26) + '<span class="main">' + esc(v.phrase) + '</span><span class="leverdict">' + I.verdict(v.verdict) + D.VERDICTS[v.verdict] + (v.sortie ? ' — ' + D.SORTIES[v.sortie].nom.toLowerCase() : '') + (v.reformule ? ' — reformulé' : '') + (v.acquis ? ' — acquis' : '') + '</span></li>';
       }).join('') + '</ul>' : '') +
-      (d ? '<h3>Le Défi</h3><p>' + esc(d.texte) + ' : ' + (d.nonConstate ? 'non constaté ce soir (' + d.compteur + ' sur ' + d.cible + ').' : d.tenu ? 'tenu.' : 'non tenu, ' + d.compteur + ' sur ' + d.cible + '.') + '</p>' : '') +
+      (d && p.format !== 'eclair' ? '<h3>Le Défi</h3><p>' + esc(d.texte) + ' : ' + (d.nonConstate ? 'non constaté ce soir (' + d.compteur + ' sur ' + d.cible + ').' : d.tenu ? 'tenu.' : 'non tenu, ' + d.compteur + ' sur ' + d.cible + '.') + '</p>' : '') +
       (p.confirmations && p.confirmations.length ? '<p class="note">« Ça tient toujours ? » — ' + p.confirmations.map(function (c) { var e = E.trouver(s.engagements, c.engagement); return esc(e ? e.titre : '') + ' : ' + esc(c.reponse); }).join(' ; ') + '.</p>' : '') +
       (p.decisions.length ? '<h3>Les décisions</h3><ul class="decisions">' + p.decisions.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
       (p.usages && p.usages.length ? '<p class="note">Socle opposé : ' + p.usages.map(function (u) { return '« ' + esc(u.idee) + ' » — ' + esc(u.motif); }).join(' ; ') + '</p>' : '') +

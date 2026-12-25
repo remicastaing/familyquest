@@ -199,11 +199,11 @@
     var c = s.conseil, attente = E.sujetsEnAttente(s).filter(function (b) { return c.ecartes.indexOf(b.id) === -1; });
     var fant = c.fantaisie ? E.trouver(D.FANTAISIES, c.fantaisie) : null, due = !fant && E.fantaisieDue(s);
     var odj = c.ordreDuJour.map(function (id) { return E.trouver(s.boite, id); }).filter(Boolean), sel = f('o.sujets', c.ordreDuJour);
-    var sansSujet = !E.aUnTempsSujets(c.format);
+    var sansSujet = c.tempsListe.indexOf('sujets') === -1;
     return '<div class="objets-ouverture"><button type="button" class="geste-objet' + (c.bougie ? ' fait' : '') + '" data-a="bougie">' + I.bougie(c.bougie) + '<span>' + (c.bougie ? 'La bougie est allumée' : 'Allumer la bougie') + '</span><small>' + esc(prenom(c.roles.hote)) + ', Hôte</small></button>' +
       '<button type="button" class="geste-objet' + (c.panier ? ' fait' : '') + '" data-a="panier">' + I.panier(c.panier) + '<span>' + (c.panier ? 'Les téléphones sont au panier' : 'Téléphones au panier') + '</span></button>' +
       (fant ? '<div class="geste-objet fait carte-f"><b>' + esc(fant.titre) + '</b><span>' + esc(fant.texte) + '</span><small>' + esc(fant.precision || '') + '</small></div>' : due ? '<button type="button" class="geste-objet" data-a="fantaisie">' + I.dosDeCarte() + '<span>Retourner la carte Fantaisie</span></button>' : '') + '</div>' +
-      '<h2>L\'ordre du jour</h2><ol class="odj grand"><li>Les mercis</li><li>' + (c.reprise ? 'Les nouvelles' : 'Le bilan') + '</li>' + (c.tempsListe.indexOf('defi') !== -1 ? '<li>Le Défi</li>' : '') +
+      '<h2>L\'ordre du jour</h2><ol class="odj grand">' + (c.tempsListe.indexOf('mercis') !== -1 ? '<li>Les mercis</li>' : '') + (c.tempsListe.indexOf('bilan') !== -1 || c.tempsListe.indexOf('nouvelles') !== -1 ? '<li>' + (c.reprise ? 'Les nouvelles' : 'Le bilan') + '</li>' : '') + (c.tempsListe.indexOf('defi') !== -1 ? '<li>Le Défi</li>' : '') +
       (c.format === 'grand' ? '<li>La saison : la charte relue, l\'Inventaire, les fiertés, le projet</li>' : sansSujet ? '' : odj.length ? odj.map(function (b) {
         return '<li class="sujet"><span class="papier-deplie"><span class="genre">' + (b.type === 'probleme' ? 'Un problème' : D.GENRES_DEMANDE[b.genre] || 'Une demande') + (b.prioritaire ? ' ' + I.epingle() : '') + (b.conseilsAttendus >= 2 ? ' <span class="dernier">dernier conseil</span>' : '') + '</span><span class="main">' + esc(b.titre || b.texte) + '</span></span></li>';
       }).join('') : '<li class="note">Pas de sujet ce soir. La Boîte est vide : c\'est une bonne nouvelle.</li>') + (c.tempsListe.indexOf('engagements') !== -1 ? '<li>Les engagements</li>' : '') + '</ol>' +
@@ -295,8 +295,10 @@
   function recapVerdicts(s) {
     var c = s.conseil;
     return '<ul class="verdicts-dits">' + auBilan(s).map(function (e) {
-      var v = c.verdicts[e.id], so = c.sorties[e.id];
-      return '<li>' + marque(e.membre, 34) + '<p class="main">' + esc(E.phrase(e)) + '</p><p class="leverdict">' + (v ? I.verdict(v) + D.VERDICTS[v] + (so ? ' — ' + D.SORTIES[so.sortie].nom.toLowerCase() : '') + (e.sortant === 'acquis' ? ' — déclaré acquis : ' + esc(e.titre) : '') + (c.reformulations[e.id] === 'due' ? ' — à reformuler tout à l\'heure' : '') : 'pas encore dit') + '</p></li>';
+      var v = c.verdicts[e.id], so = c.sorties[e.id], l = e.mode === 'compte' && e.ligne ? E.ligne(s, e) : null;
+      /* Ce que comptaient les encoches reste lisible à côté du verdict dit : un fait, en petit, pas un jugement. */
+      var compte = l && l.occasions ? '<span class="compte-encoches">' + l.encoches + (l.encoches > 1 ? ' encoches' : ' encoche') + ' sur ' + l.occasions + ', seuil ' + l.seuil + '</span>' : '';
+      return '<li>' + marque(e.membre, 34) + '<p class="main">' + esc(E.phrase(e)) + '</p><p class="leverdict">' + (v ? I.verdict(v) + D.VERDICTS[v] + (so ? ' — ' + D.SORTIES[so.sortie].nom.toLowerCase() : '') + (e.sortant === 'acquis' ? ' — déclaré acquis : ' + esc(e.titre) : '') + (c.reformulations[e.id] === 'due' ? ' — à reformuler tout à l\'heure' : '') : 'pas encore dit') + compte + '</p></li>';
     }).join('') + '</ul>';
   }
   SC.bilan = function (s) {
@@ -538,7 +540,7 @@
     } else {
       corps = '<p class="consigne">Un projet pour la saison qui vient.</p>' + (c.projetChoisi ? '<p class="main grande">' + esc(s.saison.projet) + '</p>' : libre() ? '<label class="etiquette">Le projet retenu' + champ('pj.texte', '') + '</label><p>' + bouton('Choisir ce projet', 'projet', {}, 'plein') + '</p>' : '');
     }
-    return fil + corps + (libre() && pas < 4 ? '<p>' + bouton('Page suivante : ' + P[pas].nom.toLowerCase(), 'pas-suivant', {}, 'petit') + '</p>' : '');
+    return fil + corps + (libre() && pas < 4 ? '<p>' + bouton('Page suivante : ' + P[pas].nom.charAt(0).toLowerCase() + P[pas].nom.slice(1), 'pas-suivant', {}, 'petit') + '</p>' : '');
   };
   X['charte-relire'] = function () {
     var s = A.etat, ret = f('sa.retirees', []);

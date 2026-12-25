@@ -213,7 +213,7 @@
 .piles h4 b { margin-left: auto; font-size: 22px; }
 .piles .poser { position: absolute; right: 44px; top: 4px; margin: 0; }
 .cartes-inv { display: flex; flex-wrap: wrap; gap: 4px; }
-.carte-inv { font: inherit; font-size: 14px; background: var(--papier); color: var(--encre); border: 0; border-top: 4px solid var(--bois); border-radius: 2px; padding: 3px 7px; cursor: pointer; min-height: 30px; text-align: left; }
+.carte-inv { font: inherit; font-size: 14px; background: var(--papier); color: var(--encre); border: 0; border-top: 4px solid var(--bois); border-radius: 2px; padding: 6px 10px; cursor: pointer; min-height: 44px; text-align: left; }
 .carte-inv:disabled { cursor: default; }
 .carte-inv.pris { box-shadow: 0 0 0 3px var(--flamme); }
 .carte-inv.d0 { border-top-color: #B5562B; } .carte-inv.d1 { border-top-color: #8A6420; } .carte-inv.d2 { border-top-color: #3F6C8F; } .carte-inv.d3 { border-top-color: #7A5230; }
@@ -300,3 +300,5 @@
   .dictee-verdicts li { grid-template-columns: 30px 1fr; }
   .dictee-verdicts .choix { grid-column: 1 / -1; }
 }
+
+.leverdict .compte-encoches { margin-left: 12px; font-size: 14px; color: rgba(251, 239, 213, .62); }

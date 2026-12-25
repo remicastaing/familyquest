@@ -1,7 +1,7 @@
 ---
 type: index
 projet: FQ — gamification de la vie familiale
-maj: 2026-12-24
+maj: 2026-12-25
 ---
 
 # FQ — index du vault
@@ -23,6 +23,14 @@ concepts, journal.
 - [[option-4-compagnonnage]] — maîtrise de savoir-faire réels et droits durables ; récit chez les Garnier.
 - [[option-5-comptoir]] — économie de jetons encadrée, à retrait programmé ; récit chez les Petit-Diallo.
 
+## Démonstrateurs — une option, un prototype cliquable (🟡 à valider)
+Contrat commun, mode d'emploi et adresses des pages : `demos/README.md` (hors vault). Chaque démonstrateur rejoue le récit de sa famille pas à pas (mode Récit) et se laisse manipuler (mode Libre).
+- [[option-1-dossier]] — L'Équipage : dossier de réalisation (arbitrages, modèle de données, règles formalisées, écrans, scénario du récit) ; démonstrateur dans `demos/option-1-equipage/`.
+- [[option-2-dossier]] — Le Monde commun ; `demos/option-2-monde-commun/`.
+- [[option-3-dossier]] — Le Conseil ; `demos/option-3-conseil/`.
+- [[option-4-dossier]] — Le Compagnonnage (téléphone d'abord) ; `demos/option-4-compagnonnage/`.
+- [[option-5-dossier]] — Le Comptoir ; `demos/option-5-comptoir/`.
+
 ## Lectures
 _(aucune note de lecture pour l'instant — déposer les PDF dans `lectures/` puis ingérer)_
 
@@ -36,3 +44,4 @@ _(aucune note de lecture pour l'instant — déposer les PDF dans `lectures/` pu
 ## Journal
 - [[2026-09-19]]
 - [[2026-12-24]]
+- [[2026-12-25]]

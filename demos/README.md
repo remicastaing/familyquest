@@ -13,6 +13,21 @@ essayer** ce que racontent les documents, puis choisir ou combiner.
 | `option-4-compagnonnage/` | Le Compagnonnage | Garnier | `docs/conception/realisation/option-4-dossier.md` |
 | `option-5-comptoir/` | Le Comptoir | Petit-Diallo | `docs/conception/realisation/option-5-dossier.md` |
 
+Pages hébergées (privées, ouvrables par leur seul propriétaire depuis
+l'application Claude) :
+
+| Option | Page | Récit | Recette |
+|---|---|---|---|
+| 1 L'Équipage | <https://claude.ai/artifact/9PbbV3zuCyyBCXV1AFfPoL> | 34 pas | `option-1-equipage/RECETTE.md` |
+| 2 Le Monde commun | <https://claude.ai/artifact/N3zbWLJxwSp5HTdyEcFqhY> | 30 pas | `option-2-monde-commun/RECETTE.md` |
+| 3 Le Conseil | <https://claude.ai/artifact/965L1vouhvFHAJWx38V2oF> | 35 pas | `option-3-conseil/RECETTE.md` |
+| 4 Le Compagnonnage | <https://claude.ai/artifact/BzUxfXj2wm4DaYK2Nb2X3S> | 35 pas | `option-4-compagnonnage/RECETTE.md` |
+| 5 Le Comptoir | <https://claude.ai/artifact/AC6zMf2hycCDVF3F3wLaXM> | 33 pas | `option-5-comptoir/RECETTE.md` |
+
+Chaque dossier contient un `README.md` (visite conseillée, ce qui est réel,
+ce qui est simulé, limites connues) et un `RECETTE.md` (ce qui a été
+vérifié, ce qui ne l'a pas été).
+
 Ce sont des **démonstrateurs**, pas des produits : aucune donnée réelle,
 aucun compte, aucun serveur. Les familles sont fictives.
 

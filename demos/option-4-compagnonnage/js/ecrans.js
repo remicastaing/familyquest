@@ -337,11 +337,11 @@
       var pourquoi = code === "deja_coche" ? "Coché aujourd'hui." : code ? "Pas prévu aujourd'hui." : null;
       h += '<div class="pli"><div class="pli-tete"><span class="pli-nom">' + esc(mod.nom) + "</span>" +
         '<span class="pli-compte">' + pl[p].n + " sur " + S().reglages.seuil_pli + "</span></div>" +
-        X.grillePli(pl[p].n, S().reglages.seuil_pli) +
-        '<div class="pli-actes">' + (pourquoi ? '<span class="pli-etat">' + pourquoi + "</span>"
-          : A.bouton("Fait aujourd'hui", "pli-cocher", { membre: m, pli: p }, { cls: "btn--plein" })) +
-        A.lien("Mettre de côté", "pli-de-cote", { membre: m, pli: p }, "lien--discret") + "</div>" +
-        '<p class="pli-quand">' + esc(A.maj(D.MOMENTS[mod.moment].nom)) + ", " + esc(joursDits(pl[p].jours)) + ".</p></div>";
+        '<div class="pli-ligne">' + X.grillePli(pl[p].n, S().reglages.seuil_pli) +
+        (pourquoi ? '<span class="pli-etat">' + pourquoi + "</span>"
+          : A.bouton("Fait aujourd'hui", "pli-cocher", { membre: m, pli: p }, { cls: "btn--plein" })) + "</div>" +
+        '<p class="pli-quand"><span>' + esc(A.maj(D.MOMENTS[mod.moment].nom)) + ", " + esc(joursDits(pl[p].jours)) + ".</span>" +
+        A.lien("Mettre de côté", "pli-de-cote", { membre: m, pli: p }, "lien--discret") + "</p></div>";
     });
     deCote.forEach(function (p) {
       h += '<p class="pli-cote">De côté : ' + esc(D.PLI[p].nom) + ", " + pl[p].n + " sur " + S().reglages.seuil_pli + ". " +
@@ -397,8 +397,15 @@
     D.METIERS.forEach(function (met) {
       var l = Object.keys(gg).sort().filter(function (g) { return g.slice(0, 3) === met.id && gg[g].q >= 3; });
       if (!l.length) return;
-      h += '<details class="sais"' + A.ouvert("sais-" + m + "-" + met.id, false) + "><summary>" + X.picto(met.id, 20) + "<span>" + esc(A.maj(met.nom)) + "</span>" +
+      var tenus = ["A", "C", "P"].filter(function (n) { return E.detient(S(), m, met.id + "-" + n); });
+      h += '<details class="sais"' + A.ouvert("sais-" + m + "-" + met.id, false) + "><summary>" + X.picto(met.id, 20) + '<span class="sais-nom">' + esc(A.maj(met.nom)) +
+        (tenus.length ? '<span class="sais-niveaux">' + tenus.map(function (n) { return '<span class="niveau niveau--' + n + '">' + D.NIVEAUX[n].nom + "</span>"; }).join("") + "</span>" : "") + "</span>" +
         '<span class="sais-pastilles" aria-hidden="true">' + l.map(function (g) { return X.quart(gg[g].q, 14); }).join("") + "</span></summary>" +
+        tenus.map(function (n) {
+          var x = E.brevetDe(S(), m, met.id + "-" + n);
+          if (!x.phrase) return "";
+          return '<p class="sais-phrase"><span class="niveau niveau--' + n + '">' + D.NIVEAUX[n].nom + "</span> “" + esc(x.phrase) + "”<span> — " + esc(P(x.temoin)) + ", " + E.jourMois(x.acquis_le) + "</span></p>";
+        }).join("") +
         '<div class="gestes">' + l.map(function (g) {
           var aDemander = !gg[g].montre_par && (gg[g].avec || []).length && gg[g].origine !== "j0";
           return ligneGeste(m, g, { metier: false }) + (aDemander ? '<p class="sais-qui">' + A.lien("Qui t'a montré ?", "feuille", { type: "qui", membre: m, geste: g }) + "</p>" : "");

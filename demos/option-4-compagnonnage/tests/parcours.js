@@ -89,7 +89,7 @@ async function recit(page, format) {
   verifier(JSON.stringify(await etat(page)) === JSON.stringify(E.etatAuPas(34)), "[" + format + "] l'état du pas 34 est celui du moteur");
   // en Récit, un geste n'émet rien et l'explique
   await page.evaluate(() => window.FQ_APP.allerAuPas(5, "recit"));
-  await page.click(".bloc--plis .btn");
+  await page.click(".bloc--plis .btn", { force: true });      // bouton marqué inactif : le clic doit expliquer pourquoi
   await avisContient(page, "Mode Récit", "[" + format + "] geste en mode Récit");
   verifier(JSON.stringify(await etat(page)) === JSON.stringify(E.etatAuPas(5)), "[" + format + "] le mode Récit ne modifie pas l'état");
 }
@@ -156,6 +156,10 @@ async function libre(page, format) {
   verifier((await etat(page)).plis.tom.matin.n === 1, ou + " : le pli du matin est coché");
   // un geste : vu, fait avec, puis seul trois jours de suite, puis « Qui t'a montré ? »
   await page.click('.bloc--gestes .geste[data-geste="TAB-A-1"]');
+  await page.click('.trois-boutons [data-cle="etape"][data-val="avec"]');
+  await page.click('.choix-personne[data-val="elodie"]');
+  await page.click('[data-a="geste-avec"]');
+  await avisContient(page, "Deuxième quart : fait avec Élodie.", ou);
   await page.click('[data-a="geste-seul"]');
   await avisContient(page, "Seul, une fois. Encore deux, à deux autres jours.", ou);
   await page.click('[data-a="geste-seul"]');
@@ -181,7 +185,7 @@ async function libre(page, format) {
   verifier((await page.textContent("#ecran")).includes("Tom dit que c'est toi qui lui as montré : quatrième quart."), ou + " : l'annonce au carnet d'Élodie");
   // un geste fermé par l'âge
   await page.evaluate(() => { window.FQ_APP.ui.acteur = "tom"; window.FQ_APP.aller("carte", { metier: "TAB" }); });
-  await page.click('.metier--ouvert .metier-dedans .geste[data-geste="TAB-P-1"], .metiers-panneau .geste[data-geste="TAB-P-1"]');
+  await page.click('.carte .geste[data-geste="TAB-P-1"]:visible');
   await page.click('[data-a="geste-seul"]');
   await avisContient(page, "Ce geste s'ouvre à 11 ans", ou + " (refus d'âge)");
   await page.click(".feuille-fermer");
@@ -216,12 +220,13 @@ async function libre(page, format) {
   await page.click('[data-a="et-pas-tenu"][data-membre="elodie"]');
   await sain(page, ou + ", Établi temps 2");
   await page.click('.et-pied [data-a="et-temps"].btn');
+  const momentsAvant = (await etat(page)).moments.length;
   await page.selectOption("#e-envie-geste", "TAB-A-2");
   await page.click('.et-ajout .choix-personne[data-cle="enviePasseur"][data-val="elodie"]');
   await page.click('[data-a="et-envie"]');
   await page.click('[data-a="et-placer"]');
   S = await etat(page);
-  verifier(S.moments.length === 1 && S.envies.length === 0, ou + " : une envie dite, un moment d'atelier placé");
+  verifier(S.moments.length === momentsAvant + 1 && S.envies.length === 0, ou + " : une envie dite, un moment d'atelier placé");
   await page.click('.et-pied [data-a="et-temps"].btn');
   await page.selectOption("#e-ajout-tom", "plantes");
   await page.click('[data-a="et-ajouter"][data-membre="tom"]');
@@ -249,9 +254,18 @@ async function libre(page, format) {
   await page.waitForSelector(".regie-date");
   verifier((await etat(page)).date === "2027-01-14", ou + " : l'état est retrouvé après rechargement");
   // demande et attestation : « pas encore » ne laisse rien
-  await page.evaluate(() => window.FQ_APP.allerAuPas(16, "libre"));
+  // (au pas 17, Tom a déjà demandé : Mamie Jo dit d'abord « pas encore », et l'on retrouve l'état d'avant la demande)
+  await page.evaluate(() => window.FQ_APP.allerAuPas(17, "libre"));
+  await page.evaluate(() => { window.FQ_APP.ui.acteur = "jo"; window.FQ_APP.aller("maison"); });
+  await page.click(".constat .btn");
+  await page.click('.deux-boutons [data-val="pas_encore"]');
+  await page.fill("#f-manque", "la table rangée");
+  await page.click('[data-a="attester"]');
   await page.evaluate(() => { window.FQ_APP.ui.acteur = "tom"; window.FQ_APP.aller("carnet"); });
   const avant = JSON.stringify(await etat(page));
+  verifier(JSON.parse(avant).demandes.length === 0, ou + " : la première demande a disparu");
+  await capture(page, format + "-libre-pas-encore");
+  await onglet(page, "maison"); await onglet(page, "carnet");
   await page.click(".btn--pret");
   await page.click('.choix-personne[data-val="jo"]');
   await capture(page, format + "-libre-demande");

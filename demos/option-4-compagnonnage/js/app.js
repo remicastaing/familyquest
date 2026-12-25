@@ -66,6 +66,18 @@
     for (var i = n; i >= 1; i--) if (D.RECIT[i - 1].vue) return D.RECIT[i - 1].vue;
     return "elodie";
   }
+  // Ce que le pas raconte doit être sous les yeux : le bloc à montrer, et ce qu'il faut déplier.
+  var SCENE = {
+    5: { vers: ".bloc--gestes" }, 6: { vers: ".bloc--plis" }, 7: { vers: ".bloc--gestes" }, 8: { vers: ".bloc--gestes" },
+    9: { vers: ".bloc--gestes" }, 10: { vers: ".bloc--postes" }, 14: { vers: ".bloc--postes" }, 15: { vers: ".bloc--gestes" },
+    16: { vers: ".bloc--gestes" }, 17: { vers: ".bloc--pret" }, 18: { vers: ".bloc--sais", ouvre: ["sais-tom-TAB"] },
+    21: { vers: ".bloc--sais", ouvre: ["sais-elodie-ATE"] }, 22: { vers: ".bloc--usages", ouvre: ["usages"] },
+    23: { vers: ".bloc--postes" }, 26: { vers: ".bloc--sais", ouvre: ["sais-tom-TAB"] }
+  };
+  function montrer(selecteur) {
+    var ecran = document.getElementById("ecran"), el = ecran.querySelector(selecteur);
+    if (el) ecran.scrollTop += el.getBoundingClientRect().top - ecran.getBoundingClientRect().top - 12;
+  }
   function mettreEnScene(n) {
     var p = D.RECIT[n - 1];
     ui.ecran = p.ecran;
@@ -75,7 +87,8 @@
     ui.feuillet = !!p.feuillet;
     ui.feuille = null; ui.pasEncore = null; ui.panneau = null;
     ui.carte = "metiers"; ui.metier = null; ui.brevet = null; ui.pourquoi = null;
-    ui.defilement = {}; ui.champs = {}; ui.et = {};
+    ui.defilement = {}; ui.champs = {}; ui.et = {}; ui.ouverts = {};
+    ((SCENE[n] || {}).ouvre || []).forEach(function (k) { ui.ouverts[k] = true; });
   }
   function allerAuPas(n, mode) {
     n = Math.max(1, Math.min(D.RECIT.length, n));
@@ -86,6 +99,7 @@
     ui.legendeFermee = false;
     mettreEnScene(n);
     sauver(); rendre(true);
+    if (SCENE[n] && ui.ecran !== "etabli") montrer(SCENE[n].vers);
   }
   function chargerFamille(famille) {
     if (famille === "garnier") { allerAuPas(1, "recit"); return; }
@@ -178,7 +192,7 @@
   // Bouton qui émet un événement : inactif en mode Récit (D58), ou pour la raison donnée.
   function bouton(texte, action, donnees, options) {
     var o = options || {}, pourquoi = o.inactif || (o.navigation || st.mode !== "recit" ? null : MSG_RECIT);
-    return '<button type="button" class="btn ' + (o.cls || "") + '" data-a="' + action + '"' + attrs(donnees) +
+    return '<button type="button" class="btn ' + (o.cls || "") + (pourquoi === MSG_RECIT ? " btn--recit" : "") + '" data-a="' + action + '"' + attrs(donnees) +
       (pourquoi ? ' aria-disabled="true" title="' + esc(pourquoi) + '"' : "") +
       (o.aria ? ' aria-label="' + esc(o.aria) + '"' : "") + ">" + texte + "</button>";
   }

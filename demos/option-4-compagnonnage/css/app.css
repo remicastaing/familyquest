@@ -99,8 +99,8 @@ svg { display: block; flex: none; }
 .btn--plein { background: var(--bleu); border-color: var(--bleu); color: var(--feuille); }
 .btn--grand { min-height: 56px; width: 100%; font-size: 17px; }
 .btn--petit { padding: 6px 12px; font-size: 14.5px; }
-.btn[aria-disabled="true"] { border-style: dashed; border-color: var(--gris); color: var(--encre-douce); background: transparent; }
-.btn--plein[aria-disabled="true"] { background: transparent; }
+/* inactif pour une raison propre à l'écran ; en mode Récit, le bouton garde son allure et explique au toucher */
+.btn[aria-disabled="true"]:not(.btn--recit) { border-style: dashed; border-color: var(--gris); color: var(--encre-douce); background: transparent; }
 .lien {
   display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0; background: none; border: 0;
   color: var(--bleu); font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; text-align: left;
@@ -331,14 +331,15 @@ details[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px
 .reconnu-liste li { display: flex; gap: 8px; align-items: center; padding: 4px 0; font-size: 15px; }
 .bloc--reconnu .note { margin: 0; padding-bottom: 12px; }
 
-.pli { padding: 12px 0; border-top: 1px solid var(--filet); }
+.pli { padding: 10px 0 0; border-top: 1px solid var(--filet); }
 .pli:last-of-type { border-bottom: 1px solid var(--filet); }
-.pli-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.pli-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 4px; }
 .pli-nom { font-weight: 600; }
 .pli-compte { font: 600 15px var(--titre); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.pli-actes { display: flex; align-items: center; gap: 16px; margin-top: 10px; flex-wrap: wrap; }
-.pli-etat { font-size: 14.5px; color: var(--encre-douce); min-height: 44px; display: inline-flex; align-items: center; }
-.pli-quand { font-size: 13.5px; color: var(--encre-douce); }
+.pli-ligne { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pli-etat { font-size: 14.5px; color: var(--encre-douce); min-height: 44px; display: inline-flex; align-items: center; text-align: right; }
+.pli-quand { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--encre-douce); }
+.pli-quand .lien { font-size: 13.5px; }
 .pli-cote { font-size: 14.5px; color: var(--encre-douce); }
 
 /* les gestes : une page de cahier, la pastille dans la marge */
@@ -372,6 +373,12 @@ details[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px
 .sais summary .picto { color: var(--encre-douce); }
 .sais-pastilles { display: flex; flex-wrap: wrap; gap: 3px; max-width: 46%; justify-content: flex-end; margin-left: auto; }
 .sais summary::after { margin-left: 10px; }
+.sais-nom { display: flex; flex-direction: column; }
+.sais-niveaux { display: flex; flex-wrap: wrap; gap: 0 10px; }
+.sais-niveaux .niveau { font-size: 13px; }
+.sais-phrase { margin: 0 0 10px; padding: 4px 0 4px 12px; border-left: 3px solid var(--laiton); font: italic 500 17px/1.35 var(--titre); }
+.sais-phrase .niveau { font-style: normal; display: flex; margin-bottom: 2px; }
+.sais-phrase > span:last-child { display: block; font: 400 13.5px var(--texte); color: var(--encre-douce); }
 .sais .gestes { margin-bottom: 12px; }
 .sais-qui { padding: 0 12px 0 64px; border-bottom: 1px solid #D9D0BC; }
 .bloc--plis-pris summary { font: 600 16px var(--titre); border-top: 1px solid var(--filet); }

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>FQ — Le Monde commun (démonstrateur)</title>
+<meta name="claude:search" content="Démonstrateur d'une application familiale où chaque coup de main fait grandir une vallée dessinée que toute la famille bâtit ensemble. On y suit une famille fictive pendant un an, pas à pas, ou l'on joue librement. La carte illustrée, le carnet de chaque habitant et la réunion du dimanche sont les trois écrans principaux.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Caveat:wght@500;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap">
+<link rel="stylesheet" href="css/produit.css">
+<link rel="stylesheet" href="css/regie.css">
+</head>
+<body>
+<div id="app" class="app">
+  <nav id="rail" class="rail" aria-label="Les écrans de la Vallée"></nav>
+  <main id="scene" class="scene" tabindex="-1"></main>
+</div>
+<div id="feuille" class="feuille-fond" hidden></div>
+<div id="bulle" class="bulle" role="status" hidden></div>
+<aside id="legende" class="legende" aria-label="Légende du récit" hidden></aside>
+<footer id="regie" class="regie" aria-label="Régie du démonstrateur"></footer>
+<noscript><p style="padding:2rem">Ce démonstrateur a besoin de JavaScript : ouvrez ce fichier dans un navigateur récent.</p></noscript>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/dessins.js"></script>
+<script src="js/textes.js"></script>
+<script src="js/pictos.js"></script>
+<script src="js/carte.js"></script>
+<script src="js/app.js"></script>
+<script src="js/ecrans.js"></script>
+<script src="js/veillee.js"></script>
+<script>FQApp.demarrer();</script>
+</body>
+</html>

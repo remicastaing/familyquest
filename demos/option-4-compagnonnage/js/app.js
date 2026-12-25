@@ -81,6 +81,13 @@
     if (r.top >= c.top && r.bottom <= c.bottom) return;          // déjà sous les yeux (tablette)
     ecran.scrollTop += r.top - c.top - 12;
   }
+  function montrerAuEtabli(mot) {           // à l'Établi : la ligne de poste dont parle la légende
+    var z = document.getElementById("etabli"), l = z.querySelectorAll(".et-poste");
+    for (var i = 0; i < l.length; i++) if (l[i].textContent.replace(/\u00A0/g, " ").indexOf(mot) >= 0) {
+      z.scrollTop += l[i].getBoundingClientRect().top - z.getBoundingClientRect().top - 190;
+      return;
+    }
+  }
   function mettreEnScene(n) {
     var p = D.RECIT[n - 1];
     ui.ecran = p.ecran;
@@ -105,6 +112,7 @@
     mettreEnScene(n);
     sauver(); rendre(true);
     if (SCENE[n] && ui.ecran !== "etabli") montrer(SCENE[n].vers);
+    if (n === 12) montrerAuEtabli("à partir de lundi");      // les plantes, et la jauge de la semaine à venir
   }
   function chargerFamille(famille) {
     if (famille === "garnier") { allerAuPas(1, "recit"); return; }

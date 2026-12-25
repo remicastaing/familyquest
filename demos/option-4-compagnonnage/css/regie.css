@@ -25,15 +25,22 @@
   background: none; border: 0; color: #f2f2f0; font-size: 24px; line-height: 1; cursor: pointer; border-radius: 6px;
 }
 
+/* --- l'accueil : montré une fois, avant le pas 1 */
+.legende--accueil { padding: 14px 14px 14px; max-height: 46vh; }
+.legende--accueil p + p { margin-top: 8px; }
+.legende .accueil-titre { font-size: 17px; font-weight: 700; }
+.accueil-titre span { margin-left: 6px; font-size: 12px; font-weight: 400; color: #aab1bb; }
+.accueil-bouton { margin-top: 12px; padding: 0 16px; font-size: 14px; }
+
 /* --- la barre */
 .regie {
   flex: none; position: relative; z-index: 6;
   background: #1f2329; border-top: 1px solid #000;
   display: flex; flex-direction: column; justify-content: center; gap: 0;
-  padding: 3px 8px 5px;
+  padding: 2px 8px 3px;
 }
 .regie[hidden] { display: none; }
-.regie-info { display: flex; gap: 10px; align-items: baseline; font-size: 11.5px; line-height: 18px; white-space: nowrap; overflow: hidden; }
+.regie-info { display: flex; gap: 10px; align-items: baseline; font-size: 11.5px; line-height: 16px; white-space: nowrap; overflow: hidden; }
 .regie-etiquette { color: #aab1bb; }
 .regie-date { color: #f2f2f0; font-weight: 600; text-overflow: ellipsis; overflow: hidden; }
 .regie-commandes { display: flex; align-items: center; gap: 4px; min-height: 44px; }
@@ -52,6 +59,7 @@
 .regie-btn--suivant { background: #f2f2f0; color: #1f2329; border-color: #f2f2f0; font-weight: 700; }
 .regie-pas { min-width: 54px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; font-weight: 600; }
 .regie-mot { display: none; }
+.regie-btn--suivant .regie-mot { display: inline; }   /* « Suivant ▶ » reste écrit, même sur téléphone */
 .regie-large { display: none; }
 .regie-etroit { margin-left: auto; font-size: 20px; }
 .regie-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -99,4 +107,5 @@
   .regie-etroit { display: none; }
   .regie-panneau { bottom: 64px; right: 12px; }
   .legende { padding-left: 16px; }
+  .legende--accueil { padding: 16px; }
 }

@@ -35,6 +35,15 @@ async function ouvrir(navigateur, format) {
   await page.evaluate(() => { try { localStorage.clear(); } catch (e) { /* rien */ } });
   await page.reload();
   await page.waitForSelector(".regie-pas");
+  // la typographie pose des espaces insécables : les comparaisons de texte n'en tiennent pas compte
+  const lire = page.textContent.bind(page);
+  page.textContent = async (...a) => ((await lire(...a)) || "").replace(/\u00a0/g, " ");
+  // le premier regard : l'accueil présente l'option et la famille, puis laisse la place à la légende du pas 1
+  const accueil = await page.textContent("#legende");
+  verifier(accueil.includes("Le Compagnonnage") && accueil.includes("Élodie Garnier") && accueil.includes("Suivant"), "[" + format + "] l'accueil présente l'option, la famille et quoi toucher");
+  await capture(page, format + "-accueil");
+  await page.click('.regie [data-r="pas"][data-delta="1"]');
+  verifier((await page.textContent(".regie-pas")).trim() === "1 / 35" && (await page.textContent("#legende")).includes("Pas 1"), "[" + format + "] « Suivant » referme l'accueil et montre le pas 1");
   return page;
 }
 async function capture(page, nom) {
@@ -322,7 +331,7 @@ async function libre(page, format) {
   await page.evaluate(() => window.FQ_APP.allerAuPas(28, "libre"));
   await page.evaluate(() => { window.FQ_APP.ui.acteur = "tom"; window.FQ_APP.aller("carnet"); });
   await page.click(".bloc--gestes .geste");
-  verifier((await page.textContent("#feuille")).includes("Les quarts se notent à l'Établi."), ou + " : étape 2, quarts réservés à l'Établi");
+  verifier((await page.textContent("#feuille")).includes("Les quarts ne se saisissent plus qu'à l'Établi."), ou + " : étape 2, quarts réservés à l'Établi");
   await page.click(".feuille-fermer");
   // sommeil : rouvrir
   await page.evaluate(() => window.FQ_APP.allerAuPas(35, "libre"));

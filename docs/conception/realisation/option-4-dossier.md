@@ -644,8 +644,8 @@ deux minutes par jour.
 | 8. Adulte : mes postes | « Tes postes sont réputés tenus : 11 h cette semaine. » Lien « Je n'ai pas tenu… » (texte libre). | `adulte_pas_tenu` | — |
 
 *Étapes 2 et suivantes.* Dans la feuille d'un geste, les trois boutons sont
-remplacés par « Les quarts se notent à l'Établi. » ; les plis restent
-actifs.
+remplacés par « Les quarts ne se saisissent plus qu'à l'Établi. » (formule
+de D51) ; les plis restent actifs.
 
 ### 5.4 La carte (`#carte`)
 
@@ -2484,7 +2484,7 @@ le carnet » est son chemin ordinaire.
 23. Pas 22 : les plaques de la table, du débarras et du tri ont disparu ; la ligne « Usages de la maison » les nomme.
 24. Pas 24 : l'Établi est ouvert en mode reprise : son titre est « Reprendre où on en était », aucun compte des semaines 9 et 10 n'est affiché, et la table, le débarras et le tri sont annoncés « à partir de lundi ». En mode Libre, depuis le pas 23, l'ouverture ne propose que ce bouton.
 25. Pas 28 : dans le trousseau d'Élodie, la clé des feux est dessinée à l'envers, ruban orange, avec « Le brevet reste. »
-26. Pas 31 (étape 2) : la Maison n'a plus les zones « La semaine » ni « Les usages » ; hors de l'Établi, la feuille d'un geste dit « Les quarts se notent à l'Établi. »
+26. Pas 31 (étape 2) : la Maison n'a plus les zones « La semaine » ni « Les usages » ; hors de l'Établi, la feuille d'un geste dit « Les quarts ne se saisissent plus qu'à l'Établi. »
 27. Pas 32 : le trousseau de Tom affiche « Tu as le savoir-faire. Il te manque l'âge : ce n'est pas toi, c'est le calendrier. Le 21 septembre 2027. »
 28. Pas 34 : le Livre de la maison liste quatre usages et « Imprimé le 7 octobre 2027 ». Pas 35 : la Maison est la page de sommeil, avec « Rouvrir pour une envie nouvelle ».
 

@@ -450,7 +450,7 @@
       var x = q[0] + Math.cos(perp) * dec, y = q[1] + Math.sin(perp) * dec, h = H(f.habitants[0]);
       var dit = "J'ai vu que… — " + X.prenoms(e, f.habitants) + ", " + X.dateCourte(f.date) + ".";
       pas += "<g" + touche(o, "bulle", dit, ' data-voix="' + ech(f.voix || "") + '" data-de="' + f.habitants[0] + '"') + ' transform="translate(' + n(x) + " " + n(y) + ')">' +
-        '<circle r="10" fill="transparent" stroke="none"/>' + G.empreinte(h, q[2] + 90) +
+        '<circle r="15" fill="transparent" stroke="none"/>' + G.empreinte(h, q[2] + 90) +
         en(Math.cos(perp) * 10.5, Math.sin(perp) * 10.5, G.pastille(h, 4.6)) + "</g>";
     });
 
@@ -478,7 +478,7 @@
     if (ui.tas || o.jusqua || o.affiche) {
       tas += "<g" + touche(o, "", X.maj(X.enLettres(e.matieres.buches, "bûche")) + ".") + ' transform="translate(410 385)"><rect x="-28" y="-50" width="56" height="56" fill="transparent" stroke="none"/>' +
         tasBois(niveauBois(e.matieres.buches)) + "</g>";
-      tas += "<g" + touche(o, ui.reparation ? "pierres" : "", X.maj(X.enLettres(e.matieres.pierres, "pierre")) + ".") + ' transform="translate(290 390)"><rect x="-26" y="-32" width="52" height="40" fill="transparent" stroke="none"/>' +
+      tas += "<g" + touche(o, ui.reparation ? "pierres" : "", X.maj(X.enLettres(e.matieres.pierres, "pierre")) + ".") + ' transform="translate(290 390)"><rect x="-36" y="-44" width="62" height="62" fill="transparent" stroke="none"/>' +
         tasPierres(niveauPierres(e.matieres.pierres)) + "</g>";
       if (ui.chiffres && !o.affiche && !o.jusqua) {
         labels += chiffre(410, 404, e.matieres.buches) + chiffre(290, 409, e.matieres.pierres) + chiffre(350, 392, e.matieres.braises);

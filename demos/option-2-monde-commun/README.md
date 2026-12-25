@@ -29,8 +29,9 @@ Cueillette passe en plein écran.
 ## La visite en dix gestes
 
 1. **Suivant ▶**, dans la régie en bas : le Récit avance d'un pas. La légende,
-   juste au-dessus, raconte ; l'écran utile s'affiche tout seul. Au pas 2, la
-   Vallée est vide : un pré sous la neige, une rivière, un Feu, des piquets.
+   juste au-dessus, raconte (au pas 1, elle dit aussi en deux phrases ce qu'est
+   le Monde commun) ; l'écran utile s'affiche tout seul. Au pas 2, la Vallée
+   est vide : un pré sous la neige, une rivière, un Feu, des piquets.
 2. Pas 3 à 14, **la Vallée** : le tas de bois monte, l'échafaudage de la ruche
    se remplit, la première empreinte se pose sur le sentier, la première fleur
    dans la Prairie. Au pas 4, « Tes bras sont pleins » : le plafond, dit avec
@@ -153,17 +154,22 @@ Le dossier fait foi ; voici ce qu'il ne tranchait pas, ou pas d'une seule voix.
 - **Aucun total par personne**, affiché ou caché : le Journal donne le total
   du jour pour la Vallée, jamais par habitant ; le Carnet ne compte rien.
 
-Aucune correction n'a été apportée au dossier ni au document d'option.
+Aucune correction n'a été apportée au dossier ni au document d'option, ni en
+construisant ni à la recette (`RECETTE.md`).
 
 ## Limites connues
 
-- **Téléphone.** Tout est utilisable, mais serré : la régie défile de gauche à
-  droite, la légende prend de la place (elle se ferme), la pose d'un
-  emplacement à la Veillée demande de faire défiler. C'est un démonstrateur de
-  tablette.
+- **Téléphone.** Tout est utilisable, mais serré : la régie tient sur deux
+  lignes, la légende prend de la place (elle se ferme d'une croix), les
+  visages et la carte défilent de gauche à droite, la pose d'un emplacement à
+  la Veillée demande de faire défiler. C'est un démonstrateur de tablette.
 - **Clavier.** Tout bouton est atteignable et le focus est visible ; la pose
-  libre d'un cairn sur la carte ne se fait qu'au pointeur (au clavier, « Plus
-  tard » le laisse près du Feu).
+  libre d'un cairn sur la carte se fait au doigt ou à la souris (au clavier,
+  « Plus tard » le laisse près du Feu).
+- **Petites cibles sur la carte.** Les gestes (visages, besoins, Feu, tas de
+  pierres) font au moins 44 px sur tablette ; les traces que l'on écoute
+  (fleurs, empreintes, cairns) sont plus petites, et tout rétrécit de moitié
+  sur téléphone, où la Cueillette offre les mêmes gestes en grand.
 - **Les mois 2 à 12 du Récit** passent par des ellipses : des lots
   d'événements écrits d'avance qui amènent l'état exact du dossier. Entre deux
   ellipses, les journaux sont plausibles mais résumés ; le Journal y montre des

@@ -1023,7 +1023,7 @@
     });
     s += "</div>" + A.simule("chacun dessine sa marque au doigt — ici, les marques sont fournies") + '<p class="aide">Ni visage ni photo : un ruban et une marque. La couleur seule ne suffit jamais.</p></section>';
     /* présence */
-    s += '<section class="carte-papier' + (S.vue === "presence" ? " est-montree" : "") + '" id="at-presence"><h2>La présence</h2><table class="presence"><thead><tr><th></th>';
+    s += '<section class="carte-papier' + (S.vue === "presence" ? " est-montree" : "") + '" id="at-presence"><h2>La présence</h2><div class="presence-cadre"><table class="presence"><thead><tr><th></th>';
     JOURS1.forEach(function (j, i) { s += '<th scope="col"><abbr title="' + X.JOURS[i] + '">' + j + "</abbr></th>"; });
     s += '<th scope="col">aujourd\'hui</th></tr></thead><tbody>';
     res.forEach(function (x) {
@@ -1035,7 +1035,7 @@
       var absJ = e.presence.ponctuelle.some(function (r) { return r.habitant === x.id && r.date === e.date; });
       s += '<td><button type="button" class="bouton petit' + (absJ ? " est-actif" : "") + '" data-action="absence" data-h="' + x.id + '" aria-pressed="' + absJ + '">' + (absJ ? "absent" : "là") + "</button></td></tr>";
     });
-    s += '</tbody></table><p class="aide">Une case vide : absent ce jour-là, chaque semaine. Cela vaut à partir de demain. L\'absent ne manque à personne : le soleil des toutes mains ne l\'attend pas.</p>' +
+    s += '</tbody></table></div><p class="aide">Une case vide : absent ce jour-là, chaque semaine. Cela vaut à partir de demain. L\'absent ne manque à personne : le soleil des toutes mains ne l\'attend pas.</p>' +
       '<div class="at-rang"><label class="champ en-ligne"><span>Un invité aujourd\'hui</span><input type="text" maxlength="16" data-saisie="invite" value="' + h(S.v.invite || "") + '" placeholder="Son prénom"></label>' + A.bouton("L'inviter", "inviter") +
       A.bouton(e.presence.pause ? "Réveiller la Vallée" : "Mettre la Vallée en pause", "pause", { picto: "lune" }) + "</div></section>";
     /* besoins */

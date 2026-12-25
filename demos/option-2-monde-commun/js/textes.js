@@ -257,7 +257,10 @@
       case "goutte": return "Une goutte pour la pousse de " + X.prenom(e, d.h) + ".";
       case "braise": return D.momentsParId[d.m].court + (l.gain.braises === 0 ? " Le Feu est bien nourri pour aujourd'hui." : "");
       case "reparation": return X.prenoms(e, d.h) + " ont réparé." + (l.gain.pierres === 0 ? " La pierre du jour était déjà posée." : "");
-      case "premiere_fois": return X.prenom(e, d.h) + " : " + X.savoir(d.s).toLowerCase() + (d.avec && d.avec.length ? ", avec " + X.prenoms(e, d.avec) : ", tout seul") + ".";
+      case "premiere_fois":
+        /* Un cairn : celui qui signe l'a fait seul, et l'a montré aux autres ; sinon il l'a fait avec quelqu'un. */
+        if (l.carnet && l.carnet.cairn && d.avec && d.avec.length) return X.prenom(e, d.h) + " : " + X.savoir(d.s).toLowerCase() + ", tout seul ; montré à " + X.prenoms(e, d.avec) + ".";
+        return X.prenom(e, d.h) + " : " + X.savoir(d.s).toLowerCase() + (d.avec && d.avec.length ? ", avec " + X.prenoms(e, d.avec) : ", tout seul") + ".";
       case "pause": return d.active ? "La Vallée dort." : "La Vallée se réveille. Rien n'a bougé.";
       case "signer": return X.maj(D.choix[d.choix].nom) + " " + D.ouvragesParId[d.ouvrage].de + ", c'est " + X.prenom(e, d.h) + " : " + X.nomValeur(d.choix, d.valeur, d.ouvrage) + ".";
       case "zone_nommer": return X.maj(X.zones[d.z]) + " s'appelle « " + d.nom + " », par " + X.prenom(e, d.h) + ".";

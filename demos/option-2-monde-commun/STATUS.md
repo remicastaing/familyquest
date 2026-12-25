@@ -25,6 +25,10 @@ un agent qui reprend le travail repart de la première case non cochée.
   `README.md`. Seconde famille (Benali-Rousseau) : jouable en Libre depuis
   l'Atelier ; ses quatre scènes sont vérifiées par les tests du moteur.
 
+- [x] **6. Recette indépendante** — voir `RECETTE.md` : seize défauts
+  trouvés, quatorze corrigés, un en partie, un laissé et noté ; les deux
+  séries repassent.
+
 État des deux séries : `node --test tests/` — 60 tests passent ;
 `node tests/parcours.js` — passe à 1180 × 820 et à 390 × 844.
 

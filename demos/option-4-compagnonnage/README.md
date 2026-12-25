@@ -26,6 +26,9 @@ sinon des polices de repli prennent le relais et tout fonctionne.
 
 ## Visite conseillée, en dix gestes
 
+À l'ouverture, un accueil présente l'option et la famille ; « Commencer le
+récit » (ou « Suivant ▶ ») le referme et montre le pas 1.
+
 1. **Pas 1 à 4 avec « Suivant ▶ ».** L'installation : le carnet d'Élodie
    (« Dix brevets reconnus… Passeuse : zéro »), celui de Tom, le trousseau
    vide, puis la Maison et sa Charpente à 0 sur 16, hachurée de « É ».
@@ -92,7 +95,8 @@ d'Établi.
 ## Décisions prises en construisant
 
 - **Régie sur téléphone** : 44 px de commandes, surmontées d'une ligne fine
-  (mention et date), soit 68 px au lieu des 56 du contrat. Tenir la date,
+  (mention et date), soit 68 px au lieu des 56 du contrat (mesurés à la
+  recette ; « Suivant ▶ » y reste écrit en toutes lettres, « ◀ » seul). Tenir la date,
   le sélecteur et des cibles de 44 px sur 390 px de large ne laissait pas
   d'autre choix. À partir de 720 px, la barre fait 56 px sur une ligne.
   « Aller à… », « Réinitialiser » et « Replier » passent, sur téléphone,
@@ -138,11 +142,12 @@ d'Établi.
   leur J0. Le carnet de Zoé « à pictogrammes » ajoute le pictogramme du
   métier devant chaque geste, sans supprimer le texte.
 - **Le contrat d'écran** est en lecture seule.
-- **Les contrastes** suivent la palette du dossier ; ils n'ont pas été
-  mesurés par un outil.
+- **Les contrastes** ont été mesurés à la recette (voir `RECETTE.md`) :
+  tout le texte lu dépasse 4,5:1, hors boutons désactivés de la régie.
 - **Le parcours automatique** remplace les polices distantes par celles de
-  repli : le rendu avec Zilla Slab et Source Sans 3 n'a pas été vu sur
-  capture.
+  repli : le rendu avec Zilla Slab et Source Sans 3 n'a jamais été vu. La
+  recette a seulement vérifié que des polices plus larges ne font rien
+  déborder.
 - **Saisons et ouvrage commun** en mode Libre : « C'est fait » et « Clore la
   saison » ont été essayés à l'écran une fois, à la main ; le parcours
   automatique ne les rejoue pas.
@@ -154,10 +159,11 @@ Je n'ai pas fait de comparaison systématique entre le dossier et le
 document de l'option ; voici ce que la construction a fait apparaître.
 
 - **§ 4.11 du dossier** : clé `remis` manquante (corrigé, voir plus haut).
-- **Formule de l'étape 2** : la décision D51 donne « Les quarts ne se
-  saisissent plus qu'à l'Établi. », le § 5.3 et le critère 26 donnent « Les
-  quarts se notent à l'Établi. ». La feuille d'un geste emploie la seconde,
-  le troisième temps de l'Établi la première. Dossier non modifié.
+- **Formule de l'étape 2** : la décision D51 donnait « Les quarts ne se
+  saisissent plus qu'à l'Établi. », le § 5.3 et le critère 26 « Les quarts
+  se notent à l'Établi. ». Tranché à la recette : le tableau des décisions
+  l'emporte. La feuille d'un geste, le § 5.3 et le critère 26 du dossier
+  disent désormais tous « Les quarts ne se saisissent plus qu'à l'Établi. »
 - **Code `temoin_adulte`** : le dossier le réemploie pour un poste ▲ en
   doublure qu'on voudrait constater comme usage, avec un message qui parle
   de brevet. Le démonstrateur garde le code et dit : « Ce poste demande un
@@ -177,3 +183,4 @@ document de l'option ; voici ce que la construction a fait apparaître.
     js/etabli.js       l'Établi guidé
     js/regie.js        la régie
     tests/             engine.test.js, attendus.js, parcours.js
+    RECETTE.md         la recette indépendante

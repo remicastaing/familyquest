@@ -564,7 +564,7 @@ details[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px
 .assemblage-gestes li::before { content: ""; position: absolute; left: 0; top: 15px; width: 6px; height: 2px; background: var(--encre-douce); }
 
 /* ========================================================== 11. Établi */
-.et-tete { flex: none; display: flex; align-items: center; gap: 4px; min-height: 56px; padding: 6px 12px 6px 4px; background: var(--bois-sombre); color: var(--feuille); }
+.et-tete { position: sticky; top: 0; z-index: 2; flex: none; display: flex; align-items: center; gap: 4px; min-height: 56px; padding: 6px 12px 6px 4px; background: var(--bois-sombre); color: var(--feuille); }
 .et-fermer { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: var(--feuille); border-radius: 50%; }
 .et-tete :focus-visible { outline-color: #FFD27A; }
 .et-nom { font: 600 20px/1.15 var(--titre); }

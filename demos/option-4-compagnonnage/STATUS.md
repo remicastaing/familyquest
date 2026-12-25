@@ -14,7 +14,8 @@ Dernière mise à jour : jalon 5 terminé.
 ## Vérifications, à la dernière exécution
 
 - `node --test tests/` : 29 tests, 29 réussis.
-- `node tests/parcours.js` : 4462 vérifications, aucun échec, dans les deux formats.
+- `node tests/parcours.js` : 4466 vérifications, aucun échec, dans les deux formats.
+- Recette indépendante faite : voir `RECETTE.md` (8 défauts corrigés, 6 mineurs laissés).
 
 ## Pour reprendre
 
@@ -24,4 +25,5 @@ Tout est enregistré et poussé. Ce qui resterait à faire est listé dans
 
 ## Corrections apportées au dossier de réalisation
 
+- § 5.3 et critère 26 (recette) : formule de l'étape 2 alignée sur D51, « Les quarts ne se saisissent plus qu'à l'Établi. »
 - § 4.11 : la clé `remis` du correctif de `saut` (employée au pas 21) manquait au tableau ; ligne ajoutée.

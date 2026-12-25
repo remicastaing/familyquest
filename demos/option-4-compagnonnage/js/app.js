@@ -76,7 +76,10 @@
   };
   function montrer(selecteur) {
     var ecran = document.getElementById("ecran"), el = ecran.querySelector(selecteur);
-    if (el) ecran.scrollTop += el.getBoundingClientRect().top - ecran.getBoundingClientRect().top - 12;
+    if (!el) return;
+    var r = el.getBoundingClientRect(), c = ecran.getBoundingClientRect();
+    if (r.top >= c.top && r.bottom <= c.bottom) return;          // déjà sous les yeux (tablette)
+    ecran.scrollTop += r.top - c.top - 12;
   }
   function mettreEnScene(n) {
     var p = D.RECIT[n - 1];

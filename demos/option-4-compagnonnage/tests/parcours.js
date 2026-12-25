@@ -48,12 +48,20 @@ async function sain(page, ou) {
     const m = t.match(/.{0,30}(undefined|NaN|\[object|null\b).{0,30}/);
     const html = document.getElementById("cadre").innerHTML.match(/.{0,40}(undefined|NaN|\[object).{0,20}/);
     const ecran = document.getElementById("ecran");
-    return { texte: m ? m[0] : null, html: html ? html[0] : null,
+    // cibles tactiles : 44 px au moins, pour tout ce qui se touche et se voit
+    const petits = [];
+    document.querySelectorAll("#cadre button, #cadre select, #cadre summary, #cadre input, #cadre textarea, #cadre [role=button]").forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height || getComputedStyle(el).visibility === "hidden") return;
+      if (r.height < 43.5 || r.width < 43.5) petits.push((el.className.baseVal !== undefined ? el.className.baseVal : el.className) + " " + Math.round(r.width) + "×" + Math.round(r.height));
+    });
+    return { texte: m ? m[0] : null, html: html ? html[0] : null, petits: petits.slice(0, 3),
              large: document.documentElement.scrollWidth - window.innerWidth,
              ecran: ecran.scrollWidth - ecran.clientWidth };
   });
   verifier(!r.texte, ou + " : texte suspect « " + r.texte + " »");
   verifier(!r.html, ou + " : HTML suspect « " + r.html + " »");
+  verifier(!r.petits.length, ou + " : cible de moins de 44 px : " + r.petits.join(" ; "));
   verifier(r.large <= 0, ou + " : la page déborde de " + r.large + " px");
   verifier(r.ecran <= 0, ou + " : l'écran déborde de " + r.ecran + " px");
 }
@@ -283,11 +291,36 @@ async function libre(page, format) {
   verifier((await page.textContent("#ecran")).includes("Pas encore. Il manque : le sel. Tu recommences quand tu veux."), ou + " : le « pas encore » se lit une fois");
   await onglet(page, "maison"); await onglet(page, "carnet");
   verifier(!(await page.textContent("#ecran")).includes("Pas encore."), ou + " : puis il disparaît");
-  // étape 2 : les quarts ne se saisissent plus qu'à l'Établi
+  // puis « acquis », et la clé remise à l'Établi (critère 35)
+  await page.click(".btn--pret");
+  await page.click('.choix-personne[data-val="jo"]');
+  await page.click('[data-a="demande-valider"]');
+  await page.evaluate(() => { window.FQ_APP.ui.acteur = "jo"; window.FQ_APP.aller("maison"); });
+  await page.click(".constat .btn");
+  await page.click('.deux-boutons [data-val="acquis"]');
+  await page.click('[data-a="attester"]');
+  await avisContient(page, "Dis ce que tu as vu", ou + " (phrase du témoin exigée)");
+  await page.fill("#f-phrase", "J'ai vu que tu as lavé le couteau avant de le ranger.");
+  await page.click('[data-a="attester"]');
+  S = await etat(page);
+  verifier(S.brevets.some(b => b.membre === "tom" && b.brevet === "TAB-A" && !b.remis_le), ou + " : brevet acquis, clé à remettre");
+  verifier((await page.textContent(".charpente-compte")).replace(/\s+/g, " ").trim() === "1 sur 16", ou + " : la Charpente passe à 1 sur 16 dès le mot « acquis »");
+  await page.evaluate(() => { window.FQ_APP.ui.acteur = "elodie"; window.FQ_APP.ui.temps = 0; window.FQ_APP.aller("etabli"); });
+  await page.click('[data-a="et-ouvrir"]');
+  await capture(page, format + "-libre-etabli-remise");
+  await page.click('.et-remise .choix-personne[data-val="jo"]');
+  await page.click('[data-a="et-remettre"]');
+  S = await etat(page);
+  verifier(S.remises["tom|gouter"] === S.date && E.etatCle(S, "tom", "gouter") === "active", ou + " : la clé du goûter est remise à l'Établi");
+  for (let t = 1; t <= 5; t++) await page.click('.et-pied [data-a="et-temps"].btn');
+  await page.click('[data-a="et-clore"]');
+  await page.evaluate(() => { window.FQ_APP.ui.acteur = "tom"; window.FQ_APP.aller("trousseau", { trousseauDe: "tom" }); });
+  await capture(page, format + "-libre-cle-remise");
+  // étape 2 : les quarts ne se notent plus qu'à l'Établi
   await page.evaluate(() => window.FQ_APP.allerAuPas(28, "libre"));
   await page.evaluate(() => { window.FQ_APP.ui.acteur = "tom"; window.FQ_APP.aller("carnet"); });
   await page.click(".bloc--gestes .geste");
-  verifier((await page.textContent("#feuille")).includes("Les quarts ne se saisissent plus qu'à l'Établi."), ou + " : étape 2, quarts réservés à l'Établi");
+  verifier((await page.textContent("#feuille")).includes("Les quarts se notent à l'Établi."), ou + " : étape 2, quarts réservés à l'Établi");
   await page.click(".feuille-fermer");
   // sommeil : rouvrir
   await page.evaluate(() => window.FQ_APP.allerAuPas(35, "libre"));

@@ -103,7 +103,7 @@
   // (ou moins que le seuil) : hachures. Sur personne : contour, vide.
   function charpente(etat, options) {
     var o = options || {}, ch = E.charpente(etat), s = [];
-    s.push('<svg class="charpente" viewBox="0 0 344 200" role="img" aria-label="La Charpente : ' + ch.n +
+    s.push('<svg class="charpente" viewBox="4 0 336 200" role="img" aria-label="La Charpente : ' + ch.n +
       ' brevets sur 16 tiennent sur ' + E.enLettres(ch.seuil) + ' épaules">');
     s.push('<defs><pattern id="hachures" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
       '<rect width="5" height="5" class="hach-fond"/><path d="M0 0v5" class="hach-trait"/></pattern></defs>');
@@ -122,6 +122,7 @@
           (por.length ? "porté par " + noms.join(", ") : "porté par personne");
         s.push('<g class="ch-ass ch-ass--' + st + '"' + (o.actif === false ? "" : ' data-a="feuille-assemblage" data-b="' + b +
           '" tabindex="0" role="button"') + ' aria-label="' + esc(dit) + '">');
+        s.push('<rect x="' + (x - 2) + '" y="' + (y - 1) + '" width="40" height="40" class="ch-ass-zone"/>');     // cible de 44 px au toucher
         s.push('<rect x="' + x + '" y="' + y + '" width="36" height="38" rx="3" class="ch-ass-fond"/>');
         if (por.length) {
           var ini = por.map(function (p) { return etat.membres[p].initiale; });

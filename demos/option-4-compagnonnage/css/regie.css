@@ -39,7 +39,7 @@
 .regie-commandes { display: flex; align-items: center; gap: 6px; min-height: 44px; }
 .regie-mode { display: inline-flex; border: 1px solid #5a626e; border-radius: 6px; overflow: hidden; flex: none; }
 .regie-mode button {
-  min-width: 50px; height: 42px; padding: 0 9px; background: none; border: 0; color: #c9ced6;
+  min-width: 50px; height: 44px; padding: 0 9px; background: none; border: 0; color: #c9ced6;
   font: inherit; font-size: 13.5px; cursor: pointer;
 }
 .regie-mode button[aria-pressed="true"] { background: #f2f2f0; color: #1f2329; font-weight: 700; }

@@ -43,7 +43,7 @@
     var o = options || {}, g = E.geste(S(), membre, gid), def = D.GESTE[gid], sous = [];
     if (o.metier !== false) sous.push(D.METIER[def.brevet.slice(0, 3)].nom + ", " + D.NIVEAUX[def.brevet.slice(4)].nom);
     if (g.q < 3) {
-      if (def.type === "ordinaire" && g.seuls.length) sous.push("seul " + nb(g.seuls.length) + " sur trois");
+      if (def.type === "ordinaire" && g.seuls.length) sous.push("seul " + g.seuls.length + " sur 3");
       if (def.type === "recit" && g.recits.length) {
         var c = E.recitsConfirmes(g), att = g.recits.length - c;
         sous.push((c ? nb(c) + " récit" + (c > 1 ? "s" : "") + " confirmé" + (c > 1 ? "s" : "") + " sur trois" : "") +
@@ -127,7 +127,7 @@
       '<p class="charpente-detail">' + esc(phraseCharpente(ch)) + "</p>" +
       '<p class="charpente-legende"><span class="lg lg--tenu"></span> tient sur ' + nb(ch.seuil) + " épaules " +
       '<span class="lg lg--partiel"></span> sur ' + (ch.seuil === 2 ? "une seule" : "moins de " + nb(ch.seuil)) +
-      ' <span class="lg lg--vide"></span> sur personne. En haut, Compagnon ; en bas, Apprenti.</p></section>';
+      ' <span class="lg lg--vide"></span> sur personne.<span class="charpente-rangs">En haut, Compagnon ; en bas, Apprenti.</span></p></section>';
   }
   function plaque(pid, etatOcc) {
     var p = S().postes[pid], dbl = E.doublurePar(S(), pid), rel = S().semaine.releves[pid + "|" + S().date];
@@ -656,7 +656,7 @@
   function livreDeLaMaison() {
     var us = Object.keys(S().postes).filter(function (pid) { return S().postes[pid].statut === "usage"; });
     var h = '<div class="feuillet"><p class="feuillet-marque">' + A.lien(X.icone("retour", 18) + " Le Livre d'or", "aller", { ecran: "livre", feuillet: "0" }) + "</p>" +
-      '<div class="feuillet-page"><h2>Le Livre de la maison</h2><p class="feuillet-sous">' + esc(D.FAMILLES[st.famille].nom) + (S().livre_imprime_le ? " — imprimé le " + E.jourMois(S().livre_imprime_le, true) : "") + "</p>";
+      '<div class="feuillet-page"><h2>Le Livre de la maison</h2><p class="feuillet-sous">' + esc(D.FAMILLES[st.famille].nom) + "." + (S().livre_imprime_le ? " Imprimé le " + E.jourMois(S().livre_imprime_le, true) + "." : "") + "</p>";
     h += "<h3>Les usages, et qui les tient</h3>";
     h += us.length ? "<ul>" + us.map(function (pid) {
       var p = S().postes[pid], dbl = E.doublurePar(S(), pid);

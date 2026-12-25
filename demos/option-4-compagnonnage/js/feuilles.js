@@ -65,7 +65,7 @@
     } else if (S().membres[m].role === "passage" && false) {
       h += "";
     } else if (!quartsOuverts()) {
-      h += '<p class="note note--etabli">Les quarts ne se saisissent plus qu\'à l\'Établi. On y reporte les carnets, au troisième temps.</p>';
+      h += '<p class="note note--etabli">Les quarts se notent à l\'Établi. On y reporte les carnets, au troisième temps.</p>';
     } else if (f.etape === "vu") {
       h += '<h3 class="feuille-question">Qui te l\'a montré ?</h3>' + choixPersonnes(autres(m), "par", f.par, [["ailleurs", "Ailleurs"]]) +
         '<p class="feuille-actes">' + A.bouton("Noter « vu »", "geste-vu", {}, { cls: "btn--plein btn--grand", inactif: f.par ? null : "Choisis d'abord qui te l'a montré." }) +

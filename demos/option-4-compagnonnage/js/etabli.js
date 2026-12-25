@@ -274,7 +274,7 @@
     var h = '<div class="et-poste' + (part ? " et-poste--laisse" : "") + '"><div class="et-poste-tete">' + X.picto(O.metierDuPoste(p.modele), 22) +
       '<span><strong>' + esc(A.nomDuPoste(pid, "nom")) + "</strong><span>" + (part ? "laissé à partir de lundi"
         : mod.duree + " min, " + esc(O.joursDits(jours)) + (dbl ? " — en doublure avec " + esc(P(p.doublure_par || p.cede_par)) : "") + (p.statut === "usage" ? " — usage" : "") +
-          (p.depuis >= lundi ? " — nouveau" : "") + (p.effet && p.jours_prochains ? " — jours changés" : "")) + "</span></span></div>";
+          (E.debutPlaque(p) >= lundi ? " — à partir de lundi" : "") + (p.effet && p.jours_prochains ? " — jours changés" : "")) + "</span></span></div>";
     if (part) return h + "</div>";
     if (ui.et.editer === pid) {
       var sel = ui.et[k] || jours.slice().map(String);

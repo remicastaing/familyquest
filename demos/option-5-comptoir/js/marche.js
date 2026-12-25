@@ -294,7 +294,7 @@
     else { phrase = CU.majuscule(C.texteVerdict(e, v)); }
     var classe = { monte: 'monte', acquis: 'monte', entier: 'monte', remonte: 'monte', descend: 'descend', alleger: 'descend', 'retour-relance': 'descend', 'a-redefinir': 'descend' }[v.code] || 'reste';
     s = '<li class="verdict verdict--' + classe + '"><span class="verdict__nom">' + h(r.nom) + '<small>' + h(C.nomPalier(v.avant.palier, v.avant.demi)) + '</small></span>' +
-      '<span class="verdict__taux">' + (v.possible > 0 && v.code !== 'non-declaree' ? '<span class="chiffre">' + v.reussi + '</span> ' + unite + ' sur <span class="chiffre">' + v.possible + '</span> — <span class="chiffre">' + h(C.pourcent(v.taux)) + '</span>' : '<span class="sans">—</span>') + '</span>' +
+      '<span class="verdict__taux">' + (v.possible > 0 && v.code !== 'non-declaree' ? '<span class="chiffre">' + v.reussi + '</span> ' + unite + ' sur <span class="chiffre">' + v.possible + '</span> — <span class="chiffre">' + CU.pct(v.taux) + '</span>' : '<span class="sans">—</span>') + '</span>' +
       '<span class="verdict__mot">' + h(MOTS_VERDICT[v.code] || 'reste') + '</span>' +
       '<span class="verdict__phrase">' + h(phrase) + '</span>';
     if (applique && r.palier === 4 && !r.droit) {

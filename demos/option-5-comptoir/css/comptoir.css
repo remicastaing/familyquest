@@ -87,7 +87,7 @@ svg { display: inline-block; vertical-align: middle; flex: none; }
 .champ__titre { font-weight: 600; font-size: 14.5px; margin: 14px 0 6px; display: block; }
 
 /* ---------- le cadre ---------- */
-.app { min-height: 100vh; padding-bottom: 190px; }
+.app { min-height: 100vh; padding-bottom: calc(var(--bas, 150px) + 28px); }
 .bandeau {
   position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 22px; min-height: var(--bandeau); padding: 6px 20px;
   background: var(--ardoise); color: var(--papier);
@@ -106,7 +106,7 @@ svg { display: inline-block; vertical-align: middle; flex: none; }
 .qui__personne { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border: 1.5px dashed var(--papier); border-radius: 50%; font: 600 18px var(--titre); }
 .bandeau :focus-visible { outline-color: #fff; }
 
-.corps { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); align-items: start; min-height: calc(100vh - var(--bandeau) - 100px);
+.corps { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); align-items: start; min-height: calc(100vh - var(--bandeau) - var(--bas, 150px) - 70px);
   background: linear-gradient(var(--marge), var(--marge)) no-repeat calc(var(--rail) - 1px) 0 / 1px 100%; }
 .rail { position: sticky; top: var(--bandeau); display: flex; flex-direction: column; padding: 10px 1px 10px 0; }
 .rail__lien {
@@ -425,7 +425,7 @@ svg { display: inline-block; vertical-align: middle; flex: none; }
 .registre--lignes td { vertical-align: middle; padding-top: 4px; padding-bottom: 4px; }
 
 /* ---------- dialogues ---------- */
-.dialogue-fond { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px 16px 76px; background: rgba(31, 42, 51, .5); }
+.dialogue-fond { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px 16px calc(var(--bas, 56px) + 16px); background: rgba(31, 42, 51, .5); }
 .dialogue { position: relative; width: min(640px, 100%); max-height: 100%; overflow: auto; padding: 22px 24px 20px; background: var(--carte); border: 2px solid var(--encre); border-radius: 3px; outline: none; }
 .dialogue__titre { font: 600 25px/1.2 var(--titre); margin-right: 44px; }
 .dialogue__sous { color: var(--encre-douce); font-size: 15px; margin-top: 4px; }
@@ -475,7 +475,7 @@ svg { display: inline-block; vertical-align: middle; flex: none; }
 @media (max-width: 760px) {
   :root { --bandeau: 58px; }
   body { font-size: 16px; }
-  .app { padding-bottom: 0; }
+  .app { padding-bottom: calc(var(--bas, 200px) + 20px); }
   .bandeau { gap: 10px; padding: 5px 10px; }
   .bandeau__nom { font-size: 20px; }
   .bandeau__date { font-size: 12.5px; flex-direction: column; gap: 2px; align-items: flex-start; }
@@ -498,7 +498,7 @@ svg { display: inline-block; vertical-align: middle; flex: none; }
   .legende__fermer { right: 2px; top: 0; }
   .legende-rappel { bottom: 6px; left: 8px; }
   .ecran { padding: 12px 12px 20px; }
-  .pied { margin-left: 0; padding: 10px 12px 280px; font-size: 13.5px; }
+  .pied { margin-left: 0; padding: 10px 12px; font-size: 13.5px; }
   .entete__titre { font-size: 25px; }
   .entete__sous { font-size: 14px; }
   .fiche { padding: 14px 12px; }
@@ -548,7 +548,7 @@ svg { display: inline-block; vertical-align: middle; flex: none; }
   .marche-porte__dit { font-size: 21px; }
   .caisse-bas { flex-wrap: wrap; }
   .escalier-autre__resume { display: none; }
-  .dialogue-fond { padding: 8px 8px 64px; align-items: flex-end; }
+  .dialogue-fond { padding: 8px 8px calc(var(--bas, 56px) + 8px); align-items: flex-end; }
   .dialogue { padding: 16px 14px; }
   .dialogue__titre { font-size: 21px; }
   .sablier-zone { gap: 12px; }

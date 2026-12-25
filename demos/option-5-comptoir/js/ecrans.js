@@ -235,7 +235,7 @@
     s = entete('L\u2019Ardoise du jour', h(CU.majuscule(dt.JOURS[js])) + (momentTexte ? ', ' + momentTexte : '') + '. ' +
       (A.qui ? 'C\u2019est ' + h(prenom(A.qui)) + ' qui touche.' : 'Touche ton cachet d\u2019abord.'));
     if (e.marchesManques >= 2) {
-      s += alerte('Deux Marchés manqués. On le tient, on le déplace, ou on met le comptoir en sommeil ?',
+      s += alerte((e.marchesManques === 2 ? 'Deux' : e.marchesManques) + ' Marchés manqués. On le tient, on le déplace, ou on met le comptoir en sommeil ?',
         lien('marche', 'Aller au Marché') + btn('ouvrir', 'Mettre en sommeil', { d: 'sommeil' }), 'forte');
     }
     if (e.joursBlancs >= 5) {
@@ -759,7 +759,7 @@
     }
     if (r.depuis > e.horloge.date) { return s; }
     if (t.possible > 0) {
-      s += '<p>Cette semaine : <span class="chiffre">' + t.reussi + '</span> ' + h(t.reussi >= 2 ? t.unite : t.unite.replace(/s$/, '')) + ' sur <span class="chiffre">' + t.possible + '</span>, <span class="chiffre">' + h(C.pourcent(t.taux)) + '</span>.' +
+      s += '<p>Cette semaine : <span class="chiffre">' + t.reussi + '</span> ' + h(t.reussi >= 2 ? t.unite : t.unite.replace(/s$/, '')) + ' sur <span class="chiffre">' + t.possible + '</span>, <span class="chiffre">' + CU.pct(t.taux) + '</span>.' +
         (C.repriseDansLaSemaine(e, r, e.semaine.lundi) ? ' Le jour de reprise ne compte pas.' : '') + '</p>';
     } else if (r.palier >= 3) {
       s += '<p>Cette semaine : ' + (t.declaree && t.possible > 0 ? '' : 'se déclare dimanche, au Marché.') + '</p>';
@@ -791,7 +791,7 @@
     if (r.historique && r.historique.length) {
       s += '<p class="marche-carte__histo"><span>Semaines : </span>' + r.historique.slice(-8).map(function (x) {
         var compte = x.code !== 'non-comptee' && x.code !== 'non-declaree' && x.code !== 'pas-commence' && x.taux != null;
-        return '<span class="pastille pastille--pct' + (compte && x.taux >= 0.8 ? ' pastille--tenu' : '') + '" title="semaine du ' + h(dt.dateJourMois(x.lundi)) + '">' + (compte ? h(C.pourcent(x.taux)) : '—') + '</span>';
+        return '<span class="pastille pastille--pct' + (compte && x.taux >= 0.8 ? ' pastille--tenu' : '') + '" title="semaine du ' + h(dt.dateJourMois(x.lundi)) + '">' + (compte ? CU.pct(x.taux) : '—') + '</span>';
       }).join('') + '</p>';
     }
     if (r.parcours && r.parcours.length > 1) {

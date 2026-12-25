@@ -62,6 +62,7 @@
   function tampon(texte, classe) { return '<span class="tampon' + (classe ? ' tampon--' + classe : '') + '">' + h(String(texte).toUpperCase()) + '</span>'; }
   function zero() { return '<span class="zero" aria-label="zéro"></span>'; }
   function chiffre(n) { return n === 0 ? zero() : '<span class="chiffre">' + h(n) + '</span>'; }
+  function pct(t) { return h(C.pourcent(t).replace(/\s*%/, '')) + '</span><span class="pct">\u00a0%'; }
   function vide(texte) { return '<p class="vide">' + h(texte) + '</p>'; }
   function cachetDe(id, o) { return I.cachet(M(id), o); }
   /* un bouton-cachet : la signature, le vote, le choix d'une personne */
@@ -319,6 +320,18 @@
     if (!el.dataset || !el.dataset.a) { return null; }
     return JSON.stringify(el.dataset);
   }
+  /* la hauteur prise en bas par la légende, la régie (et la barre d'onglets sur téléphone) : le contenu et les dialogues s'arrêtent au-dessus */
+  function mesurerLeBas() {
+    var bas = 0, H = racine.innerHeight || document.documentElement.clientHeight;
+    ['.legende', '.regie', '.rail'].forEach(function (sel) {
+      var el = document.querySelector(sel), r;
+      if (!el) { return; }
+      if (sel === '.rail' && racine.getComputedStyle(el).position !== 'fixed') { return; }
+      r = el.getBoundingClientRect();
+      if (r.height) { bas = Math.max(bas, H - r.top); }
+    });
+    document.documentElement.style.setProperty('--bas', Math.round(bas) + 'px');
+  }
   function rendre(enHaut) {
     var actif = cleFocus(document.activeElement), y = racine.pageYOffset;
     var ecran = CU.ecrans[A.ecran] || CU.ecrans.ardoise;
@@ -330,6 +343,7 @@
     document.getElementById('pied').innerHTML = rendrePied();
     document.getElementById('legende').innerHTML = rendreLegende();
     document.getElementById('regie').innerHTML = rendreRegie();
+    mesurerLeBas();
     var dz = document.getElementById('dialogue'), dia = A.dialogue && CU.dialogues[A.dialogue.type];
     dz.innerHTML = dia ? '<div class="dialogue-fond" data-a="dialogue-fond"><div class="dialogue dialogue--' + A.dialogue.type + '" role="dialog" aria-modal="true" aria-labelledby="dialogue-titre" tabindex="-1">' +
       dia(A.dialogue) + '<button type="button" class="dialogue__fermer" data-a="fermer" aria-label="Fermer">' + I.picto('croix', 22) + '</button></div></div>' : '';
@@ -473,6 +487,7 @@
       if (ev.key !== 'Escape') { return; }
       if (A.dialogue) { fermer(); } else if (A.menuAller) { A.menuAller = false; rendre(); } else if (A.ui.feuilleQui) { A.ui.feuilleQui = false; rendre(); }
     });
+    racine.addEventListener('resize', mesurerLeBas);
     racine.addEventListener('hashchange', function () {
       var id = lireAncre();
       if (id && id !== A.ecran) { A.ecran = id; sauver(); rendre(true); }
@@ -484,7 +499,7 @@
   CU.valeur = function (nom) { return (A.ui.champs && A.ui.champs[nom]) || ''; };
 
   CU.h = h; CU.M = M; CU.prenom = prenom; CU.de = de; CU.pluriel = pluriel; CU.accorde = accorde; CU.majuscule = majuscule; CU.liste = liste;
-  CU.btn = btn; CU.simule = simule; CU.tampon = tampon; CU.zero = zero; CU.chiffre = chiffre; CU.vide = vide; CU.cachetDe = cachetDe; CU.cachetBtn = cachetBtn;
+  CU.btn = btn; CU.simule = simule; CU.tampon = tampon; CU.zero = zero; CU.chiffre = chiffre; CU.vide = vide; CU.pct = pct; CU.cachetDe = cachetDe; CU.cachetBtn = cachetBtn;
   CU.onglets = onglets; CU.nomConfig = nomConfig; CU.nomCaisse = nomCaisse; CU.nomEtal = nomEtal; CU.nomBon = nomBon; CU.estAdulte = estAdulte;
   CU.emettre = emettre; CU.exiger = exiger; CU.dire = dire; CU.rendre = rendre; CU.ouvrir = ouvrir; CU.fermer = fermer; CU.allerEcran = allerEcran;
   CU.allerAuPas = allerAuPas; CU.demarrer = demarrer; CU.sauver = sauver; CU.RECIT = RECIT; CU.attrs = attrs;

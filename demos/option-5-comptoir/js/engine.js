@@ -1315,7 +1315,11 @@
       if (m.depassement > 0 && !m.leve) { e.debitsEnAttente[qui] = m.depassement; }
     });
     if (!seulementTouchees) {
-      if (blanc && presents(e, date).length && !e.comptoir.ferme) { e.joursBlancs++; } else { e.joursBlancs = 0; }
+      /* Un jour blanc suppose qu'il y avait quelque chose à toucher : une ligne à valider (étape 1 du calendrier)
+         ou une routine pas à pas ou par bloc attendue ce jour-là. Quand tout se déclare le dimanche, un jour
+         sans geste est un jour ordinaire. */
+      var aToucher = e.comptoir.etape < 2 || e.routines.some(function (r) { return r.palier <= 2 && attendueCeJour(e, r, date); });
+      if (blanc && presents(e, date).length && !e.comptoir.ferme) { if (aToucher) { e.joursBlancs++; } } else { e.joursBlancs = 0; }
     }
   }
   function ouvrirSemaine(e, lundi) {
@@ -1773,10 +1777,10 @@
         if (ev.mode === 'etape') {
           var retiree = ev.etape && r.etapes.indexOf(ev.etape) >= 0 ? ev.etape : r.etapes[r.etapes.length - 2];
           r.etapes = r.etapes.filter(function (x) { return x !== retiree; });
-          inscrire(e, { type: 'palier', qui: r.personne, routine: r.id, detail: nomRoutine(e, r) + ' allégée : une étape de moins (' + etapeDuModele(r, retiree).libelle + '). On ne monte jamais le prix.' });
+          inscrire(e, { type: 'palier', qui: r.personne, routine: r.id, detail: 'Routine allégée, ' + nomRoutine(e, r) + ' : une étape de moins (' + etapeDuModele(r, retiree).libelle + '). On ne monte jamais le prix.' });
         } else {
           r.heureFin = ajouterMinutes(r.heureFin, 10);
-          inscrire(e, { type: 'palier', qui: r.personne, routine: r.id, detail: nomRoutine(e, r) + ' allégée : dix minutes de plus, fin à ' + heureFr(r.heureFin) + '. On ne monte jamais le prix.' });
+          inscrire(e, { type: 'palier', qui: r.personne, routine: r.id, detail: 'Routine allégée, ' + nomRoutine(e, r) + ' : dix minutes de plus, fin à ' + heureFr(r.heureFin) + '. On ne monte jamais le prix.' });
         }
         break;
 
@@ -1977,7 +1981,7 @@
       case 'PALIERS_A_LIRE': return 'Les paliers d\u2019abord : la règle s\u2019applique avant de clore.';
       case 'DEJA_ALLEGEE': return 'Cette routine a déjà une étape de moins.';
       case 'PAS_ENCORE_FERMETURE': return 'Le comptoir ferme le ' + dateLongue(e.comptoir.fermeture) + '.';
-      case 'PROLONGATION_REQUISE': n = routine(e, d.routine); return 'Avant de fermer : que devient ' + (n ? nomRoutine(e, n) : 'la routine en cours') + ' ?';
+      case 'PROLONGATION_REQUISE': n = routine(e, d.routine); return 'Avant de fermer, une routine attend sa suite : ' + (n ? nomRoutine(e, n) : 'la routine en cours') + '. Aide sur papier, ou trois mois de plus ?';
       case 'JOURS_BORNES': return 'Entre 0 et ' + d.max + ' jours.';
       default: return 'Ce geste n\u2019existe pas au comptoir.';
     }

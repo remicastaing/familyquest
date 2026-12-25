@@ -285,7 +285,7 @@
     s += '<p class="champ__titre">Quelle routine ?</p><div class="choix">';
     Object.keys(CAT.modeles).forEach(function (id) {
       var mo = CAT.modeles[id];
-      if (C.routine(e, qui + '-' + mo.court)) { return; }
+      if (C.routine(e, qui + '-' + mo.court) || (mo.age === 'adulte') !== CU.estAdulte(qui)) { return; }
       s += '<button type="button" class="btn btn--ligne" data-a="routine-modele" data-id="' + id + '" aria-pressed="' + (d.modele === id) + '">' + h(mo.nom) + ' <small>' + h(mo.age) + ', ' + h(mo.duree) + '</small></button>';
     });
     s += '</div><p class="champ__titre">Quel réglage ?</p><div class="choix choix--ligne">' + [1, 2, 3].map(function (p) {

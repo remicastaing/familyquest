@@ -37,9 +37,10 @@
     return DIZAINES[d] + "-" + UNITES[u];
   };
   X.pluriel = function (n, mot, pl) { return n + " " + (n > 1 ? (pl || mot + "s") : mot); };
+  var FEMININS = { "bûche": 1, pierre: 1, braise: 1, fleur: 1, goutte: 1, lanterne: 1, voix: 1, empreinte: 1, semaine: 1, pousse: 1, carte: 1 };
   X.enLettres = function (n, mot, pl, feminin) {
     var l = X.lettres(n);
-    if (feminin && n === 1) l = "une";
+    if ((feminin || FEMININS[mot]) && n % 10 === 1 && n !== 11) l = l.replace(/un$/, "une");
     return l + " " + (n > 1 ? (pl || mot + "s") : mot);
   };
   X.liste = function (noms) {

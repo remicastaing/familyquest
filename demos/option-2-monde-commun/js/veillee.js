@@ -245,7 +245,7 @@
     });
     s += "</ul>";
     if (!R.accords.length) s += dite("Pas d'accord regardé ce soir.");
-    else s += dite(X.maj(X.enLettres(pierres, "pierre")) + " au tas.");
+    else s += dite(X.maj(X.enLettres(pierres, "pierre", null, true)) + " de plus au tas.");
     /* 4 bis : réécrire */
     var aRe = c.vivant ? e.charte.filter(function (x) { return x.aReecrire; }) : [];
     if (aRe.length) {

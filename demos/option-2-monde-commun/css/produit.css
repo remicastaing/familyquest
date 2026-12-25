@@ -257,8 +257,8 @@ body.mode-oreille .scene [data-dit], body.mode-oreille .rail-bouton { cursor: he
 .attribution { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 8px; }
 .attribution li { display: flex; align-items: baseline; gap: 6px; font-size: 16px; color: var(--douce); }
 .attribution b { color: var(--encre); }
-.batis-rang { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 10px; }
-.bati { flex: none; width: 150px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 8px; background: #fff; border: 1.5px solid var(--brou); border-radius: 14px; position: relative; }
+.batis-rang { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; padding: 4px 2px 10px; }
+.bati { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 8px; background: #fff; border: 1.5px solid var(--brou); border-radius: 14px; position: relative; }
 .bati .vignette, .option .vignette { width: 100%; height: 86px; }
 .a-signer { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; background: var(--bras-fond); border: 1.5px solid var(--brou); border-radius: 12px; font-size: 14px; }
 .a-signer .picto { width: 18px; height: 18px; }
@@ -533,7 +533,8 @@ body.mode-oreille .scene [data-dit], body.mode-oreille .rail-bouton { cursor: he
   .constat { order: 2; padding: 6px 12px; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; }
   .constat .constat-phrase { flex: 1 1 100%; }
   .habitants { order: 3; height: auto; min-height: 118px; padding: 0 12px 10px; gap: 4px; flex-wrap: wrap; }
-  .habitants-liste { gap: 12px; flex: 1 1 100%; align-self: auto; }
+  .habitants-liste { gap: 8px; flex: 1 1 100%; align-self: auto; }
+  .habitant { gap: 0; }
   .habitant .prenom { font-size: 19px; }
   .gestes { flex: 1 1 100%; justify-content: flex-end; border-left: 0; border-top: 1.5px dashed rgba(58, 51, 43, .35); padding: 8px 0 0; }
   .accords-bilan li { flex-wrap: wrap; }
@@ -542,7 +543,7 @@ body.mode-oreille .scene [data-dit], body.mode-oreille .rail-bouton { cursor: he
   .accord-grand p { font-size: 22px; }
   .carte-ouvrage { width: 46%; }
   .veillee-papier { padding: 8px; }
-  .visage .medaillon { width: 62px; height: 62px; }
+  .visage .medaillon { width: 56px; height: 56px; }
   .gestes { gap: 8px; padding-left: 8px; }
   .gestes .rond { width: 54px; height: 54px; padding: 8px; }
   .besoins { order: 0; }

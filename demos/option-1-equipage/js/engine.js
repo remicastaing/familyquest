@@ -1640,7 +1640,7 @@
           texte = majuscule(lieu) + (/^îles|^Hébrides|^Féroé/.test(lieu) ? ' sont en vue. ' : ' est en vue. ') +
             (l.prevueLe === l.date ? 'Escale ce soir.' : 'Escale ' + D.joursLongs[jourSemaine(l.prevueLe)] + '.');
         } else if (l.action === 'arrivee') {
-          texte = majuscule(lieu) + '. Traversée bouclée. Grande escale ' + dateLongue(l.prevueLe) + '.';
+          texte = majuscule(lieu) + '. Traversée bouclée.' + (l.prevueLe ? ' Grande escale ' + dateLongue(l.prevueLe) + '.' : '');
         } else if (l.action === 'tenue') { texte = 'Escale tenue' + (l.choix && D.escales[l.choix] ? ' : ' + minuscule(D.escales[l.choix]) + '.' : ' : ' + lieu + '.'); }
         else if (l.action === 'propositions') {
           texte = 'Pour ' + lieu + ', ' + P(l.par) + ' propose : ' + l.propositions.map(function (x) { return minuscule(D.escales[x]); }).join(' ; ') + '.';

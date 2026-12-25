@@ -1,0 +1,31 @@
+/* La régie du démonstrateur : volontairement étrangère au produit (contrat commun, section 4). */
+#bas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.regie-barre { height: 56px; background: #1f2329; color: #f2f2f0; display: flex; align-items: center; gap: 10px; padding: 0 12px; font-size: 14px; overflow-x: auto; white-space: nowrap; }
+.regie-barre > * { flex: none; }
+.regie-titre { font-weight: 600; letter-spacing: .01em; }
+.regie-date { color: #c9cdd3; padding-right: 4px; }
+.regie-barre button, .regie-barre select { font: inherit; color: #f2f2f0; background: #2c323a; border: 1px solid #4a525d; border-radius: 6px; min-height: 44px; padding: 0 12px; cursor: pointer; }
+.regie-barre button:hover:not(:disabled), .regie-barre select:hover { background: #39414b; }
+.regie-barre button:disabled { opacity: .4; cursor: default; }
+.regie-barre :focus-visible { outline: 3px solid #8fc1ff; outline-offset: 1px; }
+.regie-mode { display: inline-flex; }
+.regie-mode button { border-radius: 0; }
+.regie-mode button:first-child { border-radius: 6px 0 0 6px; }
+.regie-mode button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+.regie-mode button[aria-pressed="true"] { background: #f2f2f0; color: #1f2329; border-color: #f2f2f0; font-weight: 600; }
+.regie-pas { min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
+.regie-suivant { background: #f2f2f0 !important; color: #1f2329 !important; font-weight: 600; }
+.regie-replier { margin-left: auto; width: 44px; padding: 0 !important; display: inline-grid; place-items: center; }
+.regie-replier svg { width: 20px; height: 20px; }
+.regie-pastille { position: fixed; right: 12px; bottom: 10px; font: 600 14px system-ui, sans-serif; color: #f2f2f0; background: #1f2329; border: 1px solid #4a525d; border-radius: 22px; min-height: 44px; padding: 0 18px; cursor: pointer; }
+.legende-pas { background: #2c323a; color: #f2f2f0; display: flex; gap: 12px; align-items: flex-start; padding: 9px 12px 9px 16px; font-size: 15px; line-height: 1.4; border-top: 1px solid #4a525d; }
+.legende-pas p { margin: 0; flex: 1; max-width: 118ch; }
+.legende-pas em { color: #ffd9a0; font-style: italic; }
+.legende-pas button { flex: none; width: 44px; height: 44px; margin: -6px -4px -6px 0; background: transparent; border: 0; color: #f2f2f0; cursor: pointer; border-radius: 6px; display: inline-grid; place-items: center; }
+.legende-pas button svg { width: 18px; height: 18px; }
+.legende-pas button:focus-visible { outline: 3px solid #8fc1ff; }
+.hors-vue { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 760px) {
+  .regie-titre { display: none; }
+  .legende-pas { font-size: 14px; max-height: 30vh; overflow: auto; }
+}

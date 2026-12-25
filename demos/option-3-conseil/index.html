@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le Conseil — démonstrateur de l'option 3</title>
+<meta name="claude:search" content="Démonstrateur d'une application de conseil de famille hebdomadaire : une table vue de dessus, une boîte à sujets, une charte et un grand livre. Il raconte un an de la vie d'une famille fictive, pas à pas, puis laisse essayer chaque geste librement. Tout fonctionne hors ligne, sans compte ni réseau.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Option 3 du projet FQ : le conseil de famille du dimanche, tenu autour d'une table, d'une bougie et d'un registre.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Caveat:wght@500;600&amp;family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/conseil.css">
+<link rel="stylesheet" href="css/regie.css">
+</head>
+<body>
+<div id="app" class="app"></div>
+<div id="voile"></div>
+<div id="billets" aria-live="polite"></div>
+<div id="bas">
+  <div id="legende"></div>
+  <div id="regie"></div>
+</div>
+<noscript><p style="padding:2rem">Ce démonstrateur a besoin de JavaScript : il rejoue un récit et calcule chaque état dans le navigateur.</p></noscript>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/app.js"></script>
+<script src="js/ecrans.js"></script>
+<script src="js/registres.js"></script>
+<script src="js/conseil.js"></script>
+<script>window.FQ3App.demarrer();</script>
+</body>
+</html>

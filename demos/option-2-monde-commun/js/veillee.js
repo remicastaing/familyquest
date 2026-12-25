@@ -499,10 +499,11 @@
       if (vient.length) choisit = vient[0].h;
     }
     if (!pose && choisit) {
+      var avant = s;
       s = grande(prenom(choisit) + ", quelle habitude maintenant ?") + '<div class="habitudes">';
       M.suggestions(e, choisit).forEach(function (id) { s += A.bouton(D.habitudesParId[id].libelle, "v-habitude", { classe: "grand", data: { h: choisit, habitude: id } }); });
       s += '</div><div class="veillee-actions"><label class="champ clair"><span>Ou une autre</span><input type="text" maxlength="60" data-saisie="habitudeLibre" value="' + h(S.v.habitudeLibre || "") + '"></label>' +
-        A.bouton("Choisir celle-ci", "v-habitude", { data: { h: choisit, habitude: "libre" } }) + A.bouton("Pas de pousse pour l'instant", "v-sans-pousse") + "</div>" + s;
+        A.bouton("Choisir celle-ci", "v-habitude", { data: { h: choisit, habitude: "libre" } }) + A.bouton("Pas de pousse pour l'instant", "v-sans-pousse") + "</div>" + avant;
       pose = true;
     }
     if (!pose) {

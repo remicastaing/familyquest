@@ -234,16 +234,6 @@ svg :focus-visible { outline: 3px solid var(--eau-vive); outline-offset: 1px; }
 .bulle .simule { margin-top: 6px; }
 body.mode-oreille .scene [data-dit], body.mode-oreille .rail-bouton { cursor: help; }
 
-.passage {
-  position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 8; max-width: min(92%, 640px);
-  display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px;
-  background: #FFFDF6; border: 1.5px solid var(--brou); border-radius: 30px; box-shadow: 0 8px 22px rgba(43, 38, 32, .25);
-  animation: apparait .3s ease-out both;
-}
-.passage b { font: 700 14px var(--texte); letter-spacing: .04em; text-transform: uppercase; color: var(--douce); flex: none; }
-.passage span { font: 500 19px/1.25 var(--titre); }
-.passage-fermer { flex: none; width: 44px; height: 44px; padding: 11px; background: none; border: 1.5px dashed var(--brou); border-radius: 50%; }
-
 /* ---------- le Chantier ---------- */
 .chantier-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding: 8px 26px 26px; align-items: start; }
 .chantier-ouvrage { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
@@ -541,15 +531,24 @@ body.mode-oreille .scene [data-dit], body.mode-oreille .rail-bouton { cursor: he
   .carte-cadre { flex: none; height: 300px; overflow-x: auto; overflow-y: hidden; order: 1; }
   .carte-cadre .carte { width: 654px; height: 300px; }
   .constat { order: 2; padding: 6px 12px; flex-wrap: wrap; }
-  .habitants { order: 3; height: auto; min-height: 118px; padding: 0 12px; gap: 8px; }
-  .habitants-liste { gap: 14px; }
+  .habitants { order: 3; height: auto; min-height: 118px; padding: 0 12px 10px; gap: 4px; flex-wrap: wrap; }
+  .habitants-liste { gap: 12px; flex: 1 1 100%; align-self: auto; }
+  .habitant .prenom { font-size: 19px; }
+  .gestes { flex: 1 1 100%; justify-content: flex-end; border-left: 0; border-top: 1.5px dashed rgba(58, 51, 43, .35); padding: 8px 0 0; }
+  .accords-bilan li { flex-wrap: wrap; }
+  .accords-bilan span { flex: 1 1 60%; }
+  .accords-bilan b { flex: 1 1 100%; max-width: none; text-align: left; padding-left: 52px; }
+  .accord-grand p { font-size: 22px; }
+  .carte-ouvrage { width: 46%; }
+  .veillee-papier { padding: 8px; }
   .visage .medaillon { width: 62px; height: 62px; }
   .gestes { gap: 8px; padding-left: 8px; }
   .gestes .rond { width: 54px; height: 54px; padding: 8px; }
   .besoins { order: 0; }
   .mot-repos { order: 0; padding: 12px 14px 4px; font-size: 19px; }
   .cueillette { position: fixed; top: 0; bottom: calc(var(--regie) + 60px); height: auto; border-radius: 0; }
-  .cueillette-tete { flex-wrap: wrap; gap: 8px; }
+  .cueillette-tete { flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+  .cueillette-phrase { flex: 1 1 100%; order: 3; font-size: 18px; }
   .cueillette-grille { grid-template-columns: repeat(3, 1fr); }
   .chantier-grille, .carnet-pages { grid-template-columns: 1fr; padding: 6px 12px 20px; }
   .carnet-choix, .onglets { padding: 0 12px 10px; }

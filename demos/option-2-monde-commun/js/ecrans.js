@@ -448,7 +448,7 @@
   /* ------------------------------------------------------------------ */
   function phraseChantier(etc) {
     var e = etat();
-    if (etc.etat === "aucun") return X.phrases.pas_de_chantier;
+    if (etc.etat === "aucun") return A.ui().grain === "saison" ? "On ne compte plus. Le dernier chantier était un vrai." : X.phrases.pas_de_chantier;
     if (etc.etat === "reel") return X.phrases.chantier_reel;
     var o = D.ouvragesParId[etc.ouvrage];
     if (etc.etat === "pret") return "Tout est là. On inaugure à la Veillée.";
@@ -481,7 +481,8 @@
     var e = etat(), ui = A.ui(), etc = M.etatChantier(e), phrase = phraseChantier(etc);
     var s = '<section class="chantier">' + A.entete("Le Chantier", phrase) + '<div class="chantier-grille"><div class="chantier-ouvrage carte-papier">';
     if (etc.etat === "aucun") {
-      s += A.figureChantier(etc) + '<p class="nom-main">Pas de chantier</p><p class="aide">On choisit le prochain à la Veillée.</p>';
+      s += A.figureChantier(etc) + (ui.grain === "saison" ? '<p class="nom-main">Plus de chantier sur l\'écran</p><p class="aide">Le prochain se décide à table, et se bâtit pour de vrai.</p>' :
+        '<p class="nom-main">Pas de chantier</p><p class="aide">On choisit le prochain à la Veillée.</p>');
     } else if (etc.etat === "reel") {
       var o = D.ouvragesParId[etc.ouvrage];
       s += A.figureChantier(etc) + '<p class="nom-main">' + h(o.nom) + ' — un vrai</p><ul class="etapes">';

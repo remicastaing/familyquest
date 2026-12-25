@@ -12,10 +12,13 @@ un agent qui reprend le travail repart de la première case non cochée.
   Libre, réinitialisation, sauvegarde sous try/catch), `js/textes.js`,
   `js/pictos.js`, `js/carte.js`, `js/ecrans.js`, `js/veillee.js`. Les trente
   pas du Récit défilent sans erreur de console (1180 × 820).
-- [ ] **3. Les écrans** — Vallée (carte SVG), Cueillette, Chantier, Carnet,
-  Veillée guidée, Journal et Album, Atelier. *Écrits et branchés ; reste à
-  éprouver chaque geste en mode Libre et à relire chaque écran sur capture.*
-- [ ] **4. Effacement et sauts** — cinq grains, mois 1, 3, 6, 12.
+- [x] **3. Les écrans** — Vallée (carte SVG), Cueillette, Chantier, Carnet,
+  Veillée guidée (sept temps, version express, réécriture d'un accord, vote,
+  départage, signatures, tour gardé), Journal et Album, Atelier. Chaque geste
+  éprouvé en mode Libre par des parcours Playwright, écrans relus sur capture.
+- [x] **4. Effacement et sauts** — cinq grains (geste, jour, semaine, saison,
+  éteint) : brassée du jour, question de la semaine et gouttes à la Veillée,
+  chantier réel et page du mois, affiche finale ; sauts mois 1, 3, 6, 12.
 - [ ] **5. Finition** — captures tablette et téléphone, `tests/parcours.js`,
   README, seconde famille (Benali-Rousseau, mode Libre).
 

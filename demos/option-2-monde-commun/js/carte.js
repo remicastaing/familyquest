@@ -101,6 +101,8 @@
     return v;
   }
   C.positionOuvrage = function (o) {
+    /* autour du Feu : l'ouvrage se tient juste derrière, le Feu reste visible */
+    if (o.place === "FEU") return { x: 350, y: 322, k: 1, pose: true, feu: true };
     if (o.place && T.emplacements[o.place]) return { x: T.emplacements[o.place].x, y: T.emplacements[o.place].y, k: 1, pose: true };
     return { x: T.attente[0], y: T.attente[1], k: 0.7, pose: false };
   };
@@ -526,7 +528,7 @@
       var b2 = G.boite[cat.taille], aSigner = b.o.signatures.some(function (x) { return x.valeur === null; });
       poser(q.y + (dd.pont ? -30 : 0), "<g" + touche(o, "cartel", C.ditOuvrage(e, b.o), ' data-id="' + b.id + '"') + ' transform="translate(' + q.x + " " + q.y + ") scale(" + q.k + ")" + tr + '">' +
         '<rect x="' + (-b2[0] / 2) + '" y="' + (-b2[1]) + '" width="' + b2[0] + '" height="' + (b2[1] + 8) + '" fill="transparent" stroke="none"/>' + s + "</g>");
-      if (!o.sansNoms) labels += ruban(q.x, q.y + (q.pose ? 17 : 22), b.nom || "sans nom", !b.nom);
+      if (!o.sansNoms) labels += ruban(q.x, q.feu ? (ui.chiffres ? 404 : 384) : q.y + (q.pose ? 17 : 22), b.nom || "sans nom", !b.nom);
       if (aSigner && !o.affiche && !o.jusqua) labels += en(q.x + (b2[0] / 2) * q.k - 2, q.y - b2[1] * q.k * 0.9, c(0, 0, 8, "#F1DFC2", 'stroke="' + BROU + '" stroke-width="1.2"') + p("M-3 3l5-6l2 2l-5 6l-3 1z", BROU, 'stroke="none"'));
       lueursFen += '<g transform="translate(' + q.x + " " + q.y + ") scale(" + q.k + ")" + tr + '">' + dd.svg + "</g>";
     });
@@ -577,15 +579,16 @@
 
     /* — soleil — */
     var soleilSvg = "";
-    if (ui.soleil && !o.jusqua && M.soleil(e)) {
+    if (ui.soleil && !o.jusqua && !o.nuit && M.soleil(e)) {
       var rayons = "";
       for (var q8 = 0; q8 < 8; q8++) rayons += "M" + n(Math.cos(q8 * Math.PI / 4) * 19) + " " + n(Math.sin(q8 * Math.PI / 4) * 19) + "L" + n(Math.cos(q8 * Math.PI / 4) * 25) + " " + n(Math.sin(q8 * Math.PI / 4) * 25);
       soleilSvg = "<g" + touche(o, "", X.phrases.toutes_mains_dit) + ' transform="translate(120 34)"><g class="soleil">' +
         c(0, 0, 14, LUEUR, 'stroke="' + BROU + '" stroke-width="1.4"') + p(rayons, null, 'stroke="' + BROU + '" stroke-width="1.6" stroke-linecap="round"') + "</g></g>";
     }
 
+    if (!brume) objets.push({ y: 345, svg: feuSvg });
     objets.sort(function (a, b) { return a.y - b.y; });
-    var monde = fond + enface + eau + chemins + saisonnier + ligneCairns + tas + fleursSvg + pas + (brume ? "" : feuSvg) +
+    var monde = fond + enface + eau + chemins + saisonnier + ligneCairns + tas + fleursSvg + pas +
       objets.map(function (x) { return x.svg; }).join("") + dessus;
 
     /* — voiles — */

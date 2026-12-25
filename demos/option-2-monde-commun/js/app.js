@@ -317,7 +317,8 @@
     }
     el.hidden = false;
     el.innerHTML = '<div class="legende-texte"><p class="legende-quand">' + h(X.maj(r.quand)) + points + '</p><p class="legende-recit">' + h(r.legende) +
-      (r.replique ? ' <span class="legende-replique">' + h(r.replique) + "</span>" : "") + "</p></div>" +
+      (r.replique ? ' <span class="legende-replique">' + h(r.replique) + "</span>" : "") + "</p>" +
+      (S.passage ? '<p class="legende-passage"><b>Un passage : la Vallée s\'efface d\'un cran.</b> <span>' + h(X.phrases["grain_fait_" + S.passage]) + "</span></p>" : "") + "</div>" +
       '<button type="button" class="legende-fermer" data-action="fermer-legende" aria-label="Fermer la légende">×</button>';
   }
   function regie() {
@@ -372,9 +373,7 @@
     document.body.setAttribute("data-grain", ui.grain);
     document.body.classList.toggle("mode-oreille", S.oreille);
     scene.className = "scene scene-" + S.ecran;
-    scene.innerHTML = (A.ecrans[S.ecran] || A.ecrans.vallee)(S) +
-      (S.passage && S.mode === "recit" ? '<aside class="passage" role="status"><b>Un passage</b><span>' + h(X.phrases["grain_fait_" + S.passage]) +
-        '</span><button type="button" class="passage-fermer" data-action="fermer-passage" aria-label="Fermer">' + Q.picto("croix") + "</button></aside>" : "");
+    scene.innerHTML = (A.ecrans[S.ecran] || A.ecrans.vallee)(S);
     feuille(); legende(); regie();
     /* une feuille ou un panneau déjà ouverts ne rejouent pas leur entrée */
     var dejaF = document.querySelector("#feuille .feuille"), dejaC = document.querySelector(".cueillette");
@@ -431,7 +430,6 @@
   ACT.reinitialiser = function () { effacer(); S.grainVu = "geste"; S.regieRepliee = false; S.oreille = false; A.allerAuPas(1, 0); };
   ACT["replier-regie"] = function () { S.regieRepliee = true; A.rendre(); };
   ACT["deplier-regie"] = function () { S.regieRepliee = false; A.rendre(); };
-  ACT["fermer-passage"] = function () { S.passage = null; A.rendre(); };
   ACT["fermer-legende"] = function () { S.legendeFermee = true; A.rendre(); };
   ACT["fermer-feuille"] = function () { S.feuille = null; A.arreter("sablier"); A.rendre(); };
   ACT.oreille = function () { S.oreille = !S.oreille; A.rendre(); };

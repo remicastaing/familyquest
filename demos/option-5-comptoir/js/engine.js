@@ -1603,7 +1603,7 @@
           if (nbc >= 3) {
             r = routine(e, l.routine);
             r.conjointeJusquAu = ajouterJours(e.horloge.date, 7);
-            inscrire(e, { type: 'correction', qui: r.personne, valide: 'office', detail: 'Trois corrections en quatorze jours sur ' + nomRoutine(e, r) + ' : validation à deux jusqu\u2019au ' + dateJourMois(r.conjointeJusquAu) + '.' });
+            inscrire(e, { type: 'correction', qui: r.personne, valide: 'office', detail: 'Trois corrections en quatorze jours sur ' + nomRoutine(e, r) + ' : validation à deux jusqu\u2019au ' + dateJourMois(r.conjointeJusquAu) + ' (inscrite seulement : simulé dans ce démonstrateur).' });
           }
         }
         break;

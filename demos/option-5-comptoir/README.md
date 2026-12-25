@@ -136,11 +136,12 @@ noté ici.
   moteur : passages d'étape du Marché explicites, cosignataires nommés, un
   contrôle d'acquis au pas 29, la proposition « garage » tranchée avec son
   ajout au barème, la date des achats votés.
-- **Jour blanc.** Le dossier (A47) compte comme blanc tout jour sans geste. À
-  partir d'avril, quand presque tout se déclare le dimanche, chaque semaine
-  ordinaire aurait ouvert le Rattrapage. Le moteur ne compte donc un jour blanc
-  que s'il y avait quelque chose à toucher ce jour-là (une ligne à l'étape 1 du
-  calendrier, ou une routine pas à pas ou par bloc attendue). À confirmer.
+- **Jour blanc.** Le moteur ne compte un jour blanc que s'il y avait quelque
+  chose à toucher ce jour-là (une ligne à l'étape 1 du calendrier, ou une
+  routine pas à pas ou par bloc attendue). Sinon, à partir d'avril, chaque
+  semaine ordinaire aurait ouvert le Rattrapage. Tranché à la recette : c'est
+  fidèle à l'option (le silence de la tablette est alors l'effet du plan
+  d'effacement) ; la décision A47 du dossier a été précisée dans ce sens.
 - **Rattrapage.** Il crédite la semaine en cours et mène à son dimanche ; une
   semaine sans aucun mouvement n'entre pas dans la moyenne.
 - **Récit et Libre.** En mode Récit, changer d'écran ou de cachet ne quitte pas
@@ -170,8 +171,9 @@ noté ici.
   Marchés manqués s'accumulent : le bandeau le dit, sans autre conséquence.
 - En mode Libre, la légende générale occupe de la place sur téléphone : on la
   ferme d'une touche (bouton « Légende » pour la rouvrir).
-- Sur téléphone, la régie défile horizontalement : « Aller à… », « Jour
-  suivant » et « Réinitialiser » sont à droite.
+- Sur téléphone, la régie tient sur deux lignes (100 px au lieu de 56) : en
+  haut l'étiquette, la date, Récit / Libre et « Réinitialiser » ; en bas les
+  pas du Récit ou, en mode Libre, « Jour suivant » et « Semaine suivante ».
 - Pas de retour arrière en mode Libre (le Journal garde tout, les corrections
   s'y ajoutent) ; pour repartir, « Récit » ou « Réinitialiser ».
 - Les polices Spectral et IBM Plex viennent de Google Fonts ; hors ligne, le

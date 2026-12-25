@@ -88,9 +88,9 @@
         var heure = k === 1 ? dt.ajouterMinutes(r.heureFin, -20) : r.heureFin;
         var quoi = (k === 1 ? noms.slice(0, mi) : noms.slice(mi)).join(', ');
         if (n === null) {
-          s += btn('moitie', 'Avant ' + h(dt.heureFr(heure)) + ' — ' + h(quoi), { r: r.id, k: k }, 'btn--moitie');
+          s += btn('moitie', 'Avant ' + h(dt.heureFr(heure)) + ' — ' + h(quoi), { r: r.id, k: k }, 'btn--moitie moitie');
         } else {
-          s += '<p class="routine__resultat"><span>Avant ' + h(dt.heureFr(heure)) + ' — ' + h(quoi) + '</span>' + (n > 0 ? I.galets(n, 2, 15) : CU.zero()) + '</p>';
+          s += '<p class="routine__resultat moitie"><span>Avant ' + h(dt.heureFr(heure)) + ' — ' + h(quoi) + '</span>' + (n > 0 ? I.galets(n, 2, 15) : CU.zero()) + '</p>';
         }
       });
       if (!j || j.moities[0] === null || j.moities[1] === null) {
@@ -152,7 +152,7 @@
   function colonne(qui, courante) {
     var e = A.etat, m = M(qui), js = dt.jourSemaine(e.horloge.date), choisie = A.qui === qui, s;
     var rs = e.routines.filter(function (r) { return r.personne === qui; });
-    s = '<section class="colonne' + (choisie ? ' est-choisie' : '') + (courante ? ' est-courante' : '') + '" aria-label="Colonne ' + h(de(qui)) + '">';
+    s = '<section class="colonne' + (choisie ? ' est-choisie' : '') + (courante ? ' est-courante' : '') + '" data-colonne="' + qui + '" aria-label="Colonne ' + h(de(qui)) + '">';
     s += '<button type="button" class="colonne__tete" data-a="qui" data-id="' + qui + '" aria-pressed="' + choisie + '">' + CU.cachetDe(qui, { taille: 44, choisi: choisie }) +
       '<span class="colonne__prenom">' + h(m.prenom) + '</span><span class="colonne__insignes">' +
       (e.semaine.caissier === qui ? '<span class="insigne">' + (m.genre === 'f' ? 'Caissière' : 'Caissier') + '</span>' : '') +
@@ -187,7 +187,7 @@
     }
     s = '<a class="caisse-bas" href="#comptoir" data-a="aller" data-ecran="comptoir" data-onglet="commun">' +
       '<span class="caisse-bas__muret">' + I.muret(apport, obj, { largeur: 150 }) + '</span>' +
-      '<span class="caisse-bas__texte"><b>' + h(CU.nomCaisse(e)) + ' : <span class="chiffre">' + solde + '</span> ' + (solde >= 2 ? 'briques' : 'brique') + '</b>' +
+      '<span class="caisse-bas__texte"><b>' + h(CU.nomCaisse(e)) + ' : ' + CU.chiffre(solde) + ' ' + (solde >= 2 ? 'briques' : 'brique') + '</b>' +
       '<span>cette semaine : <span class="chiffre">' + apport + '</span> sur <span class="chiffre">' + obj + '</span></span>';
     if (visee) {
       var manque = C.ilManque(e, { config: config, ligne: visee });
@@ -759,7 +759,7 @@
     }
     if (r.depuis > e.horloge.date) { return s; }
     if (t.possible > 0) {
-      s += '<p>Cette semaine : <span class="chiffre">' + t.reussi + '</span> ' + h(t.unite) + ' sur <span class="chiffre">' + t.possible + '</span>, <span class="chiffre">' + h(C.pourcent(t.taux)) + '</span>.' +
+      s += '<p>Cette semaine : <span class="chiffre">' + t.reussi + '</span> ' + h(t.reussi >= 2 ? t.unite : t.unite.replace(/s$/, '')) + ' sur <span class="chiffre">' + t.possible + '</span>, <span class="chiffre">' + h(C.pourcent(t.taux)) + '</span>.' +
         (C.repriseDansLaSemaine(e, r, e.semaine.lundi) ? ' Le jour de reprise ne compte pas.' : '') + '</p>';
     } else if (r.palier >= 3) {
       s += '<p>Cette semaine : ' + (t.declaree && t.possible > 0 ? '' : 'se déclare dimanche, au Marché.') + '</p>';

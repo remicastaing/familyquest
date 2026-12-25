@@ -290,9 +290,9 @@
       '<button type="button" data-a="mode" data-mode="recit" aria-pressed="' + recit + '">Récit</button>' +
       '<button type="button" data-a="mode" data-mode="libre" aria-pressed="' + (!recit) + '">Libre</button></div>';
     s += '<div class="regie__pas">' +
-      '<button type="button" data-a="pas-precedent"' + ((!recit || A.pas <= 1) ? ' disabled' : '') + '><span aria-hidden="true">◀</span> <span class="regie__mot">Précédent</span></button>' +
+      '<button type="button" data-a="pas-precedent" aria-label="Précédent"' + ((!recit || A.pas <= 1) ? ' disabled' : '') + '><span aria-hidden="true">◀</span> <span class="regie__mot">Précédent</span></button>' +
       '<span class="regie__numero" aria-label="Pas ' + A.pas + ' sur ' + total + '">' + (recit ? A.pas : '–') + ' / ' + total + '</span>' +
-      '<button type="button" data-a="pas-suivant"' + ((!recit || A.pas >= total) ? ' disabled' : '') + '><span class="regie__mot">Suivant</span> <span aria-hidden="true">▶</span></button></div>';
+      '<button type="button" data-a="pas-suivant" aria-label="Suivant"' + ((!recit || A.pas >= total) ? ' disabled' : '') + '><span class="regie__mot">Suivant</span> <span aria-hidden="true">▶</span></button></div>';
     s += '<div class="regie__aller"><button type="button" data-a="aller-menu" aria-haspopup="true" aria-expanded="' + (!!A.menuAller) + '">Aller à…</button></div>';
     if (!recit) {
       s += '<button type="button" data-a="jour-suivant">Jour suivant</button><button type="button" data-a="semaine-suivante">Semaine suivante</button>';

@@ -55,7 +55,7 @@ svg { display: inline-block; vertical-align: middle; flex: none; }
 
 /* ---------- boutons : des étiquettes encadrées ---------- */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 0 14px;
   border: 1px solid var(--filet-fort); border-radius: 3px; background: var(--carte); color: var(--encre);
   font: 600 15px/1.2 var(--texte); text-decoration: none; text-align: center;
 }

@@ -287,12 +287,16 @@
   /* 5. Les paliers                                                   */
   /* ---------------------------------------------------------------- */
   function ligneVerdict(v, applique) {
-    var e = A.etat, r = C.routine(e, v.routine), s, unite = v.avant.palier === 1 ? 'étapes' : (v.avant.palier === 2 ? (v.avant.demi ? 'moitiés' : 'blocs') : 'jours');
+    var e = A.etat, r = C.routine(e, v.routine), s, unite = v.avant.palier === 1 ? 'étape' : (v.avant.palier === 2 ? (v.avant.demi ? 'moitié' : 'bloc') : 'jour'), phrase;
+    if (v.reussi >= 2) { unite += 's'; }
+    if (v.code === 'reste') { phrase = ''; }
+    else if (v.code === 'descend') { phrase = '« ' + CAT.phrases.PH07.phrase + ' » ' + CU.majuscule(C.nomPalier(v.apres.palier, false)) + (v.depuis ? ' dès le ' + dt.dateJourMois(v.depuis) : ' dès lundi') + '.'; }
+    else { phrase = CU.majuscule(C.texteVerdict(e, v)); }
     var classe = { monte: 'monte', acquis: 'monte', entier: 'monte', remonte: 'monte', descend: 'descend', alleger: 'descend', 'retour-relance': 'descend', 'a-redefinir': 'descend' }[v.code] || 'reste';
     s = '<li class="verdict verdict--' + classe + '"><span class="verdict__nom">' + h(r.nom) + '<small>' + h(C.nomPalier(v.avant.palier, v.avant.demi)) + '</small></span>' +
       '<span class="verdict__taux">' + (v.possible > 0 && v.code !== 'non-declaree' ? '<span class="chiffre">' + v.reussi + '</span> ' + unite + ' sur <span class="chiffre">' + v.possible + '</span> — <span class="chiffre">' + h(C.pourcent(v.taux)) + '</span>' : '<span class="sans">—</span>') + '</span>' +
       '<span class="verdict__mot">' + h(MOTS_VERDICT[v.code] || 'reste') + '</span>' +
-      '<span class="verdict__phrase">' + h(CU.majuscule(C.texteVerdict(e, v))) + (v.code === 'descend' ? ' « ' + h(CAT.phrases.PH07.phrase) + ' »' : '') + '</span>';
+      '<span class="verdict__phrase">' + h(phrase) + '</span>';
     if (applique && r.palier === 4 && !r.droit) {
       s += '<div class="verdict__droit"><p class="dit">« ' + h(CAT.phrases.PH08.phrase) + ' »</p>' + C.droitsPossibles(e, r.id).map(function (id) {
         return btn('droit', '<span class="chiffre">' + id + '</span> ' + h(CAT.droits[id].nom), { r: r.id, droit: id }, 'btn--droit');

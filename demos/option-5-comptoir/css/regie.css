@@ -28,11 +28,14 @@
 .regie-pastille { position: fixed; right: 12px; bottom: 12px; min-height: 44px; padding: 0 18px; border: 1px solid #555e69; border-radius: 22px; background: #1f2329; color: #f2f2f0; font: 600 14px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; cursor: pointer; }
 @media (max-width: 760px) {
   .regie { gap: 6px; padding: 0 6px; }
-  .regie__etiquette { font-size: 10.5px; max-width: 96px; white-space: normal; line-height: 1.1; }
+  .regie__etiquette { font-size: 10.5px; max-width: 84px; white-space: normal; line-height: 1.1; }
+  .regie .regie__plier { position: static; margin-left: 0; }
+  .regie__pas { gap: 2px; }
+  .regie__pas button { min-width: 44px; padding: 0 8px; }
   .regie__date { font-size: 12px; }
   .regie__mot { display: none; }
   .regie button { padding: 0 10px; }
-  .regie__numero { min-width: 48px; }
+  .regie__numero { min-width: 46px; font-size: 13px; }
   .regie__menu { left: 8px; }
   .regie-pastille { bottom: 6px; right: 6px; }
 }

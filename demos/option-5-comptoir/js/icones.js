@@ -182,9 +182,9 @@
   /* ---- Escalier : six marches en coupe, numérotées ; le cachet sur la marche en cours ---- */
   function escalier(r, m, o) {
     o = o || {};
-    var L = 54, Hm = 19, x0 = 8, yBase = 150, W = x0 * 2 + L * 6, s;
+    var L = 54, Hm = 19, x0 = 8, yBase = 164, W = x0 * 2 + L * 6, s;
     var noms = ['Relevé', 'Pas à pas', 'Par bloc', 'À la semaine', 'Relais', 'Acquis'];
-    function dessus(i) { return yBase - 18 - i * Hm; }
+    function dessus(i) { return yBase - 32 - i * Hm; }
     var d = 'M' + x0 + ' ' + yBase;
     for (var i = 0; i < 6; i++) { d += 'V' + dessus(i) + 'H' + (x0 + (i + 1) * L); }
     d += 'V' + yBase + 'Z';

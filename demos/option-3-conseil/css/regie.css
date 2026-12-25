@@ -24,14 +24,20 @@
 .legende-pas button { flex: none; width: 44px; height: 44px; margin: -6px -4px -6px 0; background: transparent; border: 0; color: #f2f2f0; cursor: pointer; border-radius: 6px; display: inline-grid; place-items: center; }
 .legende-pas button svg { width: 18px; height: 18px; }
 .legende-pas button:focus-visible { outline: 3px solid #8fc1ff; }
+.accueil-demo { background: #f2f2f0; color: #1f2329; padding: 10px 16px 11px; font-size: 15px; line-height: 1.4; border-top: 3px solid #e8a33d; }
+.accueil-demo p { margin: 0; max-width: 118ch; }
+.accueil-demo .accueil-geste { margin-top: 4px; }
 .hors-vue { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 760px) {
-  .regie-titre, .regie-date, .regie-barre .lib { display: none; }
+  .regie-date, .regie-barre .lib { display: none; }
+  /* L'étiquette reste visible au premier regard : une ligne fine au-dessus des boutons. */
+  .regie-titre { flex: 1 0 100%; font-size: 11px; line-height: 14px; letter-spacing: .05em; text-transform: uppercase; color: #c9cdd3; }
   /* Téléphone : la régie passe à la ligne plutôt que de défiler ; app.js mesure sa hauteur. */
   .regie-barre { gap: 5px 6px; padding: 5px 6px; height: auto; min-height: 56px; flex-wrap: wrap; overflow: hidden; }
   .regie-barre button, .regie-barre select { padding: 0 10px; }
   .regie-barre button[data-a="pas"] { min-width: 44px; }
   .regie-aller select { max-width: 104px; }
   .legende-pas { font-size: 14px; max-height: 30vh; overflow: auto; }
+  .accueil-demo { font-size: 14px; padding: 9px 12px 10px; }
 }
 .regie-barre .regie-mode button[aria-pressed="true"]:hover:not(:disabled) { background: #f2f2f0; }

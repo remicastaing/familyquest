@@ -347,8 +347,8 @@
     A.envoyer({ type: 'reparation_proposer', par: par, a: a, reparation: d.r, precision: (f('p.precision', '') || '').trim() || null });
   };
   X['pause-accepter'] = function () { A.envoyer({ type: 'reparation_accepter' }, { billet: 'Réparation acceptée.' }); };
-  X['pause-fermer'] = function () { if (A.envoyer({ type: 'pause_fermer' }, { silencieux: true })) { A.ui.pausePage = null; A.garder(); A.rendre(); } };
-  X['pause-boite'] = function () { if (A.envoyer({ type: 'pause_fermer' }, { silencieux: true })) { A.ui.pausePage = null; A.ecran = 'boite'; X.depot({ p: 'probleme' }); } };
+  X['pause-fermer'] = function () { if (A.mode === 'recit') { A.etat = E.etatAuPas(A.pas); A.ui.pausePage = null; A.rendre(); return; } if (A.envoyer({ type: 'pause_fermer' }, { silencieux: true })) { A.ui.pausePage = null; A.garder(); A.rendre(); } };
+  X['pause-boite'] = function () { if (A.mode === 'recit') { X['pause-fermer'](); return; } if (A.envoyer({ type: 'pause_fermer' }, { silencieux: true })) { A.ui.pausePage = null; A.ecran = 'boite'; X.depot({ p: 'probleme' }); } };
   function sablierPause(p) {
     var reste = Math.max(0, 300 - p.ecouleS);
     return '<div class="sablier-pause" id="sablier-pause">' + I.sablier(reste / 300) + '<p class="decompte">' + Math.floor(reste / 60) + ' min ' + ('0' + (reste % 60)).slice(-2) + '</p></div>';
@@ -360,11 +360,15 @@
         A.choixMembres('p.entre', s.membres.map(function (x) { return x.id; }), [], true) + '<p class="suite">' + bouton('Pause', 'pause-lancer', {}, 'plein') + '</p></div>';
     }
     var p = s.pause; if (!p) return '';
-    var page = A.ui.pausePage || (p.ecouleS < 300 ? 1 : (p.phrasesDites.length < p.entre.length ? 2 : 3)), corps;
+    /* En Récit, la Pause est déjà jouée : on la feuillette depuis sa première page. */
+    var recit = A.mode === 'recit', page = A.ui.pausePage || (recit ? 1 : (p.ecouleS < 300 ? 1 : (p.phrasesDites.length < p.entre.length ? 2 : 3))), corps;
+    var fil = recit ? '<nav class="pause-fil" aria-label="Les quatre pages de la Pause">' + ['Pause', 'Les trois phrases', 'La réparation', 'Et après'].map(function (t, i) {
+      return '<button type="button" class="bt petit' + (page === i + 1 ? ' pris" aria-current="step' : '') + '" data-a="pause-page" data-n="' + (i + 1) + '">' + (i + 1) + '. ' + t + '</button>';
+    }).join('') + '</nav>' : '';
     if (page === 1) {
       corps = '<h1 class="mot-pause">Pause.</h1><p class="signal main">' + esc(s.famille.motSignal) + ' !</p>' + sablierPause(p) +
         '<p class="coins">Chacun dans son coin : ' + p.entre.map(function (id) { return esc(prenom(id)) + ', ' + esc(A.m(id).coin); }).join(' ; ') + '.</p>' +
-        (A.mode === 'libre' ? '<p>' + bouton('Vider le sablier (simulé dans ce démonstrateur)', 'pause-passer', {}, 'petit') + '</p>' : '');
+        (recit ? '<p>' + bouton('Continuer', 'pause-page', { n: 2 }, 'plein') + '</p>' : '<p>' + bouton('Vider le sablier (simulé dans ce démonstrateur)', 'pause-passer', {}, 'petit') + '</p>');
     } else if (page === 2) {
       corps = '<h2>Les trois phrases, à un adulte qui écoute sans trancher.</h2><div class="trois-phrases">' + p.entre.map(function (id) {
         var dit = p.phrasesDites.indexOf(id) !== -1;
@@ -384,7 +388,7 @@
         (p.caRevient ? '<p class="note">Deuxième Pause de la semaine entre les mêmes. Dans une heure, un conseil éclair est possible.</p>' : '') +
         '<p class="suite centre">' + bouton('Mettre à la Boîte', 'pause-boite', {}) + bouton('Fermer', 'pause-fermer', {}, 'plein') + '</p>';
     }
-    return '<div class="voile-pause" role="dialog" aria-modal="true" aria-label="Pause"><div class="pause-page page-' + page + '">' + corps + '</div></div>';
+    return '<div class="voile-pause" role="dialog" aria-modal="true" aria-label="Pause">' + fil + '<div class="pause-page page-' + page + '">' + corps + '</div></div>';
   });
   A.battement = function () {
     var z = document.getElementById('sablier-pause');

@@ -101,7 +101,7 @@
       sujets: !odj.length ? 'pas de sujet ce soir' : odj[0].type === 'probleme' ? 'le sujet de la Boîte' : odj.length > 1 ? 'deux demandes' : 'une demande',
       mercisBoite: E.mercisEnAttente(s).length ? 'Il y a aussi des mercis dans la Boîte : je les ouvre un par un.' : '',
       compteur: d ? d.compteur + ' sur ' + d.cible : 'pas de Défi cette semaine', bougeotte: s.reglages.bougeotte && E.aUnTempsSujets(c.format) ? '*Puis :* « Minute de bougeotte : tout le monde fait le tour de la table. »' : '',
-      sujet: sc.sujet ? (sc.sujet.titre || sc.sujet.texte) : '', auteur: sc.sujet ? prenom(sc.sujet.auteur) : '', regle: sc.revue ? sc.revue.texte : '', cadet: E.cadet(s).prenom
+      sujet: sc.sujet ? String(sc.sujet.titre || sc.sujet.texte || '').replace(/[\s.…]+$/, '') : '', auteur: sc.sujet ? prenom(sc.sujet.auteur) : '', regle: sc.revue ? sc.revue.texte : '', cadet: E.cadet(s).prenom
     };
     var texte = D.TEXTES_PRESIDENT[cle] || '';
     return texte.replace(/\[(\w+)\]/g, function (m0, k) { return v[k] === undefined ? '' : v[k]; });
@@ -138,7 +138,7 @@
     else if (vide) corps = I.gong('fremit') + '<p class="vide-sablier">Le sablier est vide.</p>' + bouton('Gong', 'gong', {}, 'plein');
     else corps = I.sablier(sab ? sab.reste / sab.total : 1) + '<p class="decompte">' + minSec(sab ? sab.reste : 60) + '</p>' + (qui ? '<p class="orateur">' + marque(qui, 28) + esc(prenom(qui)) + '</p>' : '') +
       (libre() ? (sab && sab.court ? '<p class="note">une minute par prise de parole</p>' : bouton('Retourner le sablier', 'sablier', {}, 'petit')) : '<p class="note">sabliers figés en mode Récit</p>');
-    return corps + '<p class="reste-temps">' + D.NOMS_TEMPS[t].replace(/^(Les?|La|L\') ?/, '').replace(/^./, function (x) { return x.toUpperCase(); }) + ' : ' + (reste > 0 ? 'encore ' + minSec(reste) : 'terminé') + '</p>' +
+    return corps + '<p class="reste-temps">' + D.NOMS_TEMPS[t].replace(/^(?:Les |Le |La |L['’])/, '').replace(/^./, function (x) { return x.toUpperCase(); }) + ' : ' + (reste > 0 ? 'encore ' + minSec(reste) : 'terminé') + '</p>' +
       (libre() ? '<p class="simul">' + bouton('+ 5 min', 'plus-cinq', {}, 'petit') + '<label class="case-a-cocher"><input type="checkbox" data-inverse' + (A.ui.reel ? '' : ' checked') + '> accélérés</label><span>simulé dans ce démonstrateur</span></p>' : '');
   }
   function pied(s) {
@@ -315,7 +315,7 @@
     if (!liste.length) return tete + '<p class="consigne">Aucun engagement à relire ce soir.</p>';
     if (!e) return tete + '<p class="merci-dit">« Merci de l\'avoir dit. »</p>' + recapVerdicts(s);
     var v = c.verdicts[e.id], l = E.ligne(s, e), compte = e.mode === 'compte' && E.gardeEncoches(s, e.membre), fait = liste.filter(function (x) { return c.verdicts[x.id]; }).length;
-    var tetePersonne = '<div class="bilan-personne">' + marque(e.membre, 56) + '<div><p class="note">' + esc(prenom(e.membre)) + ' — ' + (fait + (v ? 0 : 1)) + ' sur ' + liste.length + '</p><p class="main grande">' + esc(E.phrase(e)) + '</p></div></div>' + (compte ? A.ligneEncoches(e, true) : '<p class="ressenti">' + (e.mode === 'compte' ? 'verdict de mémoire' : 'au ressenti') + '</p>');
+    var tetePersonne = '<div class="bilan-personne">' + marque(e.membre, 56) + '<div><p class="note">' + 'Au tour de ' + esc(prenom(e.membre)) + ' — engagement ' + (fait + (v ? 0 : 1)) + ' sur ' + liste.length + '</p><p class="main grande">' + esc(E.phrase(e)) + '</p></div></div>' + (compte ? A.ligneEncoches(e, true) : '<p class="ressenti">' + (e.mode === 'compte' ? 'verdict de mémoire' : 'au ressenti') + '</p>');
     if (!v) {
       return tete + tetePersonne + '<div class="trois-verdicts">' + ['tenu', 'a_moitie', 'pas_tenu'].map(function (k) {
         return '<button type="button" class="bt verdict-bt" data-a="verdict" data-e="' + e.id + '" data-v="' + k + '">' + I.verdict(k) + '<span>' + D.VERDICTS[k] + '</span>' + (compte && l.repere === k ? '<i class="repere" title="repère des encoches"></i>' : '<i class="repere vide"></i>') + '</button>';
@@ -554,7 +554,7 @@
   /* ------------------------------------------------------------------ */
   function formEngagement(s, id, def, genre) {
     var x = A.m(id), mode = f('en.mode', def.mode || 'compte'), pt = E.pointure(x.age);
-    return '<div class="form-eng"><label class="etiquette">Piocher dans les exemples<select class="champ" data-a-change="eng-modele"><option value="">— un exemple du catalogue —</option>' + D.ENGAGEMENTS_TYPES.map(function (t) { return '<option value="' + t.id + '">' + esc('Quand ' + t.quand + ', alors ' + t.alors) + '</option>'; }).join('') + '</select></label>' +
+    return '<div class="form-eng"><label class="etiquette">Piocher dans les exemples<select class="champ" data-a-change="eng-modele"><option value="">— un exemple du catalogue —</option>' + D.ENGAGEMENTS_TYPES.filter(function (t) { return t.quand && t.alors; }).map(function (t) { return '<option value="' + t.id + '">' + esc('Quand ' + t.quand + ', alors ' + t.alors) + '</option>'; }).join('') + '</select></label>' +
       '<p class="gabarit"><span>Quand</span>' + champ('en.quand', def.quand || '', 'aria-label="Quand…"') + '<span>, alors je</span>' + champ('en.alors', (def.alors || '').replace(/^j['e] ?/, ''), 'aria-label="alors je…"') + '</p>' +
       '<p>' + A.choix('en.famille', [['moi', 'pour moi'], ['nous', 'pour nous']], def.famille || 'moi', 'serre') + A.choix('en.mode', [['compte', 'compté'], ['ressenti', 'au ressenti']], def.mode || 'compte', 'serre') + '</p>' +
       (mode === 'compte' ? joursEtSeuil('en', def) : '<p class="note">Au ressenti : pas d\'encoches, tu donneras ton verdict dimanche.</p>') +

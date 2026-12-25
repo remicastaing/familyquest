@@ -222,8 +222,13 @@
   }
   function legende() {
     if (A.mode !== 'recit' || A.legendeFermee) return '';
-    var p = pasCourant();
-    return '<div class="legende-pas"><p><b>' + esc(p.heure ? jourCourt(p.date) + ', ' + p.heure : jourCourt(p.date)) + '.</b> ' + esc(p.legende) +
+    var p = pasCourant(), jour = jourCourt(p.date) + (p.date.slice(0, 4) === '2027' ? '' : ' ' + p.date.slice(0, 4));
+    /* Au premier pas, trois phrases disent ce que l'on regarde et quoi toucher. */
+    var accueil = A.pas === 1 ? '<div class="accueil-demo"><p><b>Le Conseil — option 3.</b> Chaque dimanche, un conseil de famille : une bougie, un objet de parole, un registre. Ni points ni étoiles : chacun dit lui-même s\'il a tenu son engagement. Voici un an chez les Benali-Rousseau, famille fictive : Samia, Thomas, Inès (10 ans) et Noé (7 ans).</p>' +
+      '<p class="accueil-geste">Touchez <b>Suivant ▶</b> pour suivre le récit pas à pas, ou <b>Libre</b> pour essayer chaque geste vous-même.</p></div>' : '';
+    /* Dans une légende, [[…]] marque une réplique : elle garde sa place dans la phrase. */
+    var texte = esc(p.legende).replace(/\[\[/g, '<em>').replace(/\]\]/g, '</em>');
+    return accueil + '<div class="legende-pas"><p><b>' + esc(p.heure ? jour + ', ' + p.heure : jour) + '.</b> ' + texte +
       (p.replique ? ' <em>' + esc(p.replique) + '</em>' : '') + '</p>' +
       '<button type="button" data-a="legende-fermer" aria-label="Refermer la légende">' + I.croix() + '</button></div>';
   }
@@ -292,9 +297,17 @@
     if (ev.type === 'change') {
       var c = el.getAttribute && el.getAttribute('data-a-change');
       if (c && A.changements[c]) A.changements[c](el.value, el);
-      else if (k && el.hasAttribute('data-rr')) rendre();
+      else if (k && el.hasAttribute('data-rr')) { rrAttente = true; setTimeout(rrFaire, 60); }
     }
   }
+  /* Un champ « data-rr » redessine l'écran quand on le quitte. Le quitter en touchant un bouton ne doit pas
+     faire perdre ce toucher : on attend que le doigt soit levé (le clic est alors parti) pour redessiner. */
+  var rrAttente = false, pointeurBas = false;
+  function rrFaire() { if (rrAttente && !pointeurBas) { rrAttente = false; rendre(); } }
+  document.addEventListener('pointerdown', function () { pointeurBas = true; }, true);
+  function pointeurLeve() { pointeurBas = false; setTimeout(rrFaire, 60); }
+  document.addEventListener('pointerup', pointeurLeve, true);
+  document.addEventListener('pointercancel', pointeurLeve, true);
   document.addEventListener('input', saisir);
   document.addEventListener('change', saisir);
   document.addEventListener('keydown', function (ev) {

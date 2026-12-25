@@ -1015,8 +1015,8 @@
     },
     {
       date: '2027-01-08', heure: '17 h 30', ecran: 'table', voile: 'pause',
-      legende: 'La fusée est cassée. Cinq minutes chacun dans son coin, trois phrases, et Inès propose de reconstruire avec lui.',
-      replique: 'Noé hurle : « CAMEMBERT ! »',
+      legende: 'La fusée est cassée. Noé hurle : [[« CAMEMBERT ! »]] Cinq minutes chacun dans son coin, trois phrases, et Inès propose de reconstruire avec lui.',
+      replique: null,
       evenements: [JOUR, enc('noe', 'n1', 'fait'), { type: 'pause_lancer', par: 'thomas', entre: ['ines', 'noe'] }, tic(300),
         { type: 'trois_phrases_dire', membre: 'noe' }, { type: 'trois_phrases_dire', membre: 'ines' },
         { type: 'reparation_proposer', par: 'ines', a: 'noe', reparation: 'p01', precision: 'dix minutes à reconstruire la fusée avec lui' },
@@ -1039,8 +1039,8 @@
     },
     {
       date: '2027-01-10', heure: '18 h 01', ecran: 'conseil',
-      legende: 'Inès révèle qu\'elle guettait Noé. Noé rosit.',
-      replique: '« Merci pour ta lampe de poche dans la cabane, c\'était une bonne idée. »',
+      legende: 'Inès révèle qu\'elle guettait Noé. [[« Merci pour ta lampe de poche dans la cabane, c\'était une bonne idée. »]] Noé rosit.',
+      replique: null,
       evenements: [tic(60), AVANCER,
         { type: 'merci_reveler', guetteur: 'samia', texte: D.MERCIS_C1.samia },
         { type: 'merci_reveler', guetteur: 'noe', texte: D.MERCIS_C1.noe },
@@ -1050,8 +1050,8 @@
     },
     {
       date: '2027-01-10', heure: '18 h 05', ecran: 'conseil',
-      legende: 'Thomas : « Tenu. Jeudi, j\'ai mangé seul avec mon téléphone. » Inès : six, seuil sept. Elle choisit de déplacer.',
-      replique: '« À moitié. » — « Merci de l\'avoir dit. »',
+      legende: 'Thomas : [[« Tenu. Jeudi, j\'ai mangé seul avec mon téléphone. »]] Inès : six, seuil sept. [[« À moitié. » — « Merci de l\'avoir dit. »]] Elle choisit de déplacer.',
+      replique: null,
       evenements: [tic(240), AVANCER,
         { type: 'verdict_prononcer', membre: 'thomas', engagement: 't1', verdict: 'tenu' },
         { type: 'verdict_prononcer', membre: 'samia', engagement: 's1', verdict: 'tenu' },
@@ -1067,8 +1067,8 @@
     },
     {
       date: '2027-01-10', heure: '18 h 13', ecran: 'conseil',
-      legende: '« La chambre partagée ». Quatre idées ; la planche est retenue, à l\'essai.',
-      replique: 'Noé : « Que mes constructions restent plusieurs jours. Sinon ça sert à rien de commencer. »',
+      legende: '« La chambre partagée ». Noé : [[« Que mes constructions restent plusieurs jours. Sinon ça sert à rien de commencer. »]] Quatre idées ; la planche est retenue, à l\'essai.',
+      replique: null,
       evenements: [tic(180), AVANCER].concat(probleme('b4',
         'Des Lego passent du côté d\'Inès, et des constructions pas finies sont défaites.',
         [['noe', 'Que mes constructions restent plusieurs jours. Sinon ça sert à rien de commencer.'], ['ines', 'Que mon côté reste comme je l\'ai laissé.']],
@@ -1087,7 +1087,7 @@
     },
     {
       date: '2027-01-10', heure: '18 h 24, levé à 18 h 26', ecran: 'livre',
-      legende: 'Inès relit la page, quatre doigts signent. Levé à 18 h 26 ; Samia choisit une bataille corse, vingt minutes.',
+      legende: 'Inès relit la page, quatre doigts signent. Samia choisit une bataille corse, vingt minutes.',
       replique: null,
       evenements: [tic(180), AVANCER].concat(signer4(), [{ type: 'temps_doux_choisir', jeu: 'bataille corse' }, tic(120), { type: 'conseil_clore' }])
     },
@@ -1117,8 +1117,8 @@
     },
     {
       date: '2027-02-21', heure: '18 h 01', ecran: 'conseil',
-      legende: 'À la lecture de l\'ordre du jour, Noé repousse sa chaise. La règle s\'applique : conseil minimal, aucun sujet le concernant.',
-      replique: '« Votre conseil, c\'est le tribunal de Noé. »',
+      legende: 'À la lecture de l\'ordre du jour, Noé repousse sa chaise : [[« Votre conseil, c\'est le tribunal de Noé. »]] La règle s\'applique : conseil minimal, aucun sujet le concernant.',
+      replique: null,
       evenements: [{ type: 'conseil_ouvrir', format: 'ordinaire' }, { type: 'bougie_allumer' }, { type: 'telephones_au_panier' }, tic(60), { type: 'table_quitter', membre: 'noe' }]
     },
     {
@@ -1129,8 +1129,8 @@
     },
     {
       date: '2027-03-14', heure: '18 h 30', ecran: 'mapage', membre: 'ines',
-      legende: 'Inès a formulé seule un second engagement : compter jusqu\'à dix avant de reprendre Noé. Elle réduit : une fois par jour.',
-      replique: 'Une semaine après : « Pas tenu. C\'est trop dur. »',
+      legende: 'Inès a formulé seule un second engagement : compter jusqu\'à dix avant de reprendre Noé. Une semaine après : [[« Pas tenu. C\'est trop dur. »]] Elle réduit : une fois par jour.',
+      replique: null,
       evenements: resumer(9, 10)
     },
     {

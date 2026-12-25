@@ -440,7 +440,7 @@
     var pas = "";
     v.empreintes.forEach(function (f, i) {
       if (i < v.empreintes.length - 30) return;
-      var dist = 30 + 24 * i, tours = Math.floor(dist / total), reste = dist % total, k, q = null;
+      var dist = 60 + 24 * i, tours = Math.floor(dist / total), reste = dist % total, k, q = null;
       for (k = 0; k < parcours.length; k++) {
         if (reste <= parcours[k].l) { q = pointA(parcours[k].pts, reste); break; }
         reste -= parcours[k].l;

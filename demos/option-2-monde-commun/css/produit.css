@@ -190,7 +190,7 @@ svg :focus-visible { outline: 3px solid var(--eau-vive); outline-offset: 1px; }
 
 /* ---------- feuilles et bulle ---------- */
 .feuille-fond {
-  position: fixed; left: 0; right: 0; top: 0; bottom: var(--regie); z-index: 30; display: flex; align-items: center; justify-content: center;
+  position: fixed; left: 0; right: 0; top: 0; bottom: calc(var(--regie) + var(--legende, 0px)); z-index: 30; display: flex; align-items: center; justify-content: center;
   background: rgba(43, 38, 32, .46); padding: 16px;
 }
 .feuille {
@@ -519,9 +519,9 @@ body.mode-oreille .scene [data-dit], body.mode-oreille .rail-bouton { cursor: he
 @media (max-width: 760px) {
   body { font-size: 16px; }
   .app { flex-direction: column-reverse; }
-  .rail { width: 100%; height: 60px; flex-direction: row; padding: 0 6px; border-right: 0; border-top: 1.5px solid rgba(58, 51, 43, .28); overflow-x: auto; gap: 8px; }
-  .rail-ecrans, .rail-outils { flex-direction: row; gap: 6px; }
-  .rail-bouton { width: 46px; height: 46px; padding: 6px; }
+  .rail { width: 100%; height: 60px; flex-direction: row; padding: 0 3px; border-right: 0; border-top: 1.5px solid rgba(58, 51, 43, .28); overflow-x: auto; gap: 6px; }
+  .rail-ecrans, .rail-outils { flex-direction: row; gap: 4px; }
+  .rail-bouton { width: 44px; height: 44px; padding: 6px; }
   .rond.outil { width: 44px; height: 44px; }
   .entete { padding: 12px 14px 8px; gap: 8px; }
   .entete h1 { font-size: 24px; }
@@ -530,7 +530,8 @@ body.mode-oreille .scene [data-dit], body.mode-oreille .rail-bouton { cursor: he
   .besoins { height: 84px; padding: 0 12px; gap: 12px; }
   .carte-cadre { flex: none; height: 300px; overflow-x: auto; overflow-y: hidden; order: 1; }
   .carte-cadre .carte { width: 654px; height: 300px; }
-  .constat { order: 2; padding: 6px 12px; flex-wrap: wrap; }
+  .constat { order: 2; padding: 6px 12px; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; }
+  .constat .constat-phrase { flex: 1 1 100%; }
   .habitants { order: 3; height: auto; min-height: 118px; padding: 0 12px 10px; gap: 4px; flex-wrap: wrap; }
   .habitants-liste { gap: 12px; flex: 1 1 100%; align-self: auto; }
   .habitant .prenom { font-size: 19px; }
@@ -546,7 +547,7 @@ body.mode-oreille .scene [data-dit], body.mode-oreille .rail-bouton { cursor: he
   .gestes .rond { width: 54px; height: 54px; padding: 8px; }
   .besoins { order: 0; }
   .mot-repos { order: 0; padding: 12px 14px 4px; font-size: 19px; }
-  .cueillette { position: fixed; top: 0; bottom: calc(var(--regie) + 60px); height: auto; border-radius: 0; }
+  .cueillette { position: fixed; top: 0; bottom: calc(var(--regie) + var(--legende, 0px) + 60px); height: auto; border-radius: 0; }
   .cueillette-tete { flex-wrap: wrap; gap: 8px; justify-content: space-between; }
   .cueillette-phrase { flex: 1 1 100%; order: 3; font-size: 18px; }
   .cueillette-grille { grid-template-columns: repeat(3, 1fr); }

@@ -316,7 +316,9 @@
       points += "</span>";
     }
     el.hidden = false;
-    el.innerHTML = '<div class="legende-texte"><p class="legende-quand">' + h(X.maj(r.quand)) + points + '</p><p class="legende-recit">' + h(r.legende) +
+    var accueil = S.pas === 1 && S.tableau === 0 ? '<p class="legende-accueil"><b>Le Monde commun.</b> Une famille, une vallée dessinée : chaque coup de main, de qui que ce soit, y apporte du bois pour tous, et personne n\'a de score. ' +
+      '<b>Suivant ▶</b> fait avancer le récit des Lefèvre, un an en trente pas ; toucher un visage ou un besoin du jour, c\'est jouer à leur place.</p>' : "";
+    el.innerHTML = '<div class="legende-texte">' + accueil + '<p class="legende-quand">' + h(X.maj(r.quand)) + points + '</p><p class="legende-recit">' + h(r.legende) +
       (r.replique ? ' <span class="legende-replique">' + h(r.replique) + "</span>" : "") + "</p>" +
       (S.passage ? '<p class="legende-passage"><b>Un passage : la Vallée s\'efface d\'un cran.</b> <span>' + h(X.phrases["grain_fait_" + S.passage]) + "</span></p>" : "") + "</div>" +
       '<button type="button" class="legende-fermer" data-action="fermer-legende" aria-label="Fermer la légende">×</button>';
@@ -361,6 +363,12 @@
       '<button type="button" class="feuille-fermer" data-action="fermer-feuille" aria-label="Fermer">' + Q.picto("croix") + "</button>" +
       (f.sansTitre ? "" : '<h2 class="feuille-titre">' + h(f.titre) + "</h2>") + f.corps + "</div>";
   }
+  /* La légende est dans le flux : sa hauteur est donnée aux panneaux fixes
+     (Cueillette au téléphone, feuilles) pour qu'ils ne la recouvrent pas. */
+  function mesurerLegende() {
+    var el = document.getElementById("legende");
+    document.body.style.setProperty("--legende", (el && !el.hidden ? el.offsetHeight : 0) + "px");
+  }
   A.rendre = function () {
     var scene = document.getElementById("scene"), ui = A.ui();
     if (ui.rail.indexOf(S.ecran) < 0) { S.ecran = ui.rail[0]; S.cueillette = null; }
@@ -375,6 +383,7 @@
     scene.className = "scene scene-" + S.ecran;
     scene.innerHTML = (A.ecrans[S.ecran] || A.ecrans.vallee)(S);
     feuille(); legende(); regie();
+    mesurerLegende();
     /* une feuille ou un panneau déjà ouverts ne rejouent pas leur entrée */
     var dejaF = document.querySelector("#feuille .feuille"), dejaC = document.querySelector(".cueillette");
     if (dejaF && avantFeuille) dejaF.classList.add("sans-entree");
@@ -510,6 +519,7 @@
       if (el && S.feuille) S.feuille[el.getAttribute("data-saisie")] = el.value;
       else if (el) S.v[el.getAttribute("data-saisie")] = el.value;
     });
+    racine.addEventListener("resize", mesurerLegende);
     racine.addEventListener("hashchange", function () { if (lireHash()) { sauver(); A.rendre(); } });
 
     var garde = relire();

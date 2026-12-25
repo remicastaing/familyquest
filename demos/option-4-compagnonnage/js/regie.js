@@ -16,11 +16,23 @@
         return '<option value="' + a.pas + '">' + esc(a.nom) + "</option>";
       }).join("") + "</select></label>";
   }
+  // Le premier regard : ce que c'est, qui l'on suit, quoi toucher. Montré une fois, avant le pas 1.
+  function accueil(el) {
+    el.hidden = false;
+    el.className = "legende legende--accueil";
+    el.innerHTML = '<p class="accueil-titre">Le Compagnonnage <span>démonstrateur cliquable</span></p>' +
+      "<p>" + A.typo("Une maison où les tâches s'apprennent comme un métier : des gestes notés par quarts, des brevets attestés par un témoin, des clés qui ouvrent de vrais droits. Ni points, ni récompenses.") + "</p>" +
+      "<p>" + A.typo("On y suit pendant un an une famille fictive : Élodie Garnier, 36 ans, et son fils Tom, 9 ans. « Suivant ▶ » déroule leur récit pas à pas ; « Libre » laisse agir à leur place.") + "</p>" +
+      '<button type="button" class="regie-btn regie-btn--suivant accueil-bouton" data-r="commencer">Commencer le récit ▶</button>';
+  }
   function legende() {
     var el = document.getElementById("legende");
-    if (st.mode !== "recit" || ui.legendeFermee || ui.regieRepliee) { el.hidden = true; el.innerHTML = ""; return; }
+    el.className = "legende";
+    if (st.mode !== "recit" || ui.regieRepliee) { el.hidden = true; el.innerHTML = ""; return; }
+    if (ui.accueil && st.pas === 1) { accueil(el); return; }
+    if (ui.legendeFermee) { el.hidden = true; el.innerHTML = ""; return; }
     var p = D.RECIT[st.pas - 1];
-    var texte = esc(p.legende).replace(/«[^»]*»/g, function (r) { return '<span class="legende-replique">' + r + "</span>"; });
+    var texte = A.typo(esc(p.legende)).replace(/«[^»]*»/g, function (r) { return '<span class="legende-replique">' + r + "</span>"; });
     el.hidden = false;
     el.innerHTML = '<p><span class="legende-pas">Pas ' + st.pas + "</span> " + texte + "</p>" +
       '<button type="button" class="legende-fermer" data-r="fermer-legende" aria-label="Fermer la légende">×</button>';
@@ -78,19 +90,24 @@
     var el = ev.target.closest ? ev.target.closest("[data-r]") : null;
     if (!el || el.tagName === "SELECT") return;
     var r = el.getAttribute("data-r");
-    if (r === "mode") A.changerMode(el.getAttribute("data-mode"));
-    else if (r === "pas") A.allerAuPas(st.pas + (+el.getAttribute("data-delta")), "recit");
+    if (r === "commencer") { ui.accueil = false; rendre(); }
+    else if (r === "mode") { ui.accueil = false; A.changerMode(el.getAttribute("data-mode")); }
+    else if (r === "pas") {
+      // tant que l'accueil est affiché, « Suivant » le referme et montre la légende du pas 1
+      if (ui.accueil && st.pas === 1 && +el.getAttribute("data-delta") > 0) { ui.accueil = false; rendre(); }
+      else A.allerAuPas(st.pas + (+el.getAttribute("data-delta")), "recit");
+    }
     else if (r === "jour") A.emettre({ type: "jour_suivant" });
     else if (r === "semaine") A.semaineSuivante();
     else if (r === "fermer-legende") { ui.legendeFermee = true; rendre(); }
     else if (r === "replier") { ui.regieRepliee = true; ui.panneau = null; rendre(); }
     else if (r === "deplier") { ui.regieRepliee = false; rendre(); }
     else if (r === "panneau") { var p = el.getAttribute("data-panneau"); ui.panneau = ui.panneau === p ? null : (p || null); rendre(); }
-    else if (r === "famille") { A.oublier(); ui.panneau = null; A.chargerFamille(el.getAttribute("data-famille")); }
+    else if (r === "famille") { A.oublier(); ui.panneau = null; ui.accueil = el.getAttribute("data-famille") === "garnier"; A.chargerFamille(el.getAttribute("data-famille")); }
   }
   function surChoix(ev) {
     if (!ev.target.getAttribute || ev.target.getAttribute("data-r") !== "aller-a" || !ev.target.value) return;
-    ui.panneau = null;
+    ui.panneau = null; ui.accueil = false;
     if (st.famille !== "garnier") A.chargerFamille(st.famille);
     else A.allerAuPas(+ev.target.value, st.mode);       // en Libre, on repart de cet état (§ 8)
   }

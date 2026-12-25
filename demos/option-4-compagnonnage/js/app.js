@@ -15,7 +15,7 @@
   var ui = {
     ecran: "carnet", acteur: "elodie", carte: "metiers", metier: null, brevet: null, trousseauDe: "elodie",
     feuille: null, temps: 0, feuillet: false, ouverts: {}, annonces: [], pasEncore: null,
-    legendeFermee: false, regieRepliee: false, panneau: null, defilement: {}, champs: {}, et: {}, pourquoi: null
+    legendeFermee: false, accueil: false, regieRepliee: false, panneau: null, defilement: {}, champs: {}, et: {}, pourquoi: null
   };
   var actions = {};
   var cacheRecit = [];
@@ -100,6 +100,7 @@
     st.mode = mode || "recit";
     ui.annonces = nouvellesTransmissions(etatDuPas(n - 1), st.etat);
     ui.legendeFermee = false;
+    if (n !== 1 || st.mode !== "recit") ui.accueil = false;
     racine.clearTimeout(minuterie); document.getElementById("avis").classList.remove("visible");
     mettreEnScene(n);
     sauver(); rendre(true);
@@ -108,6 +109,7 @@
   function chargerFamille(famille) {
     if (famille === "garnier") { allerAuPas(1, "recit"); return; }
     st.famille = famille; st.mode = "libre"; st.pas = 1; st.journal = [];
+    racine.clearTimeout(minuterie); document.getElementById("avis").classList.remove("visible");
     st.etat = E.etatInitial(famille);
     ui.acteur = E.adultes(st.etat)[0]; ui.trousseauDe = ui.acteur;
     ui.ecran = "maison"; ui.temps = 0; ui.feuille = null; ui.annonces = []; ui.pasEncore = null; ui.panneau = null;
@@ -185,6 +187,20 @@
     return st.etat.date < st.etat.reglages.semaine1 ? st.etat.reglages.semaine1 : st.etat.date;
   }
 
+  // Typographie française : pas de guillemet, de deux-points ni de « h » orphelin en bout de ligne.
+  function typo(s) {
+    return String(s).replace(/« /g, "«\u00A0").replace(/ »/g, "\u00A0»").replace(/ ([:;?!])/g, "\u00A0$1").replace(/(\d) h\b/g, "$1\u00A0h");
+  }
+  function typographier(zone) {            // sur le texte affiché seulement : ni les attributs ni les champs
+    if (!zone || !document.createTreeWalker) return;
+    var w = document.createTreeWalker(zone, 4, null), n, t;
+    while ((n = w.nextNode())) {
+      if (n.parentNode && n.parentNode.nodeName === "TEXTAREA") continue;
+      t = typo(n.nodeValue);
+      if (t !== n.nodeValue) n.nodeValue = t;
+    }
+  }
+
   // ---------------------------------------------------------- petit HTML
   function attrs(d) {
     var s = "";
@@ -219,7 +235,7 @@
     el.classList.remove("visible");
     racine.clearTimeout(minuterie);
     racine.setTimeout(function () {
-      el.textContent = message; el.classList.add("visible");
+      el.textContent = typo(message); el.classList.add("visible");
       minuterie = racine.setTimeout(function () { el.classList.remove("visible"); }, 4000);
     }, 30);
   }
@@ -292,6 +308,7 @@
       f.hidden = false; v.hidden = false;
       f.scrollTop = meme ? anc : 0;
     } else { f.hidden = true; v.hidden = true; f.innerHTML = ""; f.removeAttribute("data-type"); }
+    typographier(ecran); typographier(etabli); typographier(f);
     racine.FQ_REGIE.rendre();
   }
 
@@ -354,7 +371,7 @@
       st.mode = "libre"; st.pas = v.pas || 1; st.famille = v.famille; st.etat = v.etat; st.journal = v.journal || [];
       ui.acteur = E.adultes(st.etat)[0]; ui.trousseauDe = ui.acteur; ui.ecran = "maison";
       rendre(true);
-    } else allerAuPas(v ? v.pas : 1, "recit");
+    } else { ui.accueil = !v; allerAuPas(v ? v.pas : 1, "recit"); }
     if (ECRANS.indexOf(ancre) >= 0 && ancre !== ui.ecran && st.mode === "libre") aller(ancre);
   }
 
@@ -366,6 +383,6 @@
     oublier: oublier, sauver: sauver,
     P: P, liste: liste, prenoms: prenoms, accord: accord, maj: maj, jour: jour, nomDuPoste: nomDuPoste,
     nomBrevetCourt: nomBrevetCourt, titrePasseur: titrePasseur, refDate: refDate,
-    bouton: bouton, lien: lien, ouvert: ouvert, simule: simule, attrs: attrs
+    bouton: bouton, lien: lien, ouvert: ouvert, simule: simule, attrs: attrs, typo: typo
   };
 })(window);

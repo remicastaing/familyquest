@@ -125,7 +125,8 @@
       var franchies = etat.escales.filter(function (x) { return x.atteinteLe && x.atteinteLe >= H.lundi(etat); });
       franchies.forEach(function (x) {
         var nom = t.route.filter(function (p) { return p.id === x.point; })[0].nom;
-        s += '<p class="ligne-lue">' + picto('ancre', 18) + esc(H.maj(nom)) + ' ' + (/^îles|^Hébrides|^Féroé/.test(nom) ? 'franchies' : 'franchie') + ' ' + esc(D.joursLongs[FQ.jourSemaine(x.atteinteLe)]) + '.</p>';
+        s += '<p class="ligne-lue">' + picto('ancre', 18) + esc(H.maj(nom)) + ' ' + (x.tenueLe ? (/^îles|^Hébrides|^Féroé/.test(nom) ? 'franchies ' : 'franchie ') : 'en vue depuis ') + esc(D.joursLongs[FQ.jourSemaine(x.atteinteLe)]) +
+          (x.tenueLe ? '' : (x.prevueLe ? ' ; escale prévue ' + esc(FQ.dateLongue(x.prevueLe)) : '')) + '.</p>';
       });
       if (!franchies.length && v.prochaineEscale) { s += '<p class="ligne-lue">' + esc(H.maj(v.prochaineEscale.nom)) + ' à ' + FQ.nombre(v.resteAvantEscale) + ' milles.</p>'; }
     } else {
@@ -133,7 +134,7 @@
     }
     s += '<p class="ligne-lue">' + (qui ? esc(qui.prenom) + (nav.length ? ', Navigateur,' : ', Bosco,') + ' fait le point.' : '') + '</p>';
     s += c.position ? '<p class="clos">' + picto('coche', 20) + 'Position reportée : une croix datée sur la route.</p>'
-      : H.btn('Reporter la position', 'reporter_position', null, { classe: 'btn--principal', picto: 'croix' });
+      : H.btn('Reporter la position', 'reporter_position', null, { classe: 'btn--principal', picto: 'navigateur' });
     if (e === 4) {
       s += '<div class="cartouche"><p><strong>L\u2019étape est-elle tenue ?</strong></p>' + (c.etapeJugee
         ? '<p class="clos">' + picto('coche', 20) + 'Jugé pour cette semaine.</p>'

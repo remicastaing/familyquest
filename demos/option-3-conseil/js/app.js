@@ -99,7 +99,7 @@
     if (A.mode === 'recit') { billet('Mode Récit : pour agir, passez en mode Libre.'); return false; }
     var r = E.rejouer(A.etat, evs);
     if (r.refus.length) { billet(r.refus[0].message); if (r.refus.length === evs.length) return false; }
-    A.etat = r.etat;
+    A.etat = r.etat; A.effets = r.effets;
     if (texte && !r.refus.length) billet(texte);
     garder(); rendre();
     return !r.refus.length;
@@ -211,9 +211,9 @@
       '<span class="regie-mode" role="group" aria-label="Mode">' +
       '<button type="button" data-a="mode" data-m="recit" aria-pressed="' + recit + '">Récit</button>' +
       '<button type="button" data-a="mode" data-m="libre" aria-pressed="' + !recit + '">Libre</button></span>' +
-      (recit ? '<button type="button" data-a="pas" data-d="-1"' + (A.pas <= 1 ? ' disabled' : '') + '>◀ Précédent</button>' +
+      (recit ? '<button type="button" data-a="pas" data-d="-1"' + (A.pas <= 1 ? ' disabled' : '') + ' aria-label="Pas précédent">◀<span class="lib"> Précédent</span></button>' +
         '<span class="regie-pas">' + A.pas + ' / ' + D.RECIT.length + '</span>' +
-        '<button type="button" class="regie-suivant" data-a="pas" data-d="1"' + (A.pas >= D.RECIT.length ? ' disabled' : '') + '>Suivant ▶</button>' : '') +
+        '<button type="button" class="regie-suivant" data-a="pas" data-d="1"' + (A.pas >= D.RECIT.length ? ' disabled' : '') + ' aria-label="Pas suivant"><span class="lib">Suivant </span>▶</button>' : '') +
       '<label class="regie-aller"><span class="hors-vue">Aller à…</span><select data-a-change="aller-a"><option value="">Aller à…</option>' +
       D.SAUTS.map(function (x) { return '<option value="' + x.pas + '">' + esc(x.nom) + '</option>'; }).join('') + '</select></label>' +
       (!recit ? '<button type="button" data-a="jour-suivant">Jour suivant</button><button type="button" data-a="semaine-suivante">Semaine suivante</button>' : '') +

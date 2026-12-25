@@ -259,9 +259,11 @@
   function cartePouvoir(ctx, m, id, role) {
     var etat = ctx.etat, p = D.pouvoirs[id], e = etat.effacement, manque = e <= 3 ? p.cout - m.souffle : 0;
     var pied = e <= 3 ? '<span class="cout">' + picto('souffle', 16) + p.cout + ' Souffle</span>' : (e === 4 ? '<span class="cout">' + picto('carton', 16) + 'un carton</span>' : '<span class="cout">sur parole</span>');
-    return '<div class="objet carte-pouvoir' + (manque > 0 ? ' est-grise' : '') + '"><p class="carte-pouvoir-role">' + picto(role, 18) + esc(D.roles[role].nom) + '</p>' +
+    var sansCarton = e === 4 && m.cartesPouvoir < 1;
+    return '<div class="objet carte-pouvoir' + (manque > 0 || sansCarton ? ' est-grise' : '') + '"><p class="carte-pouvoir-role">' + picto(role, 18) + esc(D.roles[role].nom) + '</p>' +
       '<p class="carte-pouvoir-nom">' + esc(p.nom) + '</p><p class="carte-pouvoir-texte">' + esc(p.texte) + '</p>' +
       '<div class="carte-pouvoir-pied">' + pied + (manque > 0 ? '<span class="manque">Il te manque ' + manque + ' Souffle.</span>'
+        : sansCarton ? '<span class="manque">Plus de carton cette semaine.</span>'
         : H.btn(e >= 5 ? 'Annoncer' : 'Lancer', 'dialogue', 'pouvoir', { arg2: id, classe: 'btn--petit btn--principal' })) + '</div></div>';
   }
   function carteDeMarin(ctx, m, lecture) {
@@ -330,10 +332,11 @@
           : (dispo ? H.btn('Hisser le pavillon gris', 'dialogue', 'pavillon', { picto: 'pavillon' }) + '<p class="note">Un par semaine. Il t\u2019en reste un.</p>'
             : '<p class="ligne-lue">Déjà hissé ' + esc(D.joursLongs[FQ.jourSemaine(etat.semaine.pavillons[m.id])]) + '. Le prochain lundi.</p>')) + '</section>';
     }
+    if (e >= 5) { s += '<section class="zone">' + H.titre('Carte de marin') + carteDeMarin(ctx, m) + '</section>'; }      /* sans instruments : il reste la carte */
     s += '</div><div class="poste-colonne">';
     /* F. pouvoirs */
     if (roles.length) {
-      s += '<section class="zone">' + H.titre('Pouvoirs', e === 4 ? V.pluriel(m.cartesPouvoir, 'carton', 'cartons') + ' cette semaine' : '');
+      s += '<section class="zone">' + H.titre('Pouvoirs', e === 4 ? 'trois cartons par semaine — ' + (m.cartesPouvoir > 0 ? 'il t\u2019en reste ' + V.enLettres(m.cartesPouvoir) : 'tous posés') : (e >= 5 ? 'sur parole' : ''));
       if (e === 4 && FQ.jourSemaine(etat.date) !== 6) { s += '<p class="note">Les cartons se posent sur la table ; on les reporte ici le dimanche.</p>'; }
       s += '<div class="pouvoirs">';
       roles.forEach(function (r) { D.roles[r].pouvoirs.forEach(function (id) { s += cartePouvoir(ctx, m, id, r); }); });
@@ -364,7 +367,7 @@
     }
     s += '</div></div>';
     /* I. carte de marin */
-    s += '<section class="zone">' + H.titre('Carte de marin') + carteDeMarin(ctx, m) + '</section>';
+    if (e <= 4) { s += '<section class="zone">' + H.titre('Carte de marin') + carteDeMarin(ctx, m) + '</section>'; }
     return s + '</div>';
   };
   E.carteDeMarin = carteDeMarin;

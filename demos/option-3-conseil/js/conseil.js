@@ -77,8 +77,9 @@
   }
   function chapelet(s) {
     var c = s.conseil;
+    var COURTS = { nom: 'Le nom', objet: 'L\'objet', socle: 'Le Socle', roue: 'La Roue', tempsdoux: 'Temps doux', engagements: 'Engagements', saison: 'La saison' };
     return '<header class="chapelet"><ol>' + c.tempsListe.map(function (t, i) {
-      return '<li class="' + (i < c.temps ? 'passee' : i === c.temps ? 'en-cours' : '') + '"' + (i === c.temps ? ' aria-current="step"' : '') + '><i></i><span>' + D.NOMS_TEMPS[t] + '</span></li>';
+      return '<li class="' + (i < c.temps ? 'passee' : i === c.temps ? 'en-cours' : '') + '"' + (i === c.temps ? ' aria-current="step"' : '') + '><i></i><span>' + (c.tempsListe.length > 7 && COURTS[t] || D.NOMS_TEMPS[t]) + '</span></li>';
     }).join('') + '</ol><p class="chapelet-tel">Temps ' + (c.temps + 1) + ' sur ' + c.tempsListe.length + ' — ' + D.NOMS_TEMPS[c.tempsListe[c.temps]] + '</p><div class="horloge" id="horloge">' + horloge(s) + '</div></header>';
   }
   function sujetEnCours(s) {
@@ -91,6 +92,7 @@
     var c = s.conseil, t = c.tempsListe[c.temps], cle = t, r = c.roles, d = s.defi, sc = sujetEnCours(s);
     if (t === 'ouverture') cle = c.format === 'minimal' ? 'minimal_ouverture' : c.format === 'eclair' ? 'eclair_ouverture' : 'ouverture';
     if (t === 'bilan' && c.reprise) cle = 'nouvelles';
+    if (t === 'sujets' && !sc.revue && !sc.sujet && c.traites.length) sc = { sujet: E.trouver(s.boite, c.traites[c.traites.length - 1].sujet) || null };
     if (t === 'sujets') cle = sc.revue ? 'sujets_revue' : sc.sujet ? (sc.sujet.type === 'probleme' ? 'sujets_probleme' : 'sujets_demandes') : 'sujets_aucun';
     if (t === 'engagements' && dernier(c)) cle = 'minimal_engagements';
     var odj = c.ordreDuJour.map(function (id) { return E.trouver(s.boite, id); }).filter(Boolean);
@@ -149,9 +151,18 @@
   X.sablier = function () { A.ui.sablier = { reste: 60, total: 60, court: true }; A.rendre(); };
   X.gong = function () { A.ui.sablier = null; A.rendre(); A.billet('Gong. Merci : la parole passe.'); };
   X['plus-cinq'] = function () { if (A.envoyer({ type: 'tic', secondes: 300 }, { silencieux: true })) { A.garder(); A.rendre(); if (c0() && c0().plafondAtteint) A.billet('Le plafond est atteint : le Gardien du temps lève la séance.'); } };
+  /* Simulé dans ce démonstrateur : en quittant un temps, on lui compte sa durée prévue
+     (moins ce que les sabliers ont déjà compté), sans jamais déclencher le plafond. */
+  function tempsPrevu(ev) {
+    var s = A.etat, c = s.conseil, essai = E.appliquer(s, ev);
+    if (essai.refus) { A.billet(essai.refus); return null; }
+    var passe = c.ecouleS - (c.heures[c.temps] || 0), manque = dureeTemps(c) * 60 - passe;
+    manque = Math.min(manque, D.FORMATS[c.format].plafond * 60 - 60 - c.ecouleS);
+    return c.mode === 'guide' && manque > 0 ? [{ type: 'tic', secondes: manque }, ev] : [ev];
+  }
   X.avancer = function () {
-    var c = c0(), t = c.tempsListe[c.temps];
-    if (A.envoyer({ type: 'conseil_avancer' }, { silencieux: true })) {
+    var c = c0(), t = c.tempsListe[c.temps], evs = tempsPrevu({ type: 'conseil_avancer' });
+    if (evs && A.envoyerTous(evs)) {
       A.ui.sablier = null; A.ui.bilan = null; A.ui.bougeotte = false; A.ui.engForm = null; A.ui.sortie = null;
       A.garder(); A.rendre();
       var z = document.querySelector('.scene'); if (z) z.scrollTop = 0;
@@ -163,8 +174,8 @@
     if (A.envoyer({ type: 'table_quitter', membre: d.m }, { silencieux: true })) { A.garder(); A.rendre(); A.billet(prenom(d.m) + ' a quitté la table.'); } else A.rendre();
   };
   X.clore = function () {
-    var c = c0(), mode = c.mode;
-    if (A.envoyer({ type: mode === 'cahier' ? 'page_photographier' : 'conseil_clore' }, { silencieux: true })) {
+    var c = c0(), mode = c.mode, evs = tempsPrevu({ type: mode === 'cahier' ? 'page_photographier' : 'conseil_clore' });
+    if (evs && A.envoyerTous(evs)) {
       var e = (A.effets || []).filter(function (x) { return x.type === 'conseil_leve'; })[0] || {}, td = e.tempsDoux;
       A.ui.sablier = null; A.ecran = 'livre';
       var g = A.etat.grandLivre, i = g.length - 1;
@@ -373,7 +384,7 @@
   function recapTraites(s) {
     var c = s.conseil, ISSUES = { regle_essai: 'une règle à l\'essai', decision: 'une décision', accord: 'un accord', engagement: 'un engagement', reponse_due: 'une réponse due au prochain conseil', decision_provisoire: 'une décision provisoire des adultes', pesee_expliquer: 'une pesée : expliquer', pesee_ajuster: 'une pesée : ajuster', pesee_compenser: 'une pesée : compenser' };
     return c.traites.map(function (t) {
-      return '<article class="traite"><h3>' + esc(t.titre) + ' <span class="note">→ ' + (ISSUES[t.issue] || t.issue) + '</span></h3>' +
+      return '<article class="traite"><h3>' + esc(t.titre) + ' <span class="note">— ' + (ISSUES[t.issue] || t.issue) + '</span></h3>' +
         (t.faits ? '<p><b>Les faits.</b> <span class="main">' + esc(t.faits) + '</span></p>' : '') +
         (t.besoins && t.besoins.length ? '<p><b>Les besoins.</b></p><ul class="besoins">' + t.besoins.map(function (b) { return '<li>' + marque(b.membre, 24) + '<span class="main">' + esc(b.texte) + '</span></li>'; }).join('') + '</ul>' : '') +
         (t.idees && t.idees.length ? '<p><b>Les idées.</b></p>' + listeIdees(t.idees) : '') + '</article>';

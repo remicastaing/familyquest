@@ -1193,7 +1193,7 @@
     { nom: 'Avant', pas: 1 }, { nom: 'J0', pas: 3 }, { nom: 'Fin de J0', pas: 6 },
     { nom: 'Lundi', pas: 7 }, { nom: 'Mardi', pas: 9 }, { nom: 'Mercredi', pas: 10 }, { nom: 'Jeudi', pas: 11 },
     { nom: 'Vendredi', pas: 12 }, { nom: 'Samedi', pas: 13 }, { nom: 'Dimanche (conseil)', pas: 14 },
-    { nom: 'Mois 1', pas: 23 }, { nom: 'Mois 3', pas: 28 }, { nom: 'Mois 6', pas: 33 }, { nom: 'Mois 12', pas: 35 }
+    { nom: 'Mois 1', pas: 23 }, { nom: 'Mois 3', pas: 28 }, { nom: 'Mois 6', pas: 33 }, { nom: 'Mois 7 (cahier)', pas: 34 }, { nom: 'Mois 12', pas: 35 }
   ];
   D.PAS_INITIAL = 6;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -26,6 +26,10 @@
 .legende-pas button:focus-visible { outline: 3px solid #8fc1ff; }
 .hors-vue { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 760px) {
-  .regie-titre { display: none; }
+  .regie-titre, .regie-date, .regie-barre .lib { display: none; }
+  .regie-barre { gap: 6px; padding: 0 6px; }
+  .regie-barre button, .regie-barre select { padding: 0 10px; }
+  .regie-barre button[data-a="pas"] { min-width: 44px; }
+  .regie-aller select { max-width: 104px; }
   .legende-pas { font-size: 14px; max-height: 30vh; overflow: auto; }
 }

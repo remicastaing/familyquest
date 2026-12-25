@@ -73,7 +73,6 @@ async function parcourir(navigateur, format) {
 
   /* 2. chaque écran, à trois moments */
   for (const pas of [12, 19, 27, 31, 32, 33]) {
-    await page.selectOption('#regie-aller', { index: 0 }).catch(() => {});
     await page.evaluate(n => FQ_APP.allerAuPas(n, true), pas);
     for (const ecran of ['pont', 'poste', 'manoeuvres', 'livre', 'carre', 'carte', 'armement']) {
       etape = format + ' pas ' + pas + ' écran ' + ecran;
@@ -259,7 +258,22 @@ async function parcourir(navigateur, format) {
     await verifier(page, format + '-poulpe-' + ecran);
   }
 
-  /* 5. régie : repli, réinitialisation */
+  /* 5. régie : « Aller à… », repli, réinitialisation */
+  etape = format + ' aller à';
+  await page.evaluate(() => FQ_APP.allerAuPas(1, true));
+  const cibles = await page.locator('#regie-aller option').evaluateAll(os => os.map(o => o.value).filter(Boolean));
+  if (cibles.length !== 12) { noter('« Aller à… » devrait offrir 12 destinations, il en offre ' + cibles.length); }
+  for (const c of cibles) {
+    await page.selectOption('#regie-aller', c);
+    await page.waitForTimeout(30);
+    if ((await page.locator('.regie-pas').innerText()).replace(/\s/g, '') !== c + '/34') { noter('« Aller à… » ' + c + ' n\u2019arrive pas au bon pas'); }
+    await verifier(page, null);
+  }
+  await clic(page, '[data-action="regie_mode"][data-arg="libre"]');
+  await page.selectOption('#regie-aller', '25');
+  await page.waitForTimeout(30);
+  if ((await lire(() => FQ_APP.ui.mode + ' ' + FQ_APP.ui.etat.date)) !== 'libre 2027-03-07') { noter('« Aller à… Mois 3 » en mode Libre ne charge pas le 7 mars'); }
+  await verifier(page, format + '-libre-mois-3');
   etape = format + ' régie';
   await clic(page, '.regie-plier');
   if (!(await page.locator('.regie-pastille').count())) { noter('la régie ne se replie pas en pastille'); }

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le Comptoir — démonstrateur FQ, option 5</title>
+<meta name="claude:search" content="Démonstrateur cliquable de l'option 5 du projet FQ : Le Comptoir. Une famille fictive tient un registre de galets, de briques et de minutes d'écran, avec un Marché le dimanche et un escalier de retrait qui mène à la fermeture du comptoir au bout d'un an. Un mode Récit raconte l'année pas à pas ; un mode Libre laisse toucher à tout.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans:wght@400;600&amp;family=Spectral:ital,wght@0,600;1,500&amp;display=swap">
+<link rel="stylesheet" href="css/comptoir.css">
+<link rel="stylesheet" href="css/regie.css">
+</head>
+<body>
+<a class="evitement" href="#ecran">Aller à l'écran</a>
+<div id="app" class="app">
+  <header id="bandeau" class="bandeau"></header>
+  <div class="corps">
+    <nav id="rail" class="rail" aria-label="Les écrans du comptoir"></nav>
+    <main id="ecran" class="ecran" tabindex="-1"></main>
+  </div>
+  <footer id="pied" class="pied"></footer>
+</div>
+<div id="avis" class="avis-zone" role="status" aria-live="polite"></div>
+<div id="dialogue"></div>
+<div id="legende" class="legende-zone"></div>
+<div id="regie" class="regie-zone"></div>
+<noscript><p style="padding:2rem">Ce démonstrateur a besoin de JavaScript.</p></noscript>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/icones.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/ecrans.js"></script>
+<script src="js/marche.js"></script>
+<script src="js/dialogues.js"></script>
+<script src="js/demarrage.js"></script>
+</body>
+</html>

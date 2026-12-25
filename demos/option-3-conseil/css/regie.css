@@ -27,9 +27,11 @@
 .hors-vue { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 760px) {
   .regie-titre, .regie-date, .regie-barre .lib { display: none; }
-  .regie-barre { gap: 6px; padding: 0 6px; }
+  /* Téléphone : la régie passe à la ligne plutôt que de défiler ; app.js mesure sa hauteur. */
+  .regie-barre { gap: 5px 6px; padding: 5px 6px; height: auto; min-height: 56px; flex-wrap: wrap; overflow: hidden; }
   .regie-barre button, .regie-barre select { padding: 0 10px; }
   .regie-barre button[data-a="pas"] { min-width: 44px; }
   .regie-aller select { max-width: 104px; }
   .legende-pas { font-size: 14px; max-height: 30vh; overflow: auto; }
 }
+.regie-barre .regie-mode button[aria-pressed="true"]:hover:not(:disabled) { background: #f2f2f0; }

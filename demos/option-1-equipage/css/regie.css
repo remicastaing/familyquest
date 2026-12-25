@@ -50,8 +50,18 @@
   border: 1px solid #6b737e; border-radius: 4px; background: transparent; color: #f2f2f0; cursor: pointer;
 }
 
-@media (max-width: 760px) {
-  .regie { gap: 6px; padding: 6px 8px; }
-  .regie-label { font-size: 12px; white-space: normal; width: 92px; flex: none; line-height: 1.15; }
+/* Téléphone : la régie passe sur deux lignes, sans défilement. Première ligne :
+   étiquette, date, mode, repli ; ensuite la navigation. La hauteur est mesurée par app.js. */
+@media (max-width: 700px) {
+  .regie:not(.regie--repliee) { height: auto; flex-wrap: wrap; overflow: hidden; gap: 4px 5px; padding: 5px 6px; font-size: 12.5px; }
+  .regie:not(.regie--repliee)::after { content: ""; flex: 0 0 100%; height: 0; order: 1; }
+  .regie:not(.regie--repliee) > * { order: 2; }
+  .regie:not(.regie--repliee) > .regie-label { order: 0; flex: 1 1 0; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; font-size: 11.5px; }
+  .regie:not(.regie--repliee) > .regie-date { order: 0; padding: 0 4px; border: 0; font-size: 11.5px; }
+  .regie:not(.regie--repliee) > .regie-groupe { order: 0; }
+  .regie:not(.regie--repliee) > .regie-plier { order: 0; margin-left: 0; }
+  .regie-btn, .regie-select { padding: 0 8px; }
+  .regie-pas { min-width: 40px; }
+  .regie-select { flex: 1 1 56px; min-width: 56px; }
   .legende { font-size: 14px; padding: 8px 8px 8px 12px; max-height: 34vh; }
 }

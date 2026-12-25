@@ -26,7 +26,7 @@
   /* Le grand Feu de la Veillée. */
   function grandFeu(niveau) {
     var s = '<g fill="none" stroke="#1B1511" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">';
-    if (niveau > 0) s += '<ellipse class="halo" cx="100" cy="118" rx="' + (60 + niveau * 12) + '" ry="' + (50 + niveau * 10) + '" fill="#F2B24A" opacity=".16" stroke="none"/>';
+    if (niveau > 0) s += '<ellipse class="halo" cx="100" cy="104" rx="' + (56 + niveau * 12) + '" ry="' + (48 + niveau * 10) + '" fill="#F2B24A" opacity=".13" stroke="none"/>';
     s += '<ellipse cx="100" cy="158" rx="78" ry="16" fill="#3A2C22" stroke="none"/>';
     for (var i = 0; i < 9; i++) {
       var a = Math.PI * (i / 8);
@@ -69,7 +69,7 @@
   function contexte() {
     var e = etat(), R = enr(), vivant = !!R;
     if (!R && S.v.attente) return { R: null, vivant: true, avant: true };
-    if (!R && S.v.revoir && e.veillee.precedente) return { R: e.veillee.precedente, vivant: false };
+    if (!R && S.v.revoir && e.veillee.precedente && (S.mode === "recit" || M.veilleeTenueCetteSemaine(e))) return { R: e.veillee.precedente, vivant: false };
     if (!R) return null;
     return { R: R, vivant: vivant };
   }
@@ -383,9 +383,9 @@
     var e = etat(), R = c.R, s = "";
     if (R.vote) {
       var v = R.vote, cat = D.ouvragesParId[v.gagnant];
-      s += grande(X.maj(cat.le) + " : " + X.enLettres(v.decompte[v.gagnant], "voix", "voix") + ".") + '<div class="veillee-ouvrage">' + G.vignette(v.gagnant, {}, { dash: true }) + "</div>";
+      s += grande(X.maj(cat.le) + " : " + X.enLettres(v.decompte[v.gagnant], "voix", "voix", true) + ".") + '<div class="veillee-ouvrage">' + G.vignette(v.gagnant, {}, { dash: true }) + "</div>";
       var autres = Object.keys(v.decompte).filter(function (k) { return k !== v.gagnant; });
-      autres.forEach(function (k) { s += dite(X.maj(D.ouvragesParId[k].le) + " : " + X.enLettres(v.decompte[k], "voix", "voix") + "."); });
+      autres.forEach(function (k) { s += dite(X.maj(D.ouvragesParId[k].le) + " : " + X.enLettres(v.decompte[k], "voix", "voix", true) + "."); });
       if (v.departage) s += dite("Égalité. " + prenom(v.departage) + " a tranché.");
       s += dite("Il faudra " + X.pluriel(v.cout.buches, "bûche") + ", " + X.pluriel(v.cout.pierres, "pierre") + " et " + X.pluriel(v.cout.braises, "braise") + ".");
       return s;
@@ -530,7 +530,7 @@
 
   function carteFace(id) {
     var cat = D.cartesParId[id];
-    return '<div class="carte-semaine" data-dit="' + h(cat.nom + ". " + cat.invitation) + '">' + svg('<g transform="translate(0 0) scale(2.4)">' + G.animal(id) + "</g>", "-70 -150 140 170", "carte-animal") +
+    return '<div class="carte-semaine" data-dit="' + h(cat.nom + ". " + cat.invitation) + '">' + svg('<g transform="scale(6)">' + G.animal(id) + "</g>", "-70 -118 140 132", "carte-animal") +
       '<p class="nom-main">' + h(cat.nom) + "</p><p>" + h(cat.invitation) + "</p></div>";
   }
   function tirer() {

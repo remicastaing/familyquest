@@ -34,7 +34,9 @@
   /* Petits outils de rendu                                              */
   /* ------------------------------------------------------------------ */
   function h(s) {
-    return String(s === null || s === undefined ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    /* les espaces devant ? ! : ; » et après « sont insécables, à la française */
+    return String(s === null || s === undefined ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+      .replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
   }
   A.h = h;
   function attrs(o) {
@@ -143,9 +145,10 @@
     S.etat = c.etat; S.constat = c.constat; S.dit = c.dit; S.gain = c.gain;
     S.legendeFermee = false;
     S.nuit = false;
+    S.passage = null;
     if (c.dernier && (c.dernier.t === "coup" || c.dernier.t === "vu") && c.tab.ecran === "cueillette") S.sel = c.dernier.h.slice();
     installerVue(c.tab.ecran, c.tab.vue);
-    grainNouveau(true);
+    grainNouveau(false);
     ecrireHash();
     sauver();
     A.rendre();
@@ -203,7 +206,11 @@
   /* La feuille « grain_fait_* » s'affiche une fois à chaque passage. */
   function grainNouveau(discret) {
     var g = M.grain(S.etat), rangs = { geste: 0, jour: 1, semaine: 2, saison: 3, eteint: 4 };
-    if (rangs[g] > rangs[S.grainVu] && !discret && !S.feuille) S.feuille = { type: "grain", grain: g };
+    if (rangs[g] > rangs[S.grainVu] && !discret) {
+      /* En Récit, le passage s'annonce sur un ruban qui ne masque rien ; en Libre, sur une feuille. */
+      if (S.mode === "recit") S.passage = g;
+      else if (!S.feuille) S.feuille = { type: "grain", grain: g };
+    }
     S.grainVu = g;
   }
 
@@ -359,14 +366,20 @@
     /* mémoriser défilements et focus */
     var defile = {}, actif = document.activeElement, cle = actif && actif.getAttribute ? actif.getAttribute("data-cle") : null;
     Array.prototype.forEach.call(document.querySelectorAll("[data-defile]"), function (el) { defile[el.getAttribute("data-defile")] = [el.scrollLeft, el.scrollTop]; });
-    var avantFeuille = !document.getElementById("feuille").hidden;
+    var avantFeuille = !document.getElementById("feuille").hidden, avantCueillette = !!document.querySelector(".cueillette");
     document.getElementById("rail").innerHTML = rail();
     document.body.setAttribute("data-ecran", S.ecran);
     document.body.setAttribute("data-grain", ui.grain);
     document.body.classList.toggle("mode-oreille", S.oreille);
     scene.className = "scene scene-" + S.ecran;
-    scene.innerHTML = (A.ecrans[S.ecran] || A.ecrans.vallee)(S);
+    scene.innerHTML = (A.ecrans[S.ecran] || A.ecrans.vallee)(S) +
+      (S.passage && S.mode === "recit" ? '<aside class="passage" role="status"><b>Un passage</b><span>' + h(X.phrases["grain_fait_" + S.passage]) +
+        '</span><button type="button" class="passage-fermer" data-action="fermer-passage" aria-label="Fermer">' + Q.picto("croix") + "</button></aside>" : "");
     feuille(); legende(); regie();
+    /* une feuille ou un panneau déjà ouverts ne rejouent pas leur entrée */
+    var dejaF = document.querySelector("#feuille .feuille"), dejaC = document.querySelector(".cueillette");
+    if (dejaF && avantFeuille) dejaF.classList.add("sans-entree");
+    if (dejaC && avantCueillette) dejaC.classList.add("sans-entree");
     Array.prototype.forEach.call(document.querySelectorAll("[data-defile]"), function (el) {
       var q = defile[el.getAttribute("data-defile")];
       if (q) { el.scrollLeft = q[0]; el.scrollTop = q[1]; }
@@ -418,6 +431,7 @@
   ACT.reinitialiser = function () { effacer(); S.grainVu = "geste"; S.regieRepliee = false; S.oreille = false; A.allerAuPas(1, 0); };
   ACT["replier-regie"] = function () { S.regieRepliee = true; A.rendre(); };
   ACT["deplier-regie"] = function () { S.regieRepliee = false; A.rendre(); };
+  ACT["fermer-passage"] = function () { S.passage = null; A.rendre(); };
   ACT["fermer-legende"] = function () { S.legendeFermee = true; A.rendre(); };
   ACT["fermer-feuille"] = function () { S.feuille = null; A.arreter("sablier"); A.rendre(); };
   ACT.oreille = function () { S.oreille = !S.oreille; A.rendre(); };

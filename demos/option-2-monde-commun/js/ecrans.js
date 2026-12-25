@@ -173,7 +173,7 @@
       for (var i = 0; i < Math.min(S.gain, 8); i++) gain += Q.picto("buche");
       gain += "</span>";
     }
-    return '<div class="constat"><p class="constat-phrase" aria-live="polite"' + (S.dit && !S.gain ? ' data-dit="' + h(S.dit) + '"' : "") + ">" + h(phrase) + "</p>" + gain +
+    return '<div class="constat"><p class="constat-phrase' + (phrase.length > 96 ? " est-longue" : "") + '" aria-live="polite"' + (S.dit && !S.gain ? ' data-dit="' + h(S.dit) + '"' : "") + ">" + h(phrase) + "</p>" + gain +
       '<p class="constat-jour" data-dit="' + h(X.maj(X.dateComplete(e.date)) + ". C'est " + X.saisons[saison] + ".") + '">' + h(X.dateLongue(e.date)) + Q.picto(saison) + "</p></div>";
   }
   function pousseMini(p, bu) {

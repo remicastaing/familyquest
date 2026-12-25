@@ -246,7 +246,8 @@
     DECOR_ENFACE.forEach(function (q) { s += en(q[0], q[1], G.arbreDecor(q[2], saison)); });
     /* la colline */
     if (v.colline) {
-      s += p(dColline, "var(--sol-ombre)", 'stroke="' + BROU + '" stroke-width="1.4"');
+      s += p(dColline, "var(--sol)", 'stroke="' + BROU + '" stroke-width="1.4"');
+      s += p("M1036 80C1112 82 1184 146 1192 266C1160 272 1120 276 1080 278C1130 220 1120 130 1036 80Z", "var(--sol-ombre)", 'stroke="none" opacity=".7"');
       s += p("M912 236C930 170 980 122 1036 118C1094 122 1140 170 1156 236M956 214C972 176 1002 152 1036 150C1072 152 1100 176 1114 214", null,
         'stroke="' + BROU + '" stroke-width="0.9" stroke-dasharray="5 7" opacity=".45"');
     } else {
@@ -277,7 +278,7 @@
   C.niveauFeu = niveauFeu;
   function flammes(niveau) {
     if (!niveau) return p("M-4-6c1-4-2-6 0-10M4-5c-1-3 2-5 1-8", null, 'stroke="#8C877C" stroke-width="1.2" stroke-linecap="round" opacity=".7"');
-    var k = [0, 0.62, 0.86, 1.12][niveau];
+    var k = [0, 0.9, 1.2, 1.5][niveau];
     return '<g class="flammes" transform="scale(' + k + ')">' +
       p("M0-4C-13-8-13-22-5-29C-5-23-1-22 0-34C7-27 14-18 9-8C7-5 3-4 0-4Z", BRAISE, 'stroke="' + BROU + '" stroke-width="1.4" stroke-linejoin="round"') +
       p("M0-5C-6-8-6-15-2-19C-1-15 2-15 2-21C6-16 7-11 4-7C3-6 1-5 0-5Z", LUEUR, 'class="lueur" stroke="none"') + "</g>";
@@ -545,7 +546,7 @@
       var poses = cairnsSvg.filter(function (q) { return q.k.x !== null && q.k.x !== undefined; }).sort(function (a, b) { return a.k.date < b.k.date ? -1 : 1; });
       if (poses.length > 1) {
         ligneCairns = p("M" + poses.map(function (q) { return n(q.x) + " " + n(q.y - 2); }).join("L"), null,
-          'stroke="' + BROU + '" stroke-width="1.5" stroke-dasharray="1 6" stroke-linecap="round" opacity=".7"');
+          'stroke="' + BROU + '" stroke-width="1.1" stroke-dasharray="1 7" stroke-linecap="round" opacity=".42"');
       }
     }
 
@@ -606,7 +607,7 @@
     if (o.poser) {
       voile += r(-60, -6, 1320, 620, PAPIER, 0, 'opacity=".34" stroke="none" data-action="carte-poser" class="zone-poser"');
       if (o.poser.x !== undefined && o.poser.x !== null) {
-        apres += en(o.poser.x, o.poser.y, G.cairn(H(o.poser.h), (o.poser.montres || []).map(H)), 'class="cairn-provisoire"');
+        apres += '<g class="cairn-provisoire">' + en(o.poser.x, o.poser.y, G.cairn(H(o.poser.h), (o.poser.montres || []).map(H))) + "</g>";
       }
     }
 

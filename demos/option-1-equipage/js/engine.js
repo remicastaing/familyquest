@@ -1322,6 +1322,21 @@
     etat.presence.exceptions.push({ qui: ev.qui, du: ev.du, au: ev.au });
     return ecrire(etat, { type: 'absence', par: ev.qui, du: ev.du, au: ev.au });
   };
+  /* Le tableau des manœuvres se règle à l'Armement (5.8). Une manœuvre de fond en cours ne se retire pas. */
+  regles.regler_tableau = function (etat, ev) {
+    exigerVivant(etat);
+    var mid = ev.manoeuvre;
+    if (!D.manoeuvres[mid]) { refuser('ERR_INCONNU'); }
+    var dedans = contient(etat.reglages.tableau, mid);
+    if (ev.actif && !dedans) {
+      etat.reglages.tableau.push(mid);
+      etat.reglages.tableau.sort();
+    } else if (!ev.actif && dedans) {
+      etat.membres.forEach(function (m) { if (m.fond === mid) { refuser('ERR_FOND_TENU', { prenom: m.prenom }); } });
+      retirer(etat.reglages.tableau, mid);
+    }
+    return null;
+  };
   regles.lancer_sablier = function (etat, ev) {
     exigerMembre(etat, ev.par);
     var weekend = jourSemaine(etat.date) >= 5;

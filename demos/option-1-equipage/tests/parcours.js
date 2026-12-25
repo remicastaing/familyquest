@@ -1,0 +1,203 @@
+/* Test de parcours de L'Équipage : `node tests/parcours.js`
+   Ouvre index.html en file://, échoue à la moindre erreur de console ou exception
+   de page, joue le Récit du premier au dernier pas, vérifie qu'aucun texte
+   « undefined » ou « NaN » n'apparaît, puis joue quelques gestes en mode Libre.
+   Les captures vont dans tests/captures/ (hors git).
+   Seule tolérance : l'échec de chargement de la feuille Google Fonts quand la
+   machine n'a pas de réseau (les polices de repli prennent alors le relais). */
+'use strict';
+const path = require('path');
+const fs = require('fs');
+const { chromium } = require('playwright');
+
+const RACINE = path.join(__dirname, '..');
+const URL = 'file://' + path.join(RACINE, 'index.html');
+const CAPTURES = path.join(__dirname, 'captures');
+const FORMATS = { tablette: { width: 1180, height: 820 }, telephone: { width: 390, height: 844 } };
+const sauf = process.argv.includes('--sans-captures');
+const problemes = [];
+let etape = 'ouverture';
+
+function noter(quoi) { problemes.push('[' + etape + '] ' + quoi); }
+async function verifier(page, nom) {
+  const texte = await page.evaluate(() => document.body.innerText);
+  if (/undefined|NaN|\[object|null\b/.test(texte)) {
+    const m = texte.match(/.{0,60}(undefined|NaN|\[object|null\b).{0,60}/);
+    noter('texte suspect : « ' + (m ? m[0].replace(/\n/g, ' ') : '') + ' »');
+  }
+  const deborde = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  if (deborde) { noter('débordement horizontal de la page'); }
+  if (!sauf && nom) { await page.screenshot({ path: path.join(CAPTURES, nom + '.png') }); }
+}
+async function clic(page, selecteur) {
+  const el = page.locator(selecteur).first();
+  if (!(await el.count())) { noter('introuvable : ' + selecteur); return false; }
+  try { await el.click({ timeout: 3000 }); } catch (e) { noter('clic impossible : ' + selecteur + ' — ' + String(e.message).split('\n')[0]); return false; }
+  return true;
+}
+async function parcourir(navigateur, format) {
+  const contexte = await navigateur.newContext({ viewport: FORMATS[format], reducedMotion: 'reduce' });
+  const page = await contexte.newPage();
+  page.on('console', m => {
+    if (m.type() !== 'error') { return; }
+    const lieu = (m.location() && m.location().url) || '';
+    if (/fonts\.(googleapis|gstatic)\.com/.test(lieu + m.text())) { return; }
+    noter('console : ' + m.text());
+  });
+  page.on('pageerror', e => noter('exception : ' + e.message));
+  page.on('dialog', d => { noter('fenêtre du système : ' + d.type()); d.dismiss(); });
+  await page.goto(URL);
+  await page.evaluate(() => { try { localStorage.clear(); } catch (e) { /* rien */ } });
+  await page.reload();
+  await page.waitForSelector('.regie-pas');
+
+  /* 1. le Récit, du premier au dernier pas */
+  const total = await page.evaluate(() => FQ_DATA.recit.length);
+  for (let n = 1; n <= total; n++) {
+    etape = format + ' récit ' + n;
+    const lu = (await page.locator('.regie-pas').innerText()).replace(/\s/g, '');
+    if (lu !== n + '/' + total) { noter('compteur de pas : ' + lu); }
+    const attendu = await page.evaluate(i => FQ_DATA.recit[i - 1].ecran, n);
+    const ancre = await page.evaluate(() => location.hash.replace('#', ''));
+    if (ancre !== attendu) { noter('écran ' + ancre + ' au lieu de ' + attendu); }
+    if (!(await page.locator('.legende-titre').count())) { noter('pas de légende'); }
+    await verifier(page, format + '-recit-' + String(n).padStart(2, '0'));
+    if (n < total) { await clic(page, '[data-action="regie_suiv"]'); }
+  }
+  /* on peut revenir en arrière */
+  etape = format + ' retour';
+  await clic(page, '[data-action="regie_prec"]');
+  if ((await page.locator('.regie-pas').innerText()).replace(/\s/g, '') !== (total - 1) + '/' + total) { noter('Précédent ne recule pas'); }
+
+  /* 2. chaque écran, à trois moments */
+  for (const pas of [12, 19, 27, 31, 32, 33]) {
+    await page.selectOption('#regie-aller', { index: 0 }).catch(() => {});
+    await page.evaluate(n => FQ_APP.allerAuPas(n, true), pas);
+    for (const ecran of ['pont', 'poste', 'manoeuvres', 'livre', 'carre', 'carte', 'armement']) {
+      etape = format + ' pas ' + pas + ' écran ' + ecran;
+      await page.evaluate(e => { location.hash = '#' + e; }, ecran);
+      await page.waitForTimeout(30);
+      if (ecran === 'armement') { await page.evaluate(() => { FQ_APP.ui.acteur = FQ_APP.ui.etat.membres.filter(m => m.adulte)[0].id; FQ_APP.rendre(); }); }
+      await verifier(page, format + '-pas' + pas + '-' + ecran);
+    }
+  }
+
+  /* 3. mode Libre : une journée jouée à la main, depuis le lundi 4 janvier */
+  etape = format + ' libre';
+  await page.evaluate(() => FQ_APP.allerAuPas(3, true));
+  await clic(page, '[data-action="regie_mode"][data-arg="libre"]');
+  await clic(page, '.bord-portraits [data-arg="sacha"]');
+  await clic(page, '[data-action="bloc"][data-arg="matin"]');
+  await clic(page, '[data-action="fond"]');
+  let cumul = await page.evaluate(() => FQ_APP.ui.etat.navire.cumul);
+  if (cumul !== 5) { noter('après le couvert de Sacha, cumul = ' + cumul); }
+  /* un refus du moteur s'affiche dans la page, avec ses mots */
+  etape = format + ' libre refus';
+  await page.evaluate(() => { location.hash = '#manoeuvres'; });
+  await page.waitForTimeout(30);
+  await clic(page, '[data-action="manoeuvre"][data-arg="M14"]');
+  const refus = await page.locator('.bande--refus').innerText().catch(() => '');
+  if (!/manœuvre de fond de Julien/.test(refus)) { noter('refus attendu (réservée), lu : « ' + refus + ' »'); }
+  await verifier(page, format + '-libre-refus');
+  /* pouvoir : Tous sur le pont (Sacha, Gabier) */
+  etape = format + ' libre pouvoir';
+  await page.evaluate(() => { location.hash = '#poste'; });
+  await page.waitForTimeout(30);
+  await clic(page, '[data-action="dialogue"][data-arg="pouvoir"][data-arg2="tous_sur_le_pont"]');
+  await verifier(page, format + '-libre-dialogue-pouvoir');
+  await clic(page, '[data-action="valider"]');
+  cumul = await page.evaluate(() => FQ_APP.ui.etat.navire.cumul);
+  if (cumul !== 15) { noter('après Tous sur le pont, cumul = ' + cumul); }
+  /* merci, brèche, point du soir */
+  etape = format + ' libre merci';
+  await page.evaluate(() => { location.hash = '#livre'; });
+  await page.waitForTimeout(30);
+  await clic(page, '.barre-livre [data-arg="merci"]');
+  await clic(page, '#dialogue [data-action="choix"][data-arg2="hugo"]');
+  await clic(page, '#dialogue [data-action="dictee"]');
+  await clic(page, '[data-action="valider"]');
+  const fanaux = await page.evaluate(() => FQ.vue(FQ_APP.ui.etat).fanaux);
+  if (fanaux !== 1) { noter('après un merci, fanaux = ' + fanaux); }
+  await clic(page, '.barre-livre [data-arg="breche"]');
+  await clic(page, '#dialogue [data-action="choix"][data-arg2="R3"]');
+  await clic(page, '[data-action="valider"]');
+  await clic(page, '[data-action="point_du_soir"]');
+  await verifier(page, format + '-libre-point-du-soir');
+  await clic(page, '[data-action="clore"]');
+  if (!(await page.evaluate(() => FQ_APP.ui.etat.jour.clos))) { noter('le point du soir ne se clôt pas'); }
+  await page.evaluate(() => { location.hash = '#pont'; });
+  await page.waitForTimeout(30);
+  await verifier(page, format + '-libre-pont');
+  /* trêve, puis jour et semaine suivants */
+  etape = format + ' libre trêve';
+  await clic(page, '[data-action="treve"]');
+  await verifier(page, format + '-libre-treve');
+  await clic(page, '[data-action="treve_fin"]');
+  await clic(page, '[data-action="regie_jour"]');
+  if ((await page.evaluate(() => FQ_APP.ui.etat.date)) !== '2027-01-05') { noter('Jour suivant n\u2019avance pas'); }
+  await clic(page, '[data-action="regie_semaine"]');
+  if ((await page.evaluate(() => FQ_APP.ui.etat.date)) !== '2027-01-11') { noter('Semaine suivante n\u2019arrive pas au lundi'); }
+  await verifier(page, format + '-libre-lundi-suivant');
+  /* défaire, puis la mémoire locale au rechargement */
+  await clic(page, '[data-action="regie_defaire"]');
+  if ((await page.evaluate(() => FQ_APP.ui.etat.date)) !== '2027-01-05') { noter('Défaire ne revient pas au mardi'); }
+  await page.reload();
+  await page.waitForSelector('.regie');
+  if ((await page.evaluate(() => FQ_APP.ui.mode + ' ' + FQ_APP.ui.etat.date)) !== 'libre 2027-01-05') { noter('la partie libre n\u2019est pas retrouvée au rechargement'); }
+
+  /* 4. le carré du dimanche, guidé, en Libre */
+  etape = format + ' libre carré';
+  await page.evaluate(() => FQ_APP.allerAuPas(16, true));
+  await clic(page, '[data-action="regie_mode"][data-arg="libre"]');
+  await clic(page, '[data-action="regie_jour"]');
+  await page.evaluate(() => { location.hash = '#carre'; });
+  await page.waitForTimeout(30);
+  await clic(page, '[data-action="ouvrir_carre"]');
+  await clic(page, '.bord-portraits [data-arg="hugo"]');
+  await page.evaluate(() => { location.hash = '#carre'; });
+  await page.waitForTimeout(30);
+  await clic(page, '[data-action="reporter_position"]');
+  for (let t = 2; t <= 6; t++) {
+    await clic(page, '.carre-pied [data-action="temps"][data-arg="' + t + '"]');
+    await verifier(page, format + '-libre-carre-temps' + t);
+    if (t === 3) { await clic(page, '[data-action="trancher"][data-arg2="adopte"]'); }
+    if (t === 4) { for (let k = 0; k < 4; k++) { await clic(page, '.rangee [data-action="choisir_fond"]'); } }
+    if (t === 5) {
+      for (const e of ['E02', 'E03', 'E04']) { await clic(page, '[data-action="proposition"][data-arg="' + e + '"]'); }
+      await clic(page, '[data-action="proposer_escales"]');
+      await clic(page, '[data-action="choisir_escale"][data-arg2="E03"]');
+    }
+    if (t === 6) { await clic(page, '[data-action="passer_le_sifflet"]'); }
+  }
+  const tenu = await page.evaluate(() => FQ_APP.ui.etat.semaine.carreTenu && FQ_APP.ui.etat.escales[1].choix);
+  if (tenu !== 'E03') { noter('le carré guidé n\u2019aboutit pas (escale : ' + tenu + ')'); }
+
+  /* 5. régie : repli, réinitialisation */
+  etape = format + ' régie';
+  await clic(page, '.regie-plier');
+  if (!(await page.locator('.regie-pastille').count())) { noter('la régie ne se replie pas en pastille'); }
+  await verifier(page, format + '-regie-repliee');
+  await clic(page, '.regie-pastille');
+  await clic(page, '[data-action="dialogue"][data-arg="reinitialiser"]');
+  await clic(page, '[data-action="valider"]');
+  if ((await page.evaluate(() => FQ_APP.ui.mode + ' ' + FQ_APP.ui.pas)) !== 'recit 1') { noter('Réinitialiser ne revient pas au pas 1'); }
+  await contexte.close();
+}
+
+(async () => {
+  if (!sauf) { fs.mkdirSync(CAPTURES, { recursive: true }); }
+  const navigateur = await chromium.launch();
+  try {
+    for (const format of Object.keys(FORMATS)) { await parcourir(navigateur, format); }
+  } catch (e) {
+    noter('arrêt : ' + e.message);
+  } finally {
+    await navigateur.close();
+  }
+  if (problemes.length) {
+    console.error('Parcours : ' + problemes.length + ' problème(s)');
+    problemes.slice(0, 60).forEach(p => console.error(' - ' + p));
+    process.exit(1);
+  }
+  console.log('Parcours : tout passe (Récit de 1 à 34, écrans, mode Libre, carré guidé, régie), en 1180 × 820 et en 390 × 844.');
+})();

@@ -1,0 +1,57 @@
+/* La régie et la légende du récit : hors produit, selon le contrat commun des démonstrateurs.
+   Fond #1f2329, texte #f2f2f0, police du système, 56 px de haut, repliable. */
+.regie {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  height: 56px; box-sizing: border-box; padding: 6px 10px;
+  display: flex; align-items: center; gap: 8px;
+  background: #1f2329; color: #f2f2f0;
+  font: 14px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  overflow-x: auto; overflow-y: hidden; white-space: nowrap;
+  scrollbar-width: thin;
+}
+.regie--repliee { left: auto; right: 12px; bottom: 12px; height: auto; padding: 0; background: none; overflow: visible; }
+.regie-pastille {
+  min-height: 44px; padding: 0 18px; border: 1px solid #f2f2f0; border-radius: 22px;
+  background: #1f2329; color: #f2f2f0; font: inherit; font-weight: 600; cursor: pointer;
+}
+.regie-label { font-weight: 600; margin-right: 4px; }
+.regie-date { font-variant-numeric: tabular-nums; padding: 0 8px; border-left: 1px solid #555c66; border-right: 1px solid #555c66; }
+.regie-groupe { display: inline-flex; }
+.regie-btn, .regie-select {
+  min-height: 44px; padding: 0 12px; border: 1px solid #6b737e; border-radius: 4px;
+  background: #2b3038; color: #f2f2f0; font: inherit; cursor: pointer; flex: none;
+}
+.regie-groupe .regie-btn:first-child { border-radius: 4px 0 0 4px; }
+.regie-groupe .regie-btn:last-child { border-radius: 0 4px 4px 0; border-left: 0; }
+.regie-btn[aria-pressed="true"] { background: #f2f2f0; color: #1f2329; font-weight: 600; }
+.regie-btn--suivant { background: #f2f2f0; color: #1f2329; font-weight: 600; }
+.regie-btn:disabled { opacity: 0.45; cursor: default; }
+.regie-btn:hover:not(:disabled), .regie-select:hover { border-color: #f2f2f0; }
+.regie-pas { min-width: 58px; text-align: center; font-variant-numeric: tabular-nums; }
+.regie-plier { margin-left: auto; min-width: 44px; padding: 0; }
+.regie-select { appearance: auto; }
+.regie :focus-visible, .regie-pastille:focus-visible, .legende :focus-visible { outline: 3px solid #8fc1ff; outline-offset: 2px; }
+
+.legende {
+  position: fixed; left: 0; right: 0; bottom: var(--regie, 56px); z-index: 30;
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 10px 12px 10px 16px; box-sizing: border-box;
+  background: #2b3038; color: #f2f2f0; border-top: 3px solid #f2c14e;
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  max-height: 40vh; overflow-y: auto;
+}
+.legende[hidden] { display: none; }
+.legende-corps { flex: 1; max-width: 1040px; }
+.legende p { margin: 0; }
+.legende-titre { font-weight: 700; margin-bottom: 2px; }
+.legende-replique { margin-top: 3px; font-style: italic; color: #d9dde2; }
+.legende-fermer {
+  flex: none; width: 44px; height: 44px; display: grid; place-items: center;
+  border: 1px solid #6b737e; border-radius: 4px; background: transparent; color: #f2f2f0; cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .regie { gap: 6px; padding: 6px 8px; }
+  .regie-label { font-size: 12px; white-space: normal; width: 92px; flex: none; line-height: 1.15; }
+  .legende { font-size: 14px; padding: 8px 8px 8px 12px; max-height: 34vh; }
+}

@@ -283,6 +283,7 @@
     ERR_MERCI_A_SOI: 'On ne s\u2019écrit pas un merci à soi-même.',
     ERR_PAS_LE_BOSCO: 'C\u2019est au Bosco de la semaine.',
     ERR_HORS_CARRE: 'Le Règlement ne se change qu\u2019au carré.',
+    ERR_FOND_TENU: 'C\u2019est la manœuvre de fond de [Prénom] : elle reste au tableau.',
     ERR_FOND_PRIS: '[Prénom] a déjà choisi cette manœuvre.',
     ERR_MOUILLAGE: 'Le bateau est au mouillage. Levez l\u2019ancre d\u2019abord.',
     ERR_PETOLE: 'Pétole : pas de quart aujourd\u2019hui.',

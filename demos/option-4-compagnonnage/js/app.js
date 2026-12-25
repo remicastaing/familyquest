@@ -100,6 +100,7 @@
     st.mode = mode || "recit";
     ui.annonces = nouvellesTransmissions(etatDuPas(n - 1), st.etat);
     ui.legendeFermee = false;
+    racine.clearTimeout(minuterie); document.getElementById("avis").classList.remove("visible");
     mettreEnScene(n);
     sauver(); rendre(true);
     if (SCENE[n] && ui.ecran !== "etabli") montrer(SCENE[n].vers);

@@ -57,13 +57,15 @@ async function sain(page, ou) {
     });
     return { texte: m ? m[0] : null, html: html ? html[0] : null, petits: petits.slice(0, 3),
              large: document.documentElement.scrollWidth - window.innerWidth,
-             ecran: ecran.scrollWidth - ecran.clientWidth };
+             ecran: ecran.scrollWidth - ecran.clientWidth,
+             regie: (() => { const r = document.getElementById("regie"); return r.hidden ? 0 : r.scrollWidth - r.clientWidth; })() };
   });
   verifier(!r.texte, ou + " : texte suspect « " + r.texte + " »");
   verifier(!r.html, ou + " : HTML suspect « " + r.html + " »");
   verifier(!r.petits.length, ou + " : cible de moins de 44 px : " + r.petits.join(" ; "));
   verifier(r.large <= 0, ou + " : la page déborde de " + r.large + " px");
   verifier(r.ecran <= 0, ou + " : l'écran déborde de " + r.ecran + " px");
+  verifier(r.regie <= 0, ou + " : la régie déborde de " + r.regie + " px");
 }
 async function onglet(page, nom) { await page.click('.onglet[data-ecran="' + nom + '"]'); }
 async function avisContient(page, texte, ou) {

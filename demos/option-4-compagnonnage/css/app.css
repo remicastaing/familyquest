@@ -226,6 +226,7 @@ details[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px
 .jour-semaine { font: 400 14px var(--texte); color: var(--encre-douce); margin-left: 6px; white-space: nowrap; }
 .jour-presence { margin-top: 4px; color: var(--encre-douce); }
 .maison-colonnes { margin-top: 16px; }
+.maison-droite { margin-top: 24px; }
 
 .bloc--charpente { margin-top: 0; }
 .charpente-cadre { margin: 0 -8px; padding: 14px 0 6px; background: var(--feuille); border: 1px solid var(--filet); border-radius: 8px; box-shadow: var(--ombre); }
@@ -284,7 +285,7 @@ details[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px
 .plaque--a_tenir { background: var(--bois-clair); }
 .plaque--tenu { background: var(--feuille); }
 .plaque--tenu .plaque-etat { color: var(--encre); }
-.plaque--en_attente { background: repeating-linear-gradient(135deg, var(--feuille) 0 9px, rgba(161, 79, 14, .22) 9px 12px); border-color: var(--orange); }
+.plaque--en_attente { background: repeating-linear-gradient(135deg, var(--feuille) 0 10px, #F0DDC6 10px 12.5px); border-color: var(--orange); border-width: 2px; }
 .plaque--releve { background: var(--feuille); border-style: dashed; }
 
 .bloc--etabli .btn--etabli { width: 100%; min-height: 56px; justify-content: flex-start; background: var(--bois-sombre); border-color: var(--bois-sombre); color: var(--feuille); text-align: left; }
@@ -642,6 +643,7 @@ details[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px
   @keyframes glisser { from { transform: translateX(24px); opacity: .4; } }
 
   .maison-colonnes { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 36px; align-items: start; margin-top: 20px; }
+  .maison-droite { margin-top: 0; }
   .maison-droite > .bloc:first-child { margin-top: 0; }
   .charpente-cadre { margin: 0; padding: 22px 16px 12px; }
   .liege { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 14px 12px; }
@@ -659,6 +661,7 @@ details[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px
   .carnet-tete { column-span: all; margin-bottom: 20px; }
   .carnet > .bloc, .carnet > .annonce, .carnet > p { break-inside: avoid; }
   .carnet > .bloc { margin-top: 0; margin-bottom: 24px; }
+  .carnet > .simule, .carnet > .annonce, .carnet > .carnet-chantier { margin-bottom: 18px; }
 
   .metiers { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 36px; align-items: start; }
   .metier-dedans { display: none; }

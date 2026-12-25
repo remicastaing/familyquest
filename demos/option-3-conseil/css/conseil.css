@@ -64,7 +64,7 @@
 .chapelet li.en-cours { color: var(--lueur); font-weight: 700; }
 .chapelet li.en-cours i { width: 24px; height: 24px; top: 2px; background: var(--flamme); border-color: var(--flamme); box-shadow: 0 0 0 6px rgba(232, 163, 61, .2); }
 .chapelet-tel { display: none; margin: 0; font-family: var(--titre); font-size: 18px; flex: 1; }
-.horloge { display: grid; grid-template-columns: auto auto; column-gap: 12px; align-items: baseline; width: 178px; flex: none; }
+.horloge { display: grid; grid-template-columns: auto auto; column-gap: 12px; align-items: baseline; width: 204px; flex: none; white-space: nowrap; }
 .horloge b { font-family: var(--titre); font-size: 24px; font-variant-numeric: tabular-nums; }
 .horloge span { font-size: 14px; color: rgba(251, 239, 213, .8); text-align: right; }
 .horloge .fil { grid-column: 1 / -1; height: 4px; background: rgba(251, 239, 213, .25); border-radius: 2px; position: relative; margin-top: 3px; }
@@ -291,6 +291,8 @@
   .pied .bt.discret { font-size: 14px; padding: 6px; }
   .ecran-conseil .bt.president { font-size: 18px; padding: 8px 14px; }
   .tient-objet p { font-size: 44px; }
+  .mercis-dits li { grid-template-columns: 30px 1fr; }
+  .mercis-dits li > :last-child:not(p) { grid-column: 2; justify-self: start; }
   .trois-verdicts { gap: 6px; }
   .verdict-bt { font-size: 17px; min-height: 100px; padding: 6px 2px; }
   .cartes-personnes, .piles, .pesee .colonnes { grid-template-columns: 1fr; }

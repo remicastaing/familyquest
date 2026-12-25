@@ -19,8 +19,14 @@ un agent qui reprend le travail repart de la première case non cochée.
 - [x] **4. Effacement et sauts** — cinq grains (geste, jour, semaine, saison,
   éteint) : brassée du jour, question de la semaine et gouttes à la Veillée,
   chantier réel et page du mois, affiche finale ; sauts mois 1, 3, 6, 12.
-- [ ] **5. Finition** — captures tablette et téléphone, `tests/parcours.js`,
-  README, seconde famille (Benali-Rousseau, mode Libre).
+- [x] **5. Finition** — mise en page téléphone (390 × 844), captures relues
+  aux deux formats, `tests/parcours.js` (Récit entier, gestes en Libre,
+  Veillée en sept temps, grains, seconde famille, reprise, réinitialisation),
+  `README.md`. Seconde famille (Benali-Rousseau) : jouable en Libre depuis
+  l'Atelier ; ses quatre scènes sont vérifiées par les tests du moteur.
+
+État des deux séries : `node --test tests/` — 60 tests passent ;
+`node tests/parcours.js` — passe à 1180 × 820 et à 390 × 844.
 
 ## Notes pour qui reprend
 
@@ -29,3 +35,5 @@ un agent qui reprend le travail repart de la première case non cochée.
   retoucher le dossier.
 - `node --test tests/` charge `tests/index.js` (Node 22 traite un dossier
   passé à `--test` comme un module) ; le test de parcours se lance à part.
+- Les décisions prises en construisant et les limites connues sont dans
+  `README.md`. `RECETTE.md` revient à la recette indépendante.

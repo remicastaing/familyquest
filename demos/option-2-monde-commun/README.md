@@ -63,7 +63,7 @@ Cueillette passe en plein écran.
    l'affiche : « La Vallée est sur le mur. »
 10. **Le Journal** (une phrase par geste, « … » pour retirer une ligne) et
     **l'Album** (une page par saison, aperçu d'impression). **L'Atelier** :
-    présences et garde alternée, invité, pause, besoins du jour, Charte,
+    présences de la semaine, invité, pause, besoins du jour, Charte,
     fêtes, réglages, frise de l'effacement, tableau de liège à étiquettes — et
     l'autre famille, les Benali-Rousseau, en mode Libre.
 
@@ -89,7 +89,7 @@ quand le sentier est éclairé : la Vallée de nuit.
   états attendus du dossier sont vérifiés un par un (`tests/engine.test.js`).
 - **La carte** (`js/carte.js`, `js/dessins.js`) : un seul SVG dessiné par le
   code à partir de l'état — saisons, tas, Feu, échafaudage qui se remplit,
-  dix-huit ouvrages et leurs variantes signées, arbres au ruban de chacun,
+  douze ouvrages et leurs variantes signées, arbres au ruban de chacun,
   cairns, fleurs, empreintes, lanternes, animaux, zones qui s'ouvrent, brume,
   nuit. Rien n'est une image.
 - **Tous les gestes** des écrans émettent un événement traité par le moteur.
@@ -168,9 +168,11 @@ Aucune correction n'a été apportée au dossier ni au document d'option.
   d'événements écrits d'avance qui amènent l'état exact du dossier. Entre deux
   ellipses, les journaux sont plausibles mais résumés ; le Journal y montre des
   semaines entières en une ligne.
-- **La seconde famille** (Benali-Rousseau : trois enfants, dont deux en garde
-  alternée) n'a pas de Récit : mode Libre seulement, depuis son premier jour.
-  Sa garde alternée se règle dans l'Atelier (présences).
+- **La seconde famille** (Benali-Rousseau : Noé, Inès, Samia et Thomas ; six
+  besoins du jour, la cabane à livres pour premier chantier) n'a pas de Récit :
+  mode Libre seulement, depuis son premier jour. Le parcours y joue un coup de
+  main et visite chaque écran ; les quatre scènes du § 9.11 du dossier sont
+  vérifiées dans les tests du moteur, pas rejouées une à une à l'écran.
 - **Un seul appareil, un seul état** : pas de comptes, pas de synchronisation.
 - **La carte très pleine** (fin d'année, téléphone) devient dense : les rubans
   de noms peuvent se chevaucher autour du Feu.

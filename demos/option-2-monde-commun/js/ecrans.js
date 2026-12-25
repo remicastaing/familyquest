@@ -1104,7 +1104,7 @@
     /* démonstrateur */
     s += '<section class="carte-papier" id="at-demo"><h2>Le démonstrateur</h2>' + A.simule("familles fictives ; un seul appareil, un seul état") + '<div class="at-rang">' +
       (S.famille === "lefevre" ? A.bouton("Voir une autre famille : les Benali-Rousseau", "famille", { data: { f: "benali_rousseau" } }) : A.bouton("Revenir aux Lefèvre", "famille", { data: { f: "lefevre" } })) +
-      '</div><p class="aide">Les Benali-Rousseau : trois enfants dont deux en garde alternée, une semaine sur deux. Mode Libre seulement, depuis leur premier jour.</p></section>';
+      '</div><p class="aide">Les Benali-Rousseau : quatre habitants, Noé, Inès, Samia et Thomas. Mode Libre seulement, depuis leur premier jour.</p></section>';
     return s + "</div></section>";
   };
   ACT.presence = function (el) {

@@ -145,6 +145,34 @@ async function conseil(page, f, format) {
   await verifier(page, ou + ', page du Grand Livre');
   await capture(page, `${f.nom}-conseil-${format}-9-livre`);
 }
+/* Les conseils des étapes d'effacement : tablette retournée (dictée du Scribe) puis cahier (photo de la page). */
+async function conseilsEffaces(page, f) {
+  for (const cas of [{ saut: 'Mois 6', mode: 'retournee' }, { saut: 'Mois 7 (cahier)', mode: 'cahier' }]) {
+    const ou = `Conseil ${cas.mode} ${f.nom}`;
+    await page.locator('.regie-aller select').selectOption({ label: cas.saut });
+    await page.evaluate(() => { const A = window.FQ3App; if (A.mode !== 'libre') A.actions.mode({ m: 'libre' }); A.envoyer({ type: 'aller_au', date: A.etat.prochainConseil }, { silencieux: true }); A.actions.ecran({ e: 'conseil' }); });
+    const avant = await page.evaluate(() => window.FQ3App.etat.grandLivre.length);
+    await clic(page, '[data-a="conseil-ouvrir"]', ou);
+    const mode = await page.evaluate(() => (window.FQ3App.etat.conseil || {}).mode);
+    if (mode !== cas.mode) faute(`${ou} : mode ${mode} au lieu de ${cas.mode}`);
+    await verifier(page, ou + ', ouverture');
+    await capture(page, `${f.nom}-conseil-${cas.mode}-1`);
+    if (cas.mode === 'retournee') {
+      await clic(page, '[data-a="avancer"]', ou);
+      const lignes = await page.locator('.dictee-verdicts li').count();
+      for (let i = 0; i < lignes; i++) await page.locator('.dictee-verdicts li').nth(i).locator('.bt').first().click();
+      await page.locator('textarea[data-f="di.decisions"]').fill('On garde le minuteur de la cuisine.');
+      await verifier(page, ou + ', dictée');
+      await capture(page, `${f.nom}-conseil-${cas.mode}-2-dictee`);
+      await clic(page, '[data-a="dictee"]', ou);
+    }
+    await clic(page, '[data-a="clore"]', ou);
+    const fin = await page.evaluate(() => ({ ouvert: !!window.FQ3App.etat.conseil, pages: window.FQ3App.etat.grandLivre.length, ecran: window.FQ3App.ecran }));
+    if (fin.ouvert || fin.pages <= avant || fin.ecran !== 'livre') faute(`${ou} : le conseil ne se clôt pas (« ${await billet(page)} »)`);
+    await verifier(page, ou + ', page du Grand Livre');
+    await capture(page, `${f.nom}-conseil-${cas.mode}-9-livre`);
+  }
+}
 async function tantQue(page, selecteur, max, apres) {
   for (let i = 0; i < max; i++) {
     const el = page.locator(selecteur).first();
@@ -228,9 +256,11 @@ async function jouerTemps(page, t, ou) {
     await sauts(page, f);
     console.log('  le mode Libre : gestes, refus, conseil ordinaire puis minimal');
     await libre(page, f);
+    console.log('  les conseils des étapes « tablette retournée » et « cahier »');
+    await conseilsEffaces(page, f);
     await contexte.close();
   }
   await navigateur.close();
   if (fautes.length) { console.log('\nÉCHEC : ' + fautes.length + ' faute(s).'); process.exit(1); }
-  console.log('\nParcours réussi : Récit complet, sauts, mode Libre et deux conseils, aux deux formats. Captures dans tests/captures/.');
+  console.log('\nParcours réussi : Récit complet, sauts, mode Libre et quatre conseils (ordinaire, minimal, tablette retournée, cahier), aux deux formats. Captures dans tests/captures/.');
 })().catch((e) => { console.error(e); process.exit(1); });

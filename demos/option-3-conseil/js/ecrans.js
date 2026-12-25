@@ -363,7 +363,7 @@
     var page = A.ui.pausePage || (p.ecouleS < 300 ? 1 : (p.phrasesDites.length < p.entre.length ? 2 : 3)), corps;
     if (page === 1) {
       corps = '<h1 class="mot-pause">Pause.</h1><p class="signal main">' + esc(s.famille.motSignal) + ' !</p>' + sablierPause(p) +
-        '<p class="coins">Chacun dans son coin : ' + p.entre.map(function (id) { return esc(prenom(id)) + ', ' + esc(A.m(id).coin); }).join(' · ') + '.</p>' +
+        '<p class="coins">Chacun dans son coin : ' + p.entre.map(function (id) { return esc(prenom(id)) + ', ' + esc(A.m(id).coin); }).join(' ; ') + '.</p>' +
         (A.mode === 'libre' ? '<p>' + bouton('Vider le sablier (simulé dans ce démonstrateur)', 'pause-passer', {}, 'petit') + '</p>' : '');
     } else if (page === 2) {
       corps = '<h2>Les trois phrases, à un adulte qui écoute sans trancher.</h2><div class="trois-phrases">' + p.entre.map(function (id) {

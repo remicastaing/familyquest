@@ -80,7 +80,7 @@
     if (y.vacances) l.push(A.pluriel(y.vacances, 'dimanche') + ' en vacances');
     if (y.sautes) l.push(A.pluriel(y.sautes, 'dimanche sauté', 'dimanches sautés'));
     if (y.horsEcran) l.push(A.pluriel(y.horsEcran, 'dimanche') + ' hors écran');
-    return '<p class="synthese">' + l.join(' · ') + '</p>';
+    return '<p class="synthese">' + l.join(' ; ') + '</p>';
   }
   function comptes(c, s) { return s.membres.map(function (x) { return c[x.id] === undefined ? '' : '<span>' + marque(x.id, 22) + c[x.id] + '</span>'; }).join(''); }
   function pageLivre(s, p) {

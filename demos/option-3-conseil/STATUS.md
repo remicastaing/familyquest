@@ -7,7 +7,7 @@ Tenu à jour au fil du travail. Si le travail est interrompu, reprendre ici.
 - [x] 1. Moteur et données — `js/engine.js`, `js/data.js`, `tests/engine.test.js`, `tests/rendu.test.js` : `node --test tests/` → 21 tests, 21 réussis
 - [x] 2. Ossature de l'interface — `index.html`, navigation, régie, Récit, Libre, réinitialisation, sauvegarde facultative
 - [x] 3. Les écrans, puis le conseil guidé — `node tests/parcours.js` joue le Récit, les sauts, puis un conseil ordinaire et un conseil minimal en Libre, aux deux formats (première passe : à finir visuellement)
-- [ ] 4. Les étapes d'effacement et les états de saut
+- [x] 4. Les étapes d'effacement et les états de saut — mois 1, 3, 6, 12, plus « Mois 7 (cahier) » ; le parcours tient un conseil en tablette retournée (dictée) et un conseil au cahier (photo simulée)
 - [ ] 5. Finition visuelle, test de parcours, README
 
 ## Journal

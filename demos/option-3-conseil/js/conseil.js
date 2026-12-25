@@ -679,7 +679,7 @@
   };
   SC.inventaire = function (s) {
     var vide = !Object.keys(s.inventaire.cartes).length;
-    return '<div class="fond-page">' + (vide ? '<p class="consigne">Les quarante-huit cartes sont encore en tas.</p>' : pilesInventaire(s, libre()) + releves(s)) + comme(3) + '</div>';
+    return '<div class="fond-page">' + (vide ? '<p class="consigne">Les quarante-huit cartes sont encore en tas.</p>' : (libre() ? pilesInventaire(s, true) + releves(s) : releves(s) + pilesInventaire(s, false))) + comme(3) + '</div>';
   };
   SC.roue = function (s) {
     var o = s.roue.ordre;

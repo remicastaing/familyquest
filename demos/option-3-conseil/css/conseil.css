@@ -214,7 +214,7 @@
 .piles .poser { position: absolute; right: 44px; top: 4px; margin: 0; }
 .cartes-inv { display: flex; flex-wrap: wrap; gap: 4px; }
 .carte-inv { font: inherit; font-size: 14px; background: var(--papier); color: var(--encre); border: 0; border-top: 4px solid var(--bois); border-radius: 2px; padding: 6px 10px; cursor: pointer; min-height: 44px; text-align: left; }
-.carte-inv:disabled { cursor: default; }
+.carte-inv:disabled { cursor: default; min-height: 30px; padding: 3px 7px; }
 .carte-inv.pris { box-shadow: 0 0 0 3px var(--flamme); }
 .carte-inv.d0 { border-top-color: #B5562B; } .carte-inv.d1 { border-top-color: #8A6420; } .carte-inv.d2 { border-top-color: #3F6C8F; } .carte-inv.d3 { border-top-color: #7A5230; }
 .carte-inv.d4 { border-top-color: #7A4E7E; } .carte-inv.d5 { border-top-color: #55606E; } .carte-inv.d6 { border-top-color: #1F2A37; } .carte-inv.d7 { border-top-color: #2F7A64; }

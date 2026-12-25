@@ -12,8 +12,8 @@ La **régie** est la barre sombre du bas : elle n'appartient pas au produit. Ell
 
 ## La visite en dix gestes
 
-1. **Suivant ▶**, pas à pas, de 1 à 6 : le Socle écrit par les adultes, puis le conseil fondateur en neuf pages (nom, objet de parole, Inventaire, Roue des rôles, engagements).
-2. Pas 7 à 13 : la première semaine. Une encoche, un refus (« Une encoche, c'est quand c'est fait. »), un dépôt à la Boîte, une Pause (« Camembert ! »).
+1. Lire les trois phrases d'accueil, puis **Suivant ▶**, pas à pas, de 1 à 6 : le Socle écrit par les adultes, puis le conseil fondateur en neuf pages (nom, objet de parole, Inventaire, Roue des rôles, engagements).
+2. Pas 7 à 13 : la première semaine. Une encoche, un refus (« Une encoche, c'est quand c'est fait. »), un dépôt à la Boîte, une Pause (« Camembert ! ») qui se feuillette en quatre pages.
 3. Pas 14 à 20 : le premier conseil, temps par temps, jusqu'à la page du Grand Livre.
 4. **Aller à… → Mois 3**, puis **Mois 6**, **Mois 7 (cahier)**, **Mois 12** : les quatre étapes d'effacement. Regarder chaque fois la Table.
 5. **Réinitialiser** : on est dimanche 3 janvier au soir, en mode **Libre**.
@@ -55,11 +55,11 @@ Un écart d'affichage, cohérent avec l'état : au pas 35, la couverture annonce
 ## Limites connues
 
 - Les semaines 2 à 26 du Récit sont inventées (prévenu par le dossier) ; les semaines 27 à 52 sont résumées par des macros du moteur, pas jouées geste à geste.
-- Grand Conseil, conseil court et conseil éclair sont jouables en Libre mais **le test de parcours ne les tient pas de bout en bout** (il tient l'ordinaire, le minimal, la tablette retournée et le cahier). Le Grand Conseil est couvert par le Récit (pas 28) et par les tests du moteur.
-- La pesée (« C'est pas juste »), l'accord et la question au Socle ont leurs écrans, vérifiés par le rendu mais peu éprouvés à la main.
+- Grand Conseil, conseil court et conseil éclair sont jouables en Libre mais **le test de parcours ne les tient pas de bout en bout** (il tient l'ordinaire, le minimal, la tablette retournée et le cahier). La recette les a tenus à la main, une fois chacun, à la tablette (voir `RECETTE.md`). Le Grand Conseil est aussi couvert par le Récit (pas 28) et par les tests du moteur.
+- La pesée (« C'est pas juste »), l'accord et la question au Socle ont leurs écrans ; la recette les a joués à la main une fois chacun, pas davantage.
 - Le sablier de parole ne tourne que si on le retourne ; le temps d'un conseil en Libre est donc reconstitué, pas mesuré.
 - L'ardoise de dessin est rudimentaire ; le dessin n'est pas conservé au-delà de la session.
-- Atkinson Hyperlegible barre ses zéros : « 10 janvier » s'affiche avec un zéro barré.
+- Atkinson Hyperlegible barre ses zéros : le chiffre zéro est donc pris à une police du système (Helvetica Neue, Roboto, Segoe UI ou Arial) ; sans aucune d'elles, « 10 janvier » retrouve son zéro barré.
 - Pas de test sur un vrai appareil tactile ; pas de lecteur d'écran essayé (rôles ARIA et focus visibles posés, non vérifiés avec une aide technique).
 
 ## Fichiers
@@ -67,3 +67,4 @@ Un écart d'affichage, cohérent avec l'état : au pas 35, la couverture annonce
 - `index.html` — la page ; `css/style.css` (le jour), `css/conseil.css` (le mode Conseil, de nuit), `css/regie.css`.
 - `js/data.js` — catalogues, famille, Récit en 35 pas, chronique ; `js/engine.js` — le moteur ; `js/icons.js` — dessins SVG ; `js/app.js` — état, régie, Récit et Libre ; `js/ecrans.js` — Table, Ma page, Boîte, Pause ; `js/registres.js` — Charte, Grand Livre, coin des adultes ; `js/conseil.js` — antichambre et conseil guidé.
 - `tests/` — `node --test tests/` (moteur et rendu) ; `node tests/parcours.js` (navigateur, captures dans `tests/captures/`).
+- `RECETTE.md` — la recette indépendante : défauts trouvés et corrigés, ce qui reste imparfait, la visite en cinq minutes.

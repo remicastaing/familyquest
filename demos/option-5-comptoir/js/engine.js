@@ -835,6 +835,9 @@
     });
     Object.keys(s.parRoutine).forEach(function (id) { b.routines[id] = clone(s.parRoutine[id]); });
     if (e.marche && e.marche.verdicts) { b.verdicts = clone(e.marche.verdicts); }
+    var mouvement = 0;
+    Object.keys(s.galets).forEach(function (id) { mouvement += s.galets[id] + s.briques[id]; });
+    b.blanche = !avecMarche && mouvement === 0;        /* semaine sans aucun geste : hors moyenne du Rattrapage */
     e.bilans.push(b);
     e.caisses[s.config].solde = b.caisse.solde;
   }
@@ -1878,7 +1881,7 @@
   function rattrapage(e, qui) {
     var derniers = [];
     for (var i = e.bilans.length - 1; i >= 0 && derniers.length < 2; i--) {
-      if (e.bilans[i].galets[qui] != null && membresDeLaSemaine(e, e.bilans[i].lundi).indexOf(qui) >= 0) { derniers.push(e.bilans[i]); }
+      if (!e.bilans[i].blanche && e.bilans[i].galets[qui] != null && membresDeLaSemaine(e, e.bilans[i].lundi).indexOf(qui) >= 0) { derniers.push(e.bilans[i]); }
     }
     if (!derniers.length) { return { galets: 0, briques: 0, lignes: 0, semaines: 0 }; }
     var g = 0, b = 0, li = 0;

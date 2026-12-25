@@ -794,7 +794,7 @@ pour emma-matin et karim-dos (1) à partir de leur retour.
 | ES-M6 | dim. 13 juin 2027, soir | 2 | 7 juin, grande, Ilyès, Jules | 46/16/0/0/17 | 334 | 96 |
 | ES-M7 | dim. 11 juil. 2027, soir | 3 | 5 juil., grande, Sophie, Emma | 30/16/0/0/20 | réserve 10 | réserve 12 |
 | ES-M10 | dim. 17 oct. 2027, soir | 4 | 11 oct., grande, Emma, Ilyès | 26/0/0/0/0 | réserve 10 | réserve 12 |
-| ES-M12 | dim. 2 janv. 2028, soir | 4 | 27 déc., grande (exception), Emma, Jules | 14/0/0/0/0 | réserve 10 | réserve 12 |
+| ES-M12 | dim. 2 janv. 2028, soir | 4 | 27 déc., grande (exception), Ilyès, Jules | 14/0/0/0/0 | réserve 10 | réserve 12 |
 
 **Routines en cours dans chaque état** (les autres sont acquises, à la date
 de 8.2).
@@ -808,6 +808,12 @@ de 8.2).
 | ES-M7 | emma-matin P2 entier, sem. 4 ; emma-soir P4, sem. 3, suite 3 ; jules-travail P4, sem. 3 ; karim-dos P3, sem. 16 |
 | ES-M10 | emma-matin P2 entier, sem. 11, suite 1, semaine en cours 4/5 brut, critère 4/4 (16 galets déjà dans la bourse) |
 | ES-M12 | emma-matin P4, sem. 2, suite 1, D06 provisoire |
+
+> Correction apportée à la construction du démonstrateur : pour la semaine
+> du 27 décembre 2027 (27ᵉ semaine à cinq), la règle A48 donne **Ilyès**
+> caissier (et non Emma) ; Ilyès étant aussi le Témoin du tour, le rôle
+> passe à Jules. Le moteur recalcule tous les autres rôles du tableau à
+> l'identique.
 
 **Contenu particulier.** ES-M5 : la Grande Caisse n'a pas encore reçu la
 semaine (178) ; Jules n'a rien déclaré. ES-M6 : Carnet avec le mot non lu

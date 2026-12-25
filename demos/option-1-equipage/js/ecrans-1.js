@@ -49,6 +49,22 @@
   H.vide = function (texte) { return '<p class="vide">' + esc(texte) + '</p>'; };
   H.titre = function (texte, note) { return '<h2 class="titre-zone">' + esc(texte) + (note ? ' <span class="titre-note">' + esc(note) + '</span>' : '') + '</h2>'; };
 
+  /* « le samedi : le plat pour tous » : la manœuvre de fond propre à un jour de la semaine */
+  function autresJours(m) {
+    var ex = m.fondExceptions || {}, s = '';
+    Object.keys(ex).sort().forEach(function (j) {
+      var mj = D.manoeuvres[ex[j]];
+      if (mj) { s += ' <span class="note">· le ' + esc(D.joursLongs[+j]) + ' : ' + esc(mj.court || H.min(mj.nom)) + '</span>'; }
+    });
+    return s;
+  }
+  /* « avant les îles Scilly », « avant le cap Horn » : l'article que le nom d'escale ne porte pas */
+  function avecArticle(nom) {
+    if (/^(îles|Hébrides|Féroé|Açores)/.test(nom)) { return 'les ' + nom; }
+    if (/^(cap |banc |Cap-Vert)/.test(nom)) { return 'le ' + nom; }
+    return nom;
+  }
+
   /* ------------------------------------------------------------------ le Pont */
   function reglette(ctx) {
     var etat = ctx.etat, v = ctx.vue, t = etat.traversee;
@@ -72,7 +88,7 @@
       if (grand) { s += '<text x="' + x(m) + '" y="37" font-size="10.5" text-anchor="middle" fill="#4a5a63" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace">' + m + '</text>'; }
     }
     s += '</svg>';
-    return '<div class="reglette"><p class="reglette-chiffre"><strong>' + FQ.nombre(v.resteAvantEscale) + ' milles</strong> avant ' + esc(v.prochaineEscale.nom) + '</p>' + s +
+    return '<div class="reglette"><p class="reglette-chiffre"><strong>' + FQ.nombre(v.resteAvantEscale) + ' milles</strong> avant ' + esc(avecArticle(v.prochaineEscale.nom)) + '</p>' + s +
       (v.valeurDuJour > etat.reglages.milleParManoeuvre ? '<p class="note">Vent arrière aujourd\u2019hui : chaque manœuvre vaut ' + v.valeurDuJour + ' milles.</p>' : '') + '</div>';
   }
   function bandeauEtat(ctx) {
@@ -237,7 +253,7 @@
     if (ef === 'faite') { motsFond[0] = 'faite, pour le bateau'; }
     s += '<button type="button" class="tache tache--' + ef + '" data-action="' + (ef === 'faite' ? 'ligne' : 'fond') + '" data-arg="' + (ef === 'faite' ? q.fond.ligne : m.id) + '">' +
       '<span class="tache-genre">Manœuvre de fond' + (q.fond.echangeAvec ? ' — échangée avec ' + esc(H.prenom(etat, q.fond.echangeAvec)) : '') + '</span>' +
-      '<span class="tache-nom">' + esc(mf ? mf.nom : '—') + '</span>' + H.etat(motsFond[0], motsFond[1], ef === 'faite' || ef === 'main_forte' ? 'coche' : null) + '</button>';
+      '<span class="tache-nom">' + esc(mf ? mf.nom : '—') + autresJours(m) + '</span>' + H.etat(motsFond[0], motsFond[1], ef === 'faite' || ef === 'main_forte' ? 'coche' : null) + '</button>';
     q.reports.forEach(function (r) {
       s += '<button type="button" class="tache tache--' + r.etat + '" data-action="' + (r.etat === 'faite' ? 'ligne' : 'report') + '" data-arg="' + (r.etat === 'faite' ? r.ligne : r.manoeuvre) + '">' +
         '<span class="tache-genre">Reportée d\u2019hier</span><span class="tache-nom">' + esc(D.manoeuvres[r.manoeuvre].nom) + '</span>' +
@@ -385,7 +401,7 @@
       var mot = lecture ? [mf ? mf.duree : '', 'gris'] : ({ a_faire: ['à faire', 'neutre'], faite: ['faite', 'vert'], prise: ['prise par ' + H.prenom(etat, q.fond.par), 'gris'],
         main_forte: ['main-forte de ' + H.prenom(etat, q.fond.par), 'vert'], reportee: ['reportée à demain', 'gris'],
         orpheline: [q.pavillon ? 'pavillon gris' : 'laissée filer', 'gris'], a_reprendre: ['à reprendre', 'rouge'], absent: ['en déplacement : libre aujourd\u2019hui', 'gris'] }[q.fond.etat]);
-      return '<li>' + V.medaillon(x, 36, { absent: !q.present }) + '<span class="fond-qui">' + esc(x.prenom) + '</span><span class="fond-quoi">' + esc(mf ? mf.nom : '—') + '</span>' +
+      return '<li>' + V.medaillon(x, 36, { absent: !q.present }) + '<span class="fond-qui">' + esc(x.prenom) + '</span><span class="fond-quoi">' + esc(mf ? mf.nom : '—') + autresJours(x) + '</span>' +
         H.etat(mot[0], mot[1], q.fond.etat === 'faite' && !lecture ? 'coche' : (q.pavillon && !lecture ? 'pavillon' : null)) + '</li>';
     }).join('') + '</ul></section>';
     /* C. orphelines */

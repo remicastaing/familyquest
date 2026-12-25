@@ -23,6 +23,10 @@ chaque écran passe sur une colonne.
 
 ## La visite en dix gestes
 
+À l'ouverture, un cartouche dit en trois phrases ce qu'est la page et quoi
+toucher ; il se referme au premier geste. `RECETTE.md` donne une visite plus
+courte, en cinq minutes.
+
 1. **Suivant ▶**, dans la régie en bas : le Récit avance d'un pas. La légende,
    juste au-dessus, dit ce qui se passe ; l'écran utile s'affiche tout seul.
    Aller jusqu'au pas 4 : le bateau a quitté Saint-Malo.
@@ -48,7 +52,7 @@ chaque écran passe sur une colonne.
 8. **Jour suivant** et **Semaine suivante**, dans la régie : le temps passe,
    le pavillon gris se recharge, le Bosco change, la carte Météo se retire.
    **◀ Défaire** annule le dernier geste.
-9. **Aller à… → Mois 3, Mois 6, Mois 12** : les étapes d'effacement. À six
+9. **Récit**, puis **Aller à… → Mois 3, Mois 6, Mois 12** : les étapes d'effacement. À six
    mois la tablette dort en semaine ; à douze mois il n'y a plus ni milles ni
    Souffle (« navigation sans instruments »), puis *Le Narval* est désarmé : il
    reste le Livre de bord, la Carte en souvenir et une page de garde.
@@ -117,7 +121,7 @@ tests/parcours.js      node tests/parcours.js
 
 ## Tests
 
-- `node --test tests/` — 27 tests du moteur : les 34 pas du Récit et leurs états
+- `node --test tests/` — 28 tests du moteur : les 34 pas du Récit et leurs états
   attendus, le tableau de contrôle de la semaine 1 (45, 25, 40, 30, 40, 45, 30),
   les critères d'acceptation 1 à 12 du dossier, les dix pouvoirs, les états de
   saut, *Le Poulpe*.
@@ -182,7 +186,7 @@ il fallait trancher :
   d'un rôle vacant par le Bosco existent dans le moteur ; l'interface n'en
   montre que le chemin le plus simple.
 - Les côtes sont stylisées à la main : reconnaissables, pas exactes.
-- Sur téléphone, la régie défile horizontalement ; c'est un outil de
-  démonstration, pas une partie du produit.
+- Sur téléphone, la régie tient sur deux lignes en mode Récit et sur trois en
+  mode Libre ; c'est un outil de démonstration, pas une partie du produit.
 - Aucune revue par des enfants ni par des parents : les textes sont ceux du
   dossier, pas encore éprouvés à voix haute.

@@ -124,7 +124,7 @@
     var id = o.id || 'carte';
     var s = '';
     s += '<svg class="carte-marine" id="' + id + '" viewBox="' + n1(ca.x) + ' ' + n1(ca.y) + ' ' + n1(ca.w) + ' ' + n1(ca.h) +
-      '" role="img" aria-label="' + esc('Carte marine : ' + def.de + ' → ' + def.a + '. ' + (o.legende || '')) + '" preserveAspectRatio="xMidYMid meet">';
+      '" style="--k:' + n1(k) + '" role="img" aria-label="' + esc('Carte marine : ' + def.de + ' → ' + def.a + '. ' + (o.legende || '')) + '" preserveAspectRatio="xMidYMid meet">';
     s += '<defs><clipPath id="' + id + '-cadre"><rect x="' + n1(ca.x) + '" y="' + n1(ca.y) + '" width="' + n1(ca.w) + '" height="' + n1(ca.h) + '"/></clipPath></defs>';
     s += '<g clip-path="url(#' + id + '-cadre)">';
     s += '<rect x="' + n1(ca.x) + '" y="' + n1(ca.y) + '" width="' + n1(ca.w) + '" height="' + n1(ca.h) + '" fill="#d7e6e6"/>';
@@ -221,7 +221,7 @@
     s += '</g>';
 
     /* escales : ancre pleine (tenue), ancre au trait (en vue), cercle (à venir) */
-    s += '<g font-family="Source Serif 4, Iowan Old Style, Palatino, Georgia, serif" font-size="' + n1(13.5 * k) + '">';
+    s += '<g class="noms-escales" font-family="Source Serif 4, Iowan Old Style, Palatino, Georgia, serif" font-size="' + n1(13.5 * k) + '">';
     def.points.forEach(function (pt, i) {
       var z = P(c, pt.lon, pt.lat), e = i > 0 ? etat.escales[i - 1] : null;
       var tenue = i === 0 || (e && e.tenueLe), enVue = e && e.atteinteLe && !e.tenueLe;
@@ -233,14 +233,21 @@
       } else {
         s += '<circle cx="' + n1(z[0]) + '" cy="' + n1(z[1]) + '" r="' + n1(4.2 * k) + '" fill="#fffdf7" stroke="#9c1a5b" stroke-width="' + n1(1.5 * k) + '"/>';
       }
+      var long = pt.nom.length >= 17 ? ' class="nom-long"' : '';        /* un nom long n'est pas grossi sur petit écran : il sortirait du cadre */
       var cote = COTE[t.numero + ':' + pt.id] || COTE[pt.id] || 'o', sousLeBateau = !o.sansBateau && pres(z[0], z[1], 20);
       if (sousLeBateau) {
-        s += '<text x="' + n1(z[0]) + '" y="' + n1(z[1] + 24 * k) + '" text-anchor="middle" fill="#16242e" stroke="#f3eee1" stroke-opacity="0.85" stroke-width="' + n1(3.4 * k) +
+        s += '<text' + long + ' x="' + n1(z[0]) + '" y="' + n1(z[1] + 24 * k) + '" text-anchor="middle" fill="#16242e" stroke="#f3eee1" stroke-opacity="0.85" stroke-width="' + n1(3.4 * k) +
           '" paint-order="stroke" stroke-linejoin="round"' + (i === vue.segment + 1 && !vue.arrivee ? ' font-weight="600"' : '') + '>' + esc(pt.nom) + '</text>';
         return;
       }
       var dx = (cote.indexOf('e') >= 0 ? 11 : -11) * k, dy = (cote.indexOf('s') >= 0 ? 17 : (cote.indexOf('n') >= 0 ? -9 : 4.5)) * k;
-      s += '<text x="' + n1(z[0] + dx) + '" y="' + n1(z[1] + dy) + '" text-anchor="' + (dx > 0 ? 'start' : 'end') +
+      if (!o.sansBateau) {      /* le bateau approche et masquerait le nom : le nom passe au-dessus des voiles, ou sous la coque */
+        var lw = pt.nom.length * 6.8 * k, x0 = dx > 0 ? z[0] + dx : z[0] + dx - lw, y1 = z[1] + dy + 3 * k;
+        if (x0 < posB.x + 27 * k && x0 + lw > posB.x - 27 * k && y1 - 13 * k < posB.y + 12 * k && y1 > posB.y - 35 * k) {
+          dy = z[1] <= posB.y ? posB.y - 39 * k - z[1] : posB.y + 27 * k - z[1];
+        }
+      }
+      s += '<text' + long + ' x="' + n1(z[0] + dx) + '" y="' + n1(z[1] + dy) + '" text-anchor="' + (dx > 0 ? 'start' : 'end') +
         '" fill="#16242e" stroke="#f3eee1" stroke-opacity="0.85" stroke-width="' + n1(3.4 * k) + '" paint-order="stroke" stroke-linejoin="round"' +
         (i === vue.segment + 1 && !vue.arrivee ? ' font-weight="600"' : '') + '>' + esc(pt.nom) + '</text>';
     });

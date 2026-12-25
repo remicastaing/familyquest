@@ -12,7 +12,7 @@
   var ui = {
     mode: 'recit', pas: 1, etat: null, acteur: null, ecran: 'pont',
     pointDuSoir: false, temps: 1, tempsDebut: 0, notes: {}, propositions: [], traverseeVue: null, adulteACote: false, voileLeve: false,
-    dialog: null, bande: null, legende: true, regie: true, pile: [], treve: null, tAvant: null, ouvreur: null
+    dialog: null, bande: null, legende: true, regie: true, pile: [], treve: null, tAvant: null, ouvreur: null, accueil: false
   };
   var minuteries = { bande: null, seconde: null };
 
@@ -85,6 +85,14 @@
     ui.etat = etat;
     if (ui.acteur && !FQ.membre(etat, ui.acteur)) { ui.acteur = null; }
     var texte = o.annonce || annoncesDe(avant, etat);
+    if (!texte) {       /* un pouvoir, une permission, un pavillon : on redit la ligne du Livre, pour que le geste se voie */
+      etat.journal.forEach(function (l) {
+        if (l.n >= avant.prochainNumero && !texte && (l.type === 'pouvoir' || l.type === 'permission' || l.type === 'pavillon' || l.type === 'reparation')) {
+          var ph = FQ.phraseLigne(etat, l); texte = ph.texte + (ph.effet ? ' (' + ph.effet + ')' : '');
+        }
+      });
+    }
+    if (!texte && ui.bande && ui.bande.genre === 'refus') { ui.bande = null; }       /* un refus ne survit pas au geste réussi qui le suit */
     sauver();
     rendre();
     if (texte) { dire(texte); }
@@ -182,6 +190,9 @@
       var nom = e[1];
       return '<li><a href="#' + e[0] + '" class="rail-lien' + (ui.ecran === e[0] ? ' est-courant' : '') + '"' + (ui.ecran === e[0] ? ' aria-current="page"' : '') + '>' + picto(e[0], 26) + '<span>' + esc(nom) + '</span></a></li>';
     }).join('') + '</ul>';
+    /* téléphone : le rail est une bande qui défile ; l'onglet courant doit rester en vue */
+    var rail = doc.getElementById('rail'), courant = rail.querySelector('.est-courant');
+    if (courant && rail.scrollWidth > rail.clientWidth + 1) { rail.scrollLeft = Math.max(0, courant.offsetLeft - (rail.clientWidth - courant.offsetWidth) / 2); }
   }
   function rendreEcran(ctx) {
     var etat = ctx.etat, zone = doc.getElementById('ecran');
@@ -193,12 +204,17 @@
     zone.innerHTML = html;
     zone.className = 'ecran ecran--' + ui.ecran;
   }
+  /* espaces insécables de la typographie française : pas de « : » ni de « ? » en début de ligne */
+  function typo(t) {
+    return String(t).replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(^|\s)— /g, '$1—\u00a0')
+      .replace(/(\d) (\d{3})(?!\d)/g, '$1\u202f$2').replace(/(\d) (h|min|ans|milles|Souffle)\b/g, '$1\u00a0$2').replace(/\bh (\d)/g, 'h\u00a0$1');
+  }
   function rendreLegende() {
     var zone = doc.getElementById('legende'), pas = D.recit[ui.pas - 1];
     if (ui.mode !== 'recit' || !ui.legende || !pas) { zone.innerHTML = ''; zone.hidden = true; return; }
     zone.hidden = false;
-    zone.innerHTML = '<div class="legende-corps"><p class="legende-titre">' + esc(pas.titre) + '</p><p class="legende-texte">' + esc(pas.legende) + '</p>' +
-      (pas.replique ? '<p class="legende-replique">' + esc(pas.replique) + '</p>' : '') + '</div>' +
+    zone.innerHTML = '<div class="legende-corps"><p class="legende-titre">' + esc(typo(pas.titre)) + '</p><p class="legende-texte">' + esc(typo(pas.legende)) + '</p>' +
+      (pas.replique ? '<p class="legende-replique">' + esc(typo(pas.replique)) + '</p>' : '') + '</div>' +
       '<button type="button" class="legende-fermer" data-action="legende_fermer" aria-label="Fermer la légende">' + picto('croix', 18) + '</button>';
   }
   function rendreRegie() {
@@ -242,10 +258,19 @@
         '<div class="dialogue-corps">' + def.corps(d, ctx) + (d.manque ? '<p class="dialogue-manque" role="alert">' + esc(d.manque) + '</p>' : '') + '</div>' +
         '<footer class="dialogue-pied">' + H.btn(def.sansValider ? 'Fermer' : 'Annuler', 'fermer') + (def.sansValider ? '' : H.btn(esc(libelle || 'Valider'), 'valider', null, { classe: 'btn--principal' })) + '</footer></div></div>';
     }
+    if (ui.accueil && !ui.dialog && !ui.treve) {
+      s += '<div class="accueil-fond" data-action="accueil_fond"><div class="accueil" role="dialog" aria-modal="true" aria-labelledby="accueil-titre" tabindex="-1" id="accueil">' +
+        '<p class="accueil-sur">Démonstrateur — famille fictive</p><h2 id="accueil-titre">L\u2019Équipage</h2>' +
+        '<p class="accueil-pari">Une famille, un voilier, une carte marine. Chez les Morel, la maison devient <em>Le Narval</em>\u00a0: chacun, parent ou enfant, y tient un rôle dont les pouvoirs ne servent qu\u2019aux autres, et chaque coup de main fait avancer le bateau de tous vers une escale que l\u2019on fête ensemble. Aucun total par marin, aucun classement.</p>' +
+        '<p class="accueil-qui">À bord\u00a0: Claire et Julien, les parents\u00a0; Hugo, 11\u00a0ans\u00a0; Sacha, 8\u00a0ans.</p>' +
+        '<ul class="accueil-gestes"><li><strong>Suivant\u00a0▶</strong>, dans la barre sombre du bas, raconte leur année pas à pas\u00a0: l\u2019écran change tout seul, la légende dit ce qui se passe.</li>' +
+        '<li><strong>Libre</strong> vous laisse jouer\u00a0: touchez un portrait, en haut à droite, pour agir à la place d\u2019un marin.</li></ul>' +
+        '<div class="accueil-pied">' + H.btn('Jouer librement', 'accueil_libre') + H.btn('Suivre le récit', 'accueil_recit', null, { classe: 'btn--principal' }) + '</div></div></div>';
+    }
     if (ui.bande) { s += '<div class="bande bande--' + ui.bande.genre + '" role="' + (ui.bande.genre === 'refus' ? 'alert' : 'status') + '">' + picto(ui.bande.genre === 'refus' ? 'croix' : 'point', 18) + '<p>' + esc(ui.bande.texte) + '</p></div>'; }
     zone.innerHTML = s;
     var app = doc.getElementById('app');
-    if (app) { if (ui.dialog || ui.treve) { app.setAttribute('inert', ''); } else { app.removeAttribute('inert'); } }
+    if (app) { if (ui.dialog || ui.treve || ui.accueil) { app.setAttribute('inert', ''); } else { app.removeAttribute('inert'); } }
   }
   function cleFocus(el) {
     if (!el || !el.getAttribute) { return null; }
@@ -330,9 +355,17 @@
     if (ui.acteur !== b) { refuser('C\u2019est au Bosco ' + quoi + ' : ' + H.prenom(etat, b) + '. Touche son portrait.'); return false; }
     return true;
   }
+  function focusRegie() {
+    var b = doc.querySelector('[data-action="regie_suiv"]') || doc.querySelector('[data-action="regie_mode"][aria-pressed="true"]');
+    if (b && b.focus) { try { b.focus({ preventScroll: true }); } catch (x) { /* rien */ } }
+  }
   function agir(action, arg, arg2, el) {
     var etat = ui.etat, m, v;
+    if (ui.accueil && (action !== 'accueil_fond' || el === racine.__cibleDirecte)) { ui.accueil = false; rendreCouches(); }       /* tout geste referme l'accueil */
     switch (action) {
+      case 'accueil_fond': break;
+      case 'accueil_recit': focusRegie(); break;
+      case 'accueil_libre': passerEnLibre(); focusRegie(); break;
       /* --- régie */
       case 'regie_mode': if (arg === 'recit') { allerAuPas(ui.pas, true); } else { passerEnLibre(); } break;
       case 'regie_prec': allerAuPas(ui.pas - 1); break;
@@ -524,6 +557,7 @@
   function surTouche(ev) {
     if (ev.key === 'Escape') {
       if (ui.dialog) { fermerDialogue(); ev.preventDefault(); } else if (ui.treve) { ui.treve = null; rendreCouches(); }
+      else if (ui.accueil) { ui.accueil = false; rendreCouches(); focusRegie(); }
       return;
     }
     if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.getAttribute && ev.target.getAttribute('role') === 'button' && ev.target.tagName !== 'BUTTON') {
@@ -572,7 +606,9 @@
       ui.ecran = NOMS_ECRANS.indexOf(ancre) >= 0 ? ancre : (memoire.ecran || 'pont');
       try { rendre(); return; } catch (x) { oublier(); }
     }
+    ui.accueil = !(memoire && memoire.pas > 1);          /* première ouverture : dire ce que c'est et quoi toucher */
     allerAuPas(memoire && memoire.pas ? memoire.pas : 1, true);
+    if (ui.accueil) { var acc = doc.getElementById('accueil'), prem = acc && acc.querySelector('.btn--principal'); if (prem) { prem.focus(); } }
     if (NOMS_ECRANS.indexOf(ancre) >= 0 && ancre !== ui.ecran && memoire) { ui.ecran = ancre; rendre(); }
   }
   racine.FQ_APP = { ui: ui, emettre: emettre, allerAuPas: allerAuPas, rendre: rendre };

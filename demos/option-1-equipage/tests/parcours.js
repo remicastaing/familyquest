@@ -52,6 +52,15 @@ async function parcourir(navigateur, format) {
   await page.reload();
   await page.waitForSelector('.regie-pas');
 
+  /* 0. l'accueil : présent à la première ouverture, refermé d'un geste */
+  etape = format + ' accueil';
+  if (!(await page.locator('.accueil').count())) { noter('pas de cartouche d\u2019accueil à l\u2019ouverture'); }
+  else {
+    await verifier(page, format + '-accueil');
+    await clic(page, '[data-action="accueil_recit"]');
+    if (await page.locator('.accueil').count()) { noter('le cartouche d\u2019accueil ne se referme pas'); }
+  }
+
   if (!vite) {
   /* 1. le Récit, du premier au dernier pas */
   const total = await page.evaluate(() => FQ_DATA.recit.length);

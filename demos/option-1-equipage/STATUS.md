@@ -11,7 +11,7 @@ travail est interrompu, reprendre à la première case non cochée.
 
 ## État
 
-Les cinq jalons sont terminés. `node --test tests/` passe (27 tests) ; `node tests/parcours.js`
+Les cinq jalons sont terminés. `node --test tests/` passe (28 tests) ; `node tests/parcours.js`
 passe aux deux formats (Récit de 1 à 34, sept écrans à six moments, une journée
 en mode Libre, carré guidé, gestes moins courants — pavillon, permission,
 escale, « à reprendre », mouillage, verdict du soir de l'étape 3, voile de
@@ -31,3 +31,10 @@ poste de l'étape 5, la trêve (qui laisse voir la régie), les dialogues hauts.
 
 Fragile ou manquant : voir « Limites connues » dans `README.md`. Second lot :
 Le Poulpe se charge depuis l'Armement, en mode Libre, et le parcours le joue.
+
+## Recette indépendante (25 décembre 2026)
+
+Faite : voir `RECETTE.md`. Dix-neuf défauts trouvés et corrigés (un état faux
+du *Poulpe* dans le moteur, huit libellés ou écrans infidèles, dix gênes de
+lisibilité ou de toucher) ; un cartouche d'accueil a été ajouté. Les deux
+séries de tests passent après corrections. Le dossier n'a pas été modifié.

@@ -59,7 +59,7 @@
   function estPresent(etat, id, date) {
     date = date || etat.date;
     var type = semaineTypeDe(etat.presence, id);
-    if (type) {
+    if (type && numeroSemaine(etat, date) >= 1) {      /* le jour de l'armement précède la semaine 1 : tout l'équipage est à bord */
       var j = jourSemaine(date);
       if (type.length === 14) {
         var parite = ((numeroSemaine(etat, date) - 1) % 2 + 2) % 2;

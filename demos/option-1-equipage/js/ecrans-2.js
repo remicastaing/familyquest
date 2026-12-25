@@ -65,6 +65,7 @@
     }
     s += '</div>';
     if (etat.mode === 'desarme') { s += '<p class="ligne-lue">Mode journal : on lit, on écrit des mercis. Plus rien ne se compte.</p>'; }
+    if (etat.livreImprime) { s += '<p class="simule">Imprimé le ' + esc(FQ.dateLongue(etat.livreImprimeLe || etat.date)) + ' ' + String(etat.livreImprimeLe || etat.date).slice(0, 4) + ' — simulé dans ce démonstrateur.</p>'; }
     else if (e === 4 || e === 5) { s += '<p class="ligne-lue">Les mercis de la semaine se saisissent le dimanche, avec leur jour.</p>'; }
     var parJour = {}, jours = [];
     etat.journal.forEach(function (l) {
@@ -104,7 +105,7 @@
         '<dt>Poste</dt><dd>' + esc(suiv.poste) + '</dd><dt>Quart</dt><dd>' + esc(suiv.quart) + '</dd><dt>Souffle</dt><dd>' + esc(suiv.souffle) + '</dd><dt>Tablette</dt><dd>' + esc(suiv.tablette) + '</dd></dl></div>';
     } else {
       var rep = FQ.lignesDu(etat, etat.date).filter(function (l) { return l.type === 'effacement' || l.type === 'mouillage'; });
-      s += rep.length ? '<ol class="fil fil--soir">' + rep.map(function (l) { return ligneHtml(ctx, l, true); }).join('') + '</ol>' : '<p class="ligne-lue">Pas de question ce dimanche : le bateau navigue.</p>';
+      s += rep.length ? '<p class="etiq">Réponse du carré</p><ol class="fil fil--soir">' + rep.map(function (l) { return ligneHtml(ctx, l, true); }).join('') + '</ol>' : '<p class="ligne-lue">Pas de question ce dimanche : le bateau navigue.</p>';
       if (rep.some(function (l) { return l.type === 'effacement'; })) {
         var cur = D.effacement[e];
         s += '<div class="cartouche"><p class="etiq">Ce qui change</p><p><strong>Étape ' + cur.etape + ' — ' + esc(cur.nom) + '.</strong></p><dl class="fiche">' +
@@ -177,7 +178,12 @@
   function temps3(ctx) {
     var etat = ctx.etat, e = etat.effacement, ouverts = etat.aVoir.filter(function (x) { return !x.decision; });
     var s = '<p class="note">Chacun parle une minute. À défaut d\u2019accord, le Bosco décide, pour une semaine.</p>';
-    if (!ouverts.length) { s += H.vide('Rien à voir.'); }
+    var tranches = etat.journal.filter(function (l) { return l.type === 'a_voir' && l.action === 'tranche' && l.date === etat.date; });
+    tranches.forEach(function (l) {
+      s += '<div class="cartouche a-voir a-voir--tranche"><p class="a-voir-texte">' + esc(l.texte) + '</p><p class="clos">' + picto('coche', 20) +
+        { maintenu: 'Maintenu', retire: 'Retiré', adopte: 'Adopté', rejete: 'Rejeté' }[l.decision] + ' au carré, ce dimanche.</p></div>';
+    });
+    if (!ouverts.length) { s += H.vide(tranches.length ? 'Plus rien à voir.' : 'Rien à voir.'); }
     ouverts.forEach(function (x) {
       s += '<div class="cartouche a-voir"><p class="a-voir-texte">' + esc(x.texte) + '</p><p class="note">Ouvert ' + esc(H.jourDe(etat, x.ouvertLe)) +
         (x.regle ? ' — touche la règle : «\u00a0' + esc((FQ.regle(etat, x.regle) || {}).texte || '') + '\u00a0»' : '') + '</p><div class="rangee">' +
@@ -339,7 +345,11 @@
     if (desarme) {
       s += '<div class="rangee rangee--routes">' + [1, 2, 3, 4, 5].map(function (n) { return H.btn(n + ' — ' + esc(D.routes[n].nom), 'traversee_vue', n, { classe: 'btn--petit', presse: n === vueN }); }).join('') + '</div>' +
         '<p class="note">Les cinq routes de l\u2019année, en souvenir.</p>';
-    } else if (etat.historique.some(function (h) { return (h.traversee || 1) === t.numero; })) { s += '<p class="note">Une croix par dimanche. Touche une croix pour relire le point de la semaine.</p>'; }
+    } else if (etat.historique.some(function (h) { return (h.traversee || 1) === t.numero; })) {
+      var croix = etat.historique.filter(function (h) { return (h.traversee || 1) === t.numero; }), der = croix[croix.length - 1];
+      s += '<p class="note">Une croix par dimanche. Touche une croix pour relire le point de la semaine. Dernière croix : ' + esc(FQ.dateCourte(der.date)) +
+        (etat.effacement >= 5 ? '' : ' — ' + FQ.nombre(der.milles) + ' milles cette semaine-là') + '.</p>';
+    }
     s += '</div><div class="carte-cote">';
     if (!desarme) {
       s += '<section class="zone">' + H.titre('Escales') + listeEscales(ctx) + '</section>';

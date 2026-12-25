@@ -714,3 +714,13 @@ test('Le moteur ne modifie jamais l\u2019état qu\u2019on lui donne', () => {
   assert.equal(FQ.peut(e, man('sacha', 'M01', 'fond')), null);
   assert.equal(FQ.peut(e, man('sacha', 'M06', 'fond')).code, 'ERR_PAS_TA_MANOEUVRE');
 });
+
+/* Recette : le jour de l'armement précède la semaine 1 ; la semaine type des absences ne s'y applique pas. */
+test('Lot 2 — Tom est à bord le jour de l’armement et s’absente à partir des 16 et 17 janvier', () => {
+  const e = FQ.creerEtat(D.familles.garnier);
+  assert.equal(FQ.estPresent(e, 'tom', '2027-01-03'), true);
+  assert.equal(FQ.estPresent(e, 'tom', '2027-01-09'), true);
+  assert.equal(FQ.estPresent(e, 'tom', '2027-01-16'), false);
+  assert.equal(FQ.estPresent(e, 'tom', '2027-01-17'), false);
+  assert.equal(FQ.estPresent(e, 'tom', '2027-01-23'), true);
+});

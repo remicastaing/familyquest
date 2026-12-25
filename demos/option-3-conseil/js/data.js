@@ -500,9 +500,11 @@
   };
   var E = D.ENGAGEMENTS_CHRONIQUE;
   function formuler(id, plus) {
-    var ev = { type: 'engagement_formuler' }, k;
+    /* `nature` (RI, CC, PS, RT, RG) évite la collision avec la clé `type` de l'événement. */
+    var ev = {}, k;
     for (k in E[id]) ev[k] = E[id][k];
     for (k in (plus || {})) ev[k] = plus[k];
+    ev.nature = E[id].type; ev.type = 'engagement_formuler';
     return ev;
   }
 

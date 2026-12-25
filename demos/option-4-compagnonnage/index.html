@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le Compagnonnage — démonstrateur FQ</title>
+<meta name="claude:search" content="Démonstrateur cliquable d'une application familiale où les tâches de la maison s'apprennent comme un métier. On y suit une famille fictive pendant un an : gestes appris par quarts, brevets attestés par un témoin, clés qui ouvrent des droits, rendez-vous hebdomadaire guidé. Un mode récit avance pas à pas et un mode libre permet d'agir à la place de chacun.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Zilla+Slab:ital,wght@0,500;0,600;0,700;1,500&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/regie.css">
+</head>
+<body>
+
+<div class="cadre" id="cadre">
+  <!-- Le produit : tout ce qui est au-dessus de la régie. -->
+  <div class="app" id="app">
+    <header class="entete">
+      <h1 class="entete-maison" id="entete-maison">Maison Garnier</h1>
+      <button type="button" class="entete-acteur" id="entete-acteur" data-a="feuille-acteur" aria-haspopup="dialog"></button>
+    </header>
+
+    <nav class="onglets" id="onglets" aria-label="Écrans"></nav>
+
+    <main class="ecran" id="ecran" tabindex="-1"></main>
+
+    <div class="avis" id="avis" role="status" aria-live="polite"></div>
+
+    <!-- L'Établi guidé : plein écran, il couvre les onglets ; la régie reste. -->
+    <section class="etabli" id="etabli" hidden aria-label="L'Établi"></section>
+
+    <!-- Les feuilles montent du bas (téléphone) ou s'ouvrent à droite (tablette). -->
+    <div class="voile" id="voile" hidden data-a="fermer-feuille"></div>
+    <section class="feuille" id="feuille" hidden role="dialog" aria-modal="true" aria-labelledby="feuille-titre"></section>
+  </div>
+
+  <!-- La régie du démonstrateur : distincte du produit, identique dans les cinq options. -->
+  <aside class="legende" id="legende" hidden aria-label="Légende du récit"></aside>
+  <div class="regie-panneau" id="regie-panneau" hidden></div>
+  <div class="regie" id="regie" role="toolbar" aria-label="Régie du démonstrateur"></div>
+  <button type="button" class="regie-pastille" id="regie-pastille" hidden data-r="deplier">Régie</button>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/dessins.js"></script>
+<script src="js/app.js"></script>
+<script src="js/ecrans.js"></script>
+<script src="js/feuilles.js"></script>
+<script src="js/etabli.js"></script>
+<script src="js/regie.js"></script>
+<script>FQ_APP.demarrer();</script>
+</body>
+</html>

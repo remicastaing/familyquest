@@ -532,6 +532,7 @@ facultatives :
 | `gestes` | par membre et par geste : `q` (jamais en baisse), et s'ils sont donnés `seuls` (nombre de « seul » déjà notés, dates inconnues), `avec`, `vu_par`, `montre_par`, `transmis_a`, `ailleurs`, `recits` (nombre de récits confirmés) |
 | `brevets` | brevets à ajouter : `membre`, `brevet`, `acquis_le`, `remis_le` (absent = à remettre), `temoin`, `phrase`, `ouvrage`, `voie` (défaut « chef_oeuvre ») |
 | `remises` | triplets `[membre, cle, date]` |
+| `remis` | quadruplets `[membre, brevet, date, montre_par]` : remise, à cette date, d'un brevet déjà acquis (employé au pas 21) |
 | `oublis` | triplets `[membre, cle, date]`, non soldés |
 | `postes` | par poste : champs à remplacer (`semaines_tenues`, `jours`, `statut`, `usage_le`, `laisse_le`, `retour_apres`, `retour_compte`…) ; un poste inconnu est créé (titulaire Tom, cédé par Élodie) avec `modele`, `jours`, `depuis`, `doublure_par` |
 | `semaine` | par poste au tableau, sept caractères du lundi au dimanche : `T` tenu, `A` en attente, `R` relève, `?` à tenir, `-` non dû. Doit concorder avec `occurrenceDue` |

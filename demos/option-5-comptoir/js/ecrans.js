@@ -559,6 +559,7 @@
     var neg = [];
     if (r.detail.rappels) { neg.push(pluriel(r.detail.rappels, 'rappel')); }
     if (r.detail.joursDebites) { neg.push(pluriel(r.detail.joursDebites, 'retrait') + ' de Minutes'); }
+    if (!r.positives && !neg.length) { return 'Rien d\u2019inscrit cette semaine.'; }
     var s = pluriel(r.positives, 'inscription positive', 'inscriptions positives') + ' pour ' + (neg.length ? neg.join(' et ') : 'aucun rappel');
     if (r.valeur != null) { s += ' : ' + C.nombre(r.valeur) + ' pour 1'; }
     if (avecNiveau) { s += ' — ' + ({ tenue: 'cible tenue', sous: 'sous la cible de 8 pour 1', alerte: 'moins de 5 pour 1', aucune: 'aucune inscription négative' })[r.niveau]; }

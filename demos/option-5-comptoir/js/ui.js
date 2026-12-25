@@ -62,7 +62,7 @@
   function tampon(texte, classe) { return '<span class="tampon' + (classe ? ' tampon--' + classe : '') + '">' + h(String(texte).toUpperCase()) + '</span>'; }
   function zero() { return '<span class="zero" aria-label="zéro"></span>'; }
   function chiffre(n) { return n === 0 ? zero() : '<span class="chiffre">' + h(n) + '</span>'; }
-  function pct(t) { return h(C.pourcent(t).replace(/\s*%/, '')) + '</span><span class="pct">\u00a0%'; }
+  function pct(t) { return '<span class="pct"><span class="chiffre">' + h(C.pourcent(t).replace(/\s*%/, '')) + '</span>\u00a0%</span>'; }
   function vide(texte) { return '<p class="vide">' + h(texte) + '</p>'; }
   function cachetDe(id, o) { return I.cachet(M(id), o); }
   /* un bouton-cachet : la signature, le vote, le choix d'une personne */
@@ -274,7 +274,7 @@
       s += '<p class="legende__texte">Claire, Julien, Hugo et Sacha, après quatre semaines : une seule Caisse, Julien présent cinq jours sur sept. Touche un cachet d\u2019adulte, puis le Journal : le Miroir.</p>';
     } else {
       s += '<p class="legende__titre"><span class="legende__pas">Mode Libre</span> ' + (A.libreDepuis ? 'à partir du pas ' + A.libreDepuis + ' — ' + h(D.recit.pas[A.libreDepuis - 1].titre) : '') + '</p>';
-      s += '<p class="legende__texte">Touche un cachet, puis ce que tu veux : le comptoir accepte ou refuse, avec ses mots. « Jour suivant » fait passer la validation de 21 h. « Récit » reprend l\u2019histoire.</p>';
+      s += '<p class="legende__texte">Touche un cachet, puis ce que tu veux : le comptoir accepte ou refuse, avec ses mots.<span class="legende__plus"> « Jour suivant » fait passer la validation de 21 h. « Récit » reprend l\u2019histoire.</span></p>';
     }
     s += '<button type="button" class="legende__fermer" data-a="legende-fermer" aria-label="Fermer la légende">' + I.picto('croix', 20) + '</button></aside>';
     return s;

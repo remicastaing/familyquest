@@ -845,8 +845,8 @@
         { type: 'LIGNES_CHOISIES', semaine: '2027-01-11',
           titulaires: { L01: 'ilyes', L05: 'ilyes', L16: ['ilyes', 'karim'], L12: 'karim', L14: 'sophie', L08: 'sophie', L09: 'sophie', L04: 'sophie' } },
         { type: 'LIGNES_CHOISIES', semaine: '2027-01-18',
-          titulaires: { L06: 'emma', L11: 'emma', L10: 'jules', L04: 'jules' } },
-        CLOS] },
+          titulaires: { L06: 'emma', L11: 'emma', L10: 'jules', L04: 'jules' } }],
+      apres: [CLOS] },
 
     /* Le mois 1 */
     { n: 21, titre: 'Dimanche 17 janvier — semaine à trois', vue: { ecran: 'marche', qui: 'ilyes' },

@@ -369,7 +369,105 @@ async function main() {
   await sain(page, 'Libre, lundi 18 janvier');
   await capture(page, 'tablette-libre-semaine-suivante');
 
+  /* les gestes rares : Trêve, levée, à voir dimanche, sablier, correction */
+  console.log('Mode Libre — Trêve, levées, à voir dimanche, sablier, correction');
+  await allerAuPas(page, 6);
+  await clic(page, '[data-a="mode"][data-mode="libre"]');
+  await ecran(page, 'ardoise');
+  const etat = (f) => page.evaluate(f);
+  await cachet(page, 'ilyes');
+  await clic(page, '[data-colonne="ilyes"] .sablier-pastille');
+  for (let i = 0; i < 4; i++) { await clic(page, '[data-a="sablier-plus"][data-n="15"]'); }
+  await clic(page, '[data-a="sablier-arreter"]');
+  verifie((await texte(page, '.dialogue')).includes("60 minutes. 10 de trop : demain, il t'en reste 40."), 'sablier d\u2019Ilyès : 60 minutes sur 50, « 10 de trop : demain, il t\u2019en reste 40 » ; lu : ' + (await texte(page, '.sablier-zone')));
+  await page.keyboard.press('Escape');
+  await cachet(page, 'sophie');
+  await clic(page, '[data-a="ouvrir"][data-d="treve"]');
+  await clic(page, '[data-a="treve-qui"][data-id="emma"]'); await clic(page, '[data-a="treve-qui"][data-id="ilyes"]');
+  await clic(page, '[data-a="treve-dire"]');
+  verifie(/simulé/i.test(await texte(page, '.dialogue')), 'Trêve : les dix minutes sont étiquetées « simulé »');
+  await clic(page, '[data-a="treve-passe"]');
+  await clic(page, '[data-a="treve-par"][data-id="emma"]'); await clic(page, '[data-a="treve-clore"]');
+  const treve = await etat(() => CU.A.etat.treves[0]);
+  verifie(treve && treve.reparation && treve.reparation.par === 'emma', 'Trêve : dite, puis close par une réparation choisie par Emma');
+  verifie((await etat(() => JSON.stringify(CU.A.etat.bourses))) === (await etat(() => JSON.stringify(CU.RECIT[6].montre.bourses))), 'Trêve : ni gain ni perte, les bourses ne bougent pas');
+  for (let i = 1; i <= 3; i++) {
+    await ecran(page, 'ardoise');
+    await clic(page, '[data-a="ouvrir"][data-d="levee"]');
+    await clic(page, '[data-a="levee-regle"]'); await clic(page, '[data-a="levee-pour"][data-id="emma"]');
+    if (i === 3) { verifie(/hors quota/i.test(await texte(page, '.dialogue')), 'levée : la troisième du mois s\u2019annonce « hors quota »'); }
+    await clic(page, '[data-a="levee-declarer"]');
+  }
+  const levees = await etat(() => CU.A.etat.levees.map((l) => l.horsQuota));
+  verifie(levees.length === 3 && levees[2] === true && !levees[0] && !levees[1], 'levées : deux dans le quota, la troisième hors quota');
+  verifie(/hors quota/i.test(await texte(page, '#ecran')), 'levées : le Journal l\u2019écrit « hors quota »');
+  await capture(page, 'tablette-libre-levees');
+  await ecran(page, 'ardoise');
+  await cachet(page, 'jules');
+  await clic(page, '[data-a="ouvrir"][data-d="avoir"]');
+  await page.fill('.dialogue textarea, .dialogue input[type="text"]', 'Le lave-vaisselle vaut plus que deux briques.');
+  await clic(page, '[data-a="avoir-noter"]');
+  verifie((await etat(() => CU.A.etat.aVoirDimanche.length)) === 2, 'à voir dimanche : la proposition de Jules est notée');
+  verifie((await compte(page, '[data-a="ouvrir"][data-d="levee"]')) === 0, 'un enfant n\u2019a pas le bouton « Levée »');
+  await ecran(page, 'journal');
+  await clic(page, '.onglet[data-id="registre"]');
+  const nAvant = await etat(() => CU.A.etat.journal.length);
+  await clic(page, '[data-a="ouvrir"][data-d="correction"]');
+  await clic(page, '[data-a="signer-cachet"][data-id="sophie"]'); await clic(page, '[data-a="signer-cachet"][data-id="karim"]');
+  await clic(page, '[data-a="signer-inscrire"]');
+  if (await compte(page, '.dialogue')) {
+    /* la correction exige la signature de la personne concernée : on lit le refus, puis on signe comme il faut */
+    const refus = await texte(page, '#avis');
+    verifie(/deux signatures, dont celle d/.test(refus), 'correction : le refus dit qui doit signer — lu « ' + refus + ' »');
+    const quiDoit = await etat(() => { const l = CU.A.etat.journal.filter((x) => x.n === +CU.A.dialogue.n)[0]; return l && l.qui; });
+    await clic(page, '[data-a="signer-cachet"][data-id="karim"]'); await clic(page, '[data-a="signer-cachet"][data-id="' + quiDoit + '"]');
+    await clic(page, '[data-a="signer-inscrire"]');
+  }
+  verifie((await etat(() => CU.A.etat.journal.length)) === nAvant + 1 && (await etat(() => CU.A.etat.journal.some((l) => l.corrige))), 'correction : une ligne de plus au registre, rien n\u2019est effacé');
+  await sain(page, 'Journal après correction');
+
+  /* la fermeture, en mode Libre, depuis octobre */
+  console.log('Mode Libre — fermeture du comptoir depuis le pas 32');
+  await allerAuPas(page, 32);
+  await clic(page, '[data-a="mode"][data-mode="libre"]');
+  await clic(page, '[data-a="jour-suivant"]');
+  verifie((await texte(page, '#avis')).includes('Le Marché est ouvert'), 'Libre : « Jour suivant » est refusé tant que le Marché est ouvert');
+  await ecran(page, 'marche');
+  await cachet(page, await etat(() => CU.A.etat.semaine.caissier));
+  for (let i = 0; i < 7 && (await compte(page, '[data-a="marche-etape"]')); i++) {
+    if (await compte(page, '[data-a="paliers"]')) { await clic(page, '[data-a="paliers"]'); }
+    await clic(page, '[data-a="marche-etape"]');
+  }
+  await clic(page, '[data-a="marche-clore"]');
+  for (let i = 0; i < 12 && (await etat(() => CU.A.etat.horloge.date)) < '2027-12-27'; i++) { await clic(page, '[data-a="semaine-suivante"]'); }
+  for (let i = 0; i < 8 && (await etat(() => CU.A.etat.horloge.date)) < '2028-01-02'; i++) { await clic(page, '[data-a="jour-suivant"]'); }
+  verifie((await etat(() => CU.A.etat.horloge.date)) === '2028-01-02', 'Libre : on arrive au dimanche 2 janvier 2028');
+  await ecran(page, 'marche');
+  await cachet(page, await etat(() => CU.A.etat.semaine.caissier));
+  await clic(page, '[data-a="marche-ouvrir"]');
+  for (let i = 0; i < 5; i++) {
+    if (await compte(page, '[data-a="paliers"]')) { await clic(page, '[data-a="paliers"]'); }
+    await clic(page, '[data-a="marche-etape"]');
+  }
+  await clic(page, '[data-a="fermer-comptoir"]');
+  verifie(/une routine attend sa suite/.test(await texte(page, '#avis')), 'fermeture : refusée tant qu\u2019une routine non acquise n\u2019a pas de suite');
+  while (await compte(page, '[data-a="prolonger"]')) { await clic(page, '[data-a="prolonger"]'); }
+  await clic(page, '[data-a="fermer-comptoir"]');
+  await clic(page, '[data-a="confirmer-oui"]');
+  verifie(await etat(() => CU.A.etat.comptoir.ferme), 'fermeture : le comptoir est fermé');
+  await ecran(page, 'ardoise');
+  verifie((await texte(page, '.entete')).includes('Ce qui reste') && (await compte(page, '.regles-maison li')) === 5, 'fermeture : l\u2019Ardoise devient « Ce qui reste »');
+  await clic(page, '[data-a="ouvrir"][data-d="cloture"]');
+  verifie(/Comptoir ouvert le 3 janvier 2027, fermé le 2 janvier 2028/.test(await texte(page, '.dialogue')), 'fermeture : le relevé de clôture se lit');
+  await sain(page, 'relevé de clôture');
+  await capture(page, 'tablette-libre-cloture');
+  await page.keyboard.press('Escape');
+
   /* mémoire locale : l'état survit au rechargement ; Réinitialiser efface */
+  await allerAuPas(page, 13);
+  await clic(page, '[data-a="mode"][data-mode="libre"]');
+  for (let i = 0; i < 2; i++) { await clic(page, '[data-a="jour-suivant"]'); }
+  await clic(page, '[data-a="semaine-suivante"]');
   console.log('Mémoire locale et réinitialisation');
   await page.reload(); await page.waitForSelector('.regie');
   verifie((await texte(page, '.bandeau')).includes('lundi 18 janvier 2027'), 'après rechargement, on retrouve le lundi 18 janvier (mémoire locale)');
@@ -411,9 +509,9 @@ async function main() {
   await capture(page, 'tablette-morel-ardoise');
   await ecran(page, 'journal');
   await clic(page, '.onglet[data-id=\"levees\"]');
-  const levees = await texte(page, '#ecran');
+  const leveesMorel = await texte(page, '#ecran');
   verifie((await page.$$eval('.levee', (els) => els.filter((x) => /Julien/.test(x.innerText)).length)) === 3, 'Morel : trois levées de Julien au Journal');
-  verifie(/hors quota/i.test(levees), 'Morel : une levée « hors quota »');
+  verifie(/hors quota/i.test(leveesMorel), 'Morel : une levée « hors quota »');
   await cachet(page, 'claire');
   await clic(page, '.onglet[data-id=\"miroir\"]');
   const miroir = await page.$$eval('.miroir__colonne', (els) => els.map((x) => x.innerText.replace(/\s+/g, ' ')));

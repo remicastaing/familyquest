@@ -37,6 +37,7 @@ svg { display: inline-block; vertical-align: middle; flex: none; }
 .chiffre { font-family: var(--mono); font-weight: 500; font-variant-numeric: tabular-nums; }
 .compteur { font-family: var(--mono); font-weight: 500; font-variant-numeric: tabular-nums; font-size: 28px; line-height: 1; }
 .compteur--galet { color: var(--galet); } .compteur--brique { color: var(--brique); } .compteur--sable { color: var(--sable-texte); }
+.pct { white-space: nowrap; }
 .zero { display: inline-block; width: 13px; height: 13px; border: 1.5px solid var(--encre-douce); border-radius: 50%; vertical-align: -1px; }
 .sans { color: var(--encre-douce); }
 .simule { font-size: 13.5px; font-variant-caps: all-small-caps; letter-spacing: .05em; color: var(--encre-douce); }
@@ -48,7 +49,7 @@ svg { display: inline-block; vertical-align: middle; flex: none; }
 .pastille { display: inline-flex; align-items: center; padding: 1px 8px; border: 1px solid var(--filet-fort); border-radius: 3px; font-size: 12.5px; line-height: 1.5; white-space: nowrap; background: var(--carte); }
 .pastille--brique { border-color: var(--brique); color: var(--brique); }
 .pastille--rappel { border-color: var(--encre); }
-.pastille--pct { font-family: var(--mono); font-weight: 500; margin: 0 4px 4px 0; }
+.pastille--pct { margin: 0 4px 4px 0; }
 .pastille--tenu { border-color: var(--vert); color: var(--vert); }
 .vide { font: italic 500 18px/1.4 var(--titre); color: var(--encre-douce); padding: 10px 0; }
 .dit { font: italic 500 19px/1.35 var(--titre); color: var(--encre); }
@@ -496,6 +497,7 @@ svg { display: inline-block; vertical-align: middle; flex: none; }
   .legende__texte { font-size: 13.5px; line-height: 1.35; }
   .legende__replique { font-size: 14.5px; }
   .legende__fermer { right: 2px; top: 0; }
+  .legende__plus { display: none; }
   .legende-rappel { bottom: 6px; left: 8px; }
   .ecran { padding: 12px 12px 20px; }
   .pied { margin-left: 0; padding: 10px 12px; font-size: 13.5px; }

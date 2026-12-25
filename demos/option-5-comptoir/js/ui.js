@@ -32,7 +32,9 @@
   /* Petits outils de texte                                           */
   /* ---------------------------------------------------------------- */
   function h(s) {
-    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    /* les guillemets et la ponctuation haute ne se détachent pas de leur mot en fin de ligne */
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+      .replace(/« /g, '«\u00a0').replace(/ ([»:;?!])/g, '\u00a0$1');
   }
   function M(id) { return C.membre(A.etat, id); }
   function prenom(id) { var m = M(id); return m ? m.prenom : ''; }
@@ -269,6 +271,10 @@
     if (A.mode === 'recit') {
       s += '<p class="legende__titre"><span class="legende__pas">Pas ' + A.pas + ' sur ' + D.recit.pas.length + '</span> ' + h(p.titre) + '</p>';
       s += '<p class="legende__texte">' + h(p.legende) + (p.replique ? ' <span class="legende__replique">' + h(p.replique) + '</span>' : '') + '</p>';
+      if (A.pas === 1) {
+        s += '<p class="legende__accueil">Les Petit-Diallo sont une famille fictive : Sophie, Karim, Emma (8 ans), Ilyès (10 ans) et Jules (12 ans). ' +
+          '<strong>Suivant\u00a0▶</strong> raconte leur année au comptoir, pas à pas ; <strong>Libre</strong> laisse toucher à tout.</p>';
+      }
     } else if (A.famille === 'morel') {
       s += '<p class="legende__titre"><span class="legende__pas">Mode Libre</span> Chez les Morel, dimanche 31 janvier 2027</p>';
       s += '<p class="legende__texte">Claire, Julien, Hugo et Sacha, après quatre semaines : une seule Caisse, Julien présent cinq jours sur sept. Touche un cachet d\u2019adulte, puis le Journal : le Miroir.</p>';
@@ -298,7 +304,7 @@
     if (!recit) {
       s += '<button type="button" data-a="jour-suivant">Jour suivant</button><button type="button" data-a="semaine-suivante">Semaine suivante</button>';
     }
-    s += '<button type="button" data-a="reinitialiser" class="' + (A.confirmeReinit ? 'regie__confirme' : '') + '">' + (A.confirmeReinit ? 'Tout effacer ? Oui' : 'Réinitialiser') + '</button>';
+    s += '<button type="button" data-a="reinitialiser" class="' + (A.confirmeReinit ? 'regie__confirme' : '') + '">' + (A.confirmeReinit ? 'Tout effacer\u00a0? Oui' : '<span class="regie__long">Réinitialiser</span><span class="regie__court" aria-hidden="true">Réinit.</span>') + '</button>';
     s += '<button type="button" class="regie__plier" data-a="regie-plier" aria-expanded="true" aria-label="Replier la régie"><span aria-hidden="true">▾</span></button>';
     s += '</div>';
     if (A.menuAller) {

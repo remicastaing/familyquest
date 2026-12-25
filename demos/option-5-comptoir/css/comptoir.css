@@ -461,13 +461,14 @@ svg { display: inline-block; vertical-align: middle; flex: none; }
 .photo svg { width: 100%; height: auto; }
 
 /* ---------- la légende du Récit ---------- */
-.legende-zone { position: fixed; left: 0; right: 0; bottom: 56px; z-index: 70; }
-.regie-pliee .legende-zone { bottom: 0; }
+.legende-zone { position: fixed; left: 0; right: 0; bottom: var(--regie-h, 56px); z-index: 70; }
 .legende { position: relative; background: var(--carte); border-top: 2px solid var(--encre); padding: 9px 64px 10px 22px; }
 .legende__titre { font: 600 18px/1.3 var(--titre); }
 .legende__pas { font: 500 13px var(--mono); color: var(--encre-douce); margin-right: 10px; }
 .legende__texte { font-size: 15.5px; line-height: 1.4; max-width: 112ch; }
 .legende__replique { font: italic 500 17px var(--titre); }
+.legende__accueil { margin-top: 5px; padding-top: 5px; border-top: 1px dotted var(--filet-fort); font-size: 14.5px; line-height: 1.35; color: var(--encre-douce); max-width: 112ch; }
+.legende__accueil strong { color: var(--encre); white-space: nowrap; }
 .legende__fermer { position: absolute; top: 4px; right: 10px; width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; }
 .legende-rappel { position: absolute; left: 12px; bottom: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--encre); border-radius: 3px; background: var(--carte); font: 600 14px var(--texte); }
 .regie-pliee .legende-rappel { bottom: 12px; }
@@ -486,16 +487,18 @@ svg { display: inline-block; vertical-align: middle; flex: none; }
   .qui--ouverte .qui__liste { display: flex; flex-wrap: wrap; position: fixed; left: 0; right: 0; top: var(--bandeau); padding: 10px; gap: 6px; background: var(--ardoise); border-top: 1px solid rgba(244, 239, 227, .4); border-bottom: 2px solid var(--encre); }
   .qui__titre { flex-basis: 100%; }
   .corps { display: block; background: none; min-height: 0; }
-  .rail { position: fixed; top: auto; left: 0; right: 0; bottom: 56px; z-index: 65; flex-direction: row; overflow-x: auto; min-height: 0; padding: 0; background: var(--carte); border-right: 0; border-top: 1px solid var(--encre); }
-  .regie-pliee .rail { bottom: 0; }
-  .rail__lien { flex: 0 0 auto; min-width: 74px; min-height: 54px; padding: 5px 6px; font-size: 11.5px; border-left: 0; border-top: 3px solid transparent; }
+  .rail { position: fixed; top: auto; left: 0; right: 0; bottom: var(--regie-h, 100px); z-index: 65; flex-direction: row; overflow-x: auto; min-height: 0; padding: 0; background: var(--carte); border-right: 0; border-top: 1px solid var(--encre); }
+  .rail__lien { flex: 1 1 0; min-width: 50px; min-height: 54px; padding: 5px 2px; font-size: 11px; border-left: 0; border-top: 3px solid transparent; }
   .rail__lien[aria-current="page"] { border-top-color: var(--encre); }
-  .legende-zone { bottom: 111px; }
-  .regie-pliee .legende-zone { bottom: 55px; }
+  .legende-zone { bottom: calc(var(--regie-h, 100px) + 55px); }
   .legende { padding: 7px 50px 8px 12px; }
   .legende__titre { font-size: 15.5px; }
   .legende__texte { font-size: 13.5px; line-height: 1.35; }
   .legende__replique { font-size: 14.5px; }
+  .legende__accueil { font-size: 13px; }
+  .mode-libre .legende { padding-top: 5px; padding-bottom: 6px; }
+  .mode-libre .legende__titre { font-size: 14px; }
+  .mode-libre .legende__texte { font-size: 13px; }
   .legende__fermer { right: 2px; top: 0; }
   .legende__plus { display: none; }
   .legende-rappel { bottom: 6px; left: 8px; }

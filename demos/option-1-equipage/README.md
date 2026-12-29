@@ -19,7 +19,8 @@ relais sans elle.
 
 Format de référence : tablette en paysage (1180 × 820). La page reste utilisable
 sur un téléphone en portrait (390 × 844) : le rail devient une bande d'onglets,
-chaque écran passe sur une colonne.
+chaque écran passe sur une colonne, la carte prend toute la largeur et la
+légende du Récit se replie sur une ligne (d'un bouton, ou au premier défilement).
 
 ## La visite en dix gestes
 
@@ -186,7 +187,151 @@ il fallait trancher :
   d'un rôle vacant par le Bosco existent dans le moteur ; l'interface n'en
   montre que le chemin le plus simple.
 - Les côtes sont stylisées à la main : reconnaissables, pas exactes.
-- Sur téléphone, la régie tient sur deux lignes en mode Récit et sur trois en
-  mode Libre ; c'est un outil de démonstration, pas une partie du produit.
+- Sur téléphone, la régie tient sur deux lignes (104 px) dans les deux modes ;
+  c'est un outil de démonstration, pas une partie du produit.
 - Aucune revue par des enfants ni par des parents : les textes sont ceux du
   dossier, pas encore éprouvés à voix haute.
+
+## Passe design (skill ui-ux-pro-max)
+
+Passe faite le 29 décembre 2026 avec le skill « UI/UX Pro Max »
+(`.claude/skills/ui-ux-pro-max/`), sur captures avant et après aux deux formats
+(`tests/captures/design-avant-…` et `design-apres-…`, hors git). Ni les règles,
+ni les chiffres, ni le moteur, ni les textes du récit n'ont changé ; la
+direction visuelle du dossier (section 6) est gardée et resserrée. Aucun test
+n'a eu à être adapté.
+
+### Requêtes lancées, et ce qu'elles ont rendu
+
+| Requête | Ce qui en sort d'utile |
+|---|---|
+| `"nautical chart logbook editorial family app" --design-system` | Claymorphism, rose `#EC4899`, Varela Round et Nunito : l'esthétique « application pour petits ». **Écarté en bloc.** Seule sa liste de contrôle sert (contraste 4,5, focus visible, survol en 150 à 300 ms, mouvement réduit). |
+| `"editorial print serif restrained" --design-system` | Minimalisme suisse, Libre Bodoni et Public Sans : écartés. Effets retenus : survol sobre, ombres nettes, hiérarchie par la typographie. |
+| `"editorial print paper cartographic" --domain style` | « E-Ink / Paper » : papier mat, encre, pas de dégradé, transitions franches. Il confirme la direction du dossier ; son grain de papier est écarté (le dossier dit : aucune texture hors de la mer). |
+| `"editorial serif monospace logbook" --domain typography` | « Minimalist Monochrome Editorial » : Source Serif 4 pour le texte, une chasse fixe en capitales espacées pour étiquettes et dates, aucune linéale. C'est l'appariement du dossier : gardé. Playfair Display en titre : écarté. |
+| `"paper ink cream maritime" --domain color` | Palettes « carnet » crème et ambre, ou brun et violet : moins justes que celle du dossier (mer, terre, magenta des cartes marines). Écartées. |
+| `"focus not obscured sticky" --domain ux` | `scroll-padding` sous les barres fixes : appliqué à l'écran, qui passe sous la légende. |
+| `"fixed bar content hidden mobile" --domain ux` | Ne pas empiler les barres fixes sans compter leur hauteur : régie et légende revues au téléphone. |
+| `"press feedback hover state" --domain ux` | Un état d'appui partout, le survol ne porte aucune action : ajoutés. |
+| `"touch target spacing" --domain ux` | 44 px, 8 px entre cibles : mesuré sur 8 pas × 7 écrans × 2 formats. |
+| `"badge chip label wraps" --domain ux` | Une étiquette d'état tient sur une ligne : corrigé dans Mon poste. |
+| `"orphan heading line balance" --domain ux` | `text-wrap` équilibré pour les titres, sans insécables forcées : appliqué. |
+| `"duration easing reduced motion" --domain ux` | Des durées partagées, une courbe de décélération à l'arrivée : deux jetons, une courbe. |
+| `"map not color alone label" --domain ux` | Une marque de carte ne tient pas à la couleur seule : déjà vrai (ancre pleine, ancre au trait, cercle, croix) ; vérifié. |
+| `"disabled state clarity"`, `"content priority mobile fold secondary"`, `"tabular figures numbers"` (`ux`), `"serif optical size variable"` (`google-fonts`) | Rien d'applicable (hors sujet après une relance) : les règles correspondantes ont été prises dans `references/quick-reference.md` (§ 5 `content-priority`, § 6 `number-tabular`, § 8 `disabled-states`). |
+
+### Retenu du skill, et où
+
+- **Accessibilité et toucher (priorités 1 et 2).** Contrastes recalculés (tableau
+  plus bas) ; focus visible aussi sur les pages de nuit ; `scroll-padding` pour
+  que le focus ne passe pas sous la légende ; toutes les cibles à 44 px aux deux
+  formats (croix du dimanche, cases de présence) ; un état d'appui sur tout ce
+  qui se touche, sans déplacer ce qui l'entoure ; `touch-action: manipulation`.
+- **Mise en page (priorité 5).** Au téléphone : régie sur deux lignes dans les
+  deux modes, sans libellé coupé ; légende repliable ; carte à pleine largeur ;
+  contenu d'abord (`content-priority`). Vérifié à 360, 375 et 390 px : aucun
+  défilement horizontal.
+- **Typographie et couleur (priorité 6).** Une échelle : de 31 tailles
+  distinctes à 19 (10 pour les prénoms au téléphone, puis 11 · 12 · 13 · 15 ·
+  16 · 17 · 19 · 22 · 24 · 26 · 30 · 34 · 36 · 40 · 44, et les trois tailles
+  de la trêve) ; plus de couleur écrite en
+  dur dans les composants (`--magenta-fonce`, `--papier-nuit`, `--filet-fort`) ;
+  titres équilibrés, chiffres tabulaires gardés.
+- **Mouvement (priorité 7).** Deux durées (`--vite` 110 ms pour un appui,
+  `--pose` 200 ms pour ce qui se pose à l'écran) et une courbe ; les fenêtres
+  et la bande d'annonce se posent en fondu de 8 px ; rien ne rebondit ; tout
+  est instantané avec `prefers-reduced-motion`.
+- **Styles.** « E-Ink / Paper » et l'appariement serif + chasse fixe, parce
+  qu'ils prolongent le dossier.
+
+### Écarté, et pourquoi
+
+- Claymorphism, palette rose et bleue, Varela Round, Nunito, Baloo : c'est
+  l'esthétique que le projet a écartée ; un adulte doit pouvoir toucher
+  « pavillon gris » sans se sentir déguisé.
+- Playfair Display, Libre Bodoni, Public Sans : une troisième famille
+  n'apporte rien ; Source Serif 4 et IBM Plex Mono restent seules (`index.html`
+  inchangé).
+- Grain de papier, parallaxe, apparition au défilement, changement d'échelle à
+  l'appui (0,95) sur les boutons : contraires à « rien ne rebondit, rien ne
+  clignote ». L'appui se lit par la couleur et une ombre rentrante.
+- Barre d'onglets en bas limitée à cinq entrées : la place est prise par la
+  régie du contrat ; la bande d'onglets reste en haut, défilante, à sept
+  entrées.
+- Mode sombre : hors sujet (les pages de nuit sont des moments du récit).
+- `--persist` : aucun dossier `design-system/` n'a été créé.
+
+### Changements, écran par écran
+
+- **Partout.** Échelle typographique ; états de survol, d'appui et de focus sur
+  boutons, portraits, onglets, cartes, lignes du Livre, frise du carré ; bord
+  des objets inertes (manœuvre prise, pouvoir hors de portée, carte Météo
+  jouée) porté de 1,6 à 3,1 de contraste ; de l'air au-dessus d'un titre de
+  bloc qui suit un texte.
+- **Carte marine** (Pont, Carré, Carte). Trait de côte soigné sans redessiner :
+  une ligne de sonde au bord du haut-fond, une estompe le long de la côte, à
+  l'intérieur des terres, un trait un peu plus ferme ; sondes à plein contraste ;
+  « ÉCOSSE » ne passe plus sous l'île de Skye ; deux escales voisines
+  (Reykjavik et les îles Vestmann) ne s'écrivent plus l'une sur l'autre ; halo
+  des dates de croix couleur papier. Sous 520 px de large (téléphone, carte du
+  carré), noms d'escale, terres, mers et sondes sont grossis (escales : de 10 à
+  12 px à l'écran), sauf le nom qui sortirait du cadre.
+- **Le Pont.** Au téléphone la carte prend toute la largeur. Étapes 4 et 5 :
+  « Affiche de la semaine » devient une étiquette, la phrase d'estime le titre.
+- **Mon poste.** Jauge de Souffle : crans vides lisibles ; étiquettes d'état sur
+  une ligne (« faite, pour le bateau »), sous le nom au téléphone ; rôle :
+  « Devoir » et « Privilège » en marge, le bouton « Fait » aligné sur la ligne.
+- **Manœuvres.** Au téléphone, une manœuvre de fond tient sur deux lignes
+  (prénom et état, puis la tâche) au lieu de trois blocs espacés.
+- **Livre de bord.** Pictogramme du merci à l'encre, verre ambre ; au
+  téléphone les quatre gestes tiennent sur une rangée (pictogramme au-dessus du
+  mot), les effets se serrent sous leur ligne.
+- **Le Carré.** Carte lisible à 360 px ; survol de la frise ; au téléphone, le
+  point « à voir » et les mercis à 19 px.
+- **L'Armement.** Au téléphone, sept cases de présence de 44 px (le médaillon
+  cède la place au prénom).
+- **Cartouche d'accueil, fenêtres.** Ils se posent en 200 ms ; champ de saisie
+  et bouton de fermeture répondent à l'appui.
+- **Régie et légende** (hors produit ; couleurs, police, libellés et ordre du
+  contrat gardés). Tablette : inchangées, un état d'appui en plus. Téléphone :
+  l'étiquette « Démonstrateur — famille fictive » n'est plus coupée (la date
+  passe dessous) ; mode Libre sur deux lignes au lieu de trois (154 → 104 px),
+  « Aller à… » montant sur la première ; légende repliable sur une ligne —
+  titre et début du texte, 55 px — d'un bouton, ou d'elle-même au premier
+  défilement de l'écran (elle se rouvre alors au pas suivant ; repliée au
+  bouton, elle le reste). Au pas 11 : légende et régie passent de 282 px
+  (33 % de l'écran) à 277 px dépliée et 159 px repliée (19 %).
+
+### Contrastes mesurés (rapport WCAG, calculés)
+
+| Couple | Avant | Après |
+|---|---|---|
+| sondes de la carte sur la mer | 3,67 (encre-2 à 80 %) | 5,57 |
+| pictogramme du merci sur le papier | 2,89 (ambre foncé) | 13,7 (encre, verre ambre) |
+| focus sur les pages de nuit | 2,00 (bleu) | 10,3 (ambre) |
+| bord d'un objet inerte sur le papier | 1,55 | 3,06 |
+| cran vide de la jauge de Souffle | 1,67 | 3,06 |
+| texte secondaire sur papier, papier ombré, blanc, mer | 6,18 · 5,54 · 7,04 · 5,57 | inchangés |
+| magenta sur papier ; blanc sur magenta ; sur magenta foncé | 6,68 · 7,61 · 9,42 | inchangés |
+| vert, rouge, gris sur papier | 5,94 · 6,12 · 5,47 | inchangés |
+| noms de terre sur la terre (encre à 72 %) | 5,18 | inchangé |
+| légende : texte, réplique | 11,8 · 9,7 | inchangés |
+
+Cibles tactiles : avant, croix du dimanche 37 px (tablette) et 22 px
+(téléphone), cases de présence 36 × 44 px ; après, aucune cible sous 44 px sur
+8 pas × 7 écrans aux deux formats.
+
+### Ce qui reste imparfait
+
+- Dépliée, la légende du téléphone garde sa hauteur (jusqu'à 173 px) : le
+  récit se lit en entier avant de se replier.
+- Les prénoms sous les médaillons font 11 px (10 px au téléphone) : en
+  capitales, doublés du pavillon, mais sous les 12 px conseillés.
+- La bande d'onglets du téléphone défile : sept écrans ne tiennent pas en 390 px.
+- Les noms les plus longs de la carte (« Fernando de Noronha ») ne sont pas
+  grossis au téléphone ; les côtes restent stylisées.
+- Téléphone en paysage : régie sur une ligne défilante, il reste peu de place.
+- Captures prises sans réseau : elles montrent les polices de repli, pas
+  Source Serif 4 ni IBM Plex Mono.
+- Un seul navigateur (Chromium) ; `text-wrap-style` et la propriété CSS `r`
+  sont ignorés sans dommage par un navigateur ancien.

@@ -220,7 +220,7 @@
           !reperes.some(function (q) { return Math.abs(q[0] - z.x) < 60 * k && Math.abs(q[1] - z.y) < 20 * k; });
         s += '<g class="point-dimanche" data-action="sillage" data-arg="' + h.semaine + '" tabindex="0" role="button" aria-label="' +
           esc('Point du ' + FQ.dateCourte(h.date)) + '"><circle cx="' + n1(z.x) + '" cy="' + n1(z.y) + '" r="' + n1(22 * k) + '" fill="#fffdf7" fill-opacity="0.01"/>' + croix +
-          (dernier ? '<text x="' + n1(z.x + 9 * k) + '" y="' + n1(z.y + 13 * k) + '" fill="#16242e" stroke="#d7e6e6" stroke-width="' + n1(3 * k) + '" paint-order="stroke">' +
+          (dernier ? '<text x="' + n1(z.x + 9 * k) + '" y="' + n1(z.y + 13 * k) + '" fill="#16242e" stroke="#f3eee1" stroke-opacity="0.85" stroke-width="' + n1(3 * k) + '" paint-order="stroke" stroke-linejoin="round">' +
             esc(FQ.dateCourte(h.date) + (sansChiffres ? '' : ' — ' + FQ.nombre(h.milles))) + '</text>' : '') + '</g>';
       } else { s += croix; }
     });
@@ -246,7 +246,14 @@
         : (cote.indexOf('e') >= 0 ? z[0] + 11 * k + larg > bordE : z[0] - 11 * k - larg < bordO);
       var long = pt.nom.length >= 17 || deborde ? ' class="nom-long"' : '';
       if (sousLeBateau) {
-        s += '<text' + long + ' x="' + n1(z[0]) + '" y="' + n1(z[1] + 24 * k) + '" text-anchor="middle" fill="#16242e" stroke="#f3eee1" stroke-opacity="0.85" stroke-width="' + n1(3.4 * k) +
+        /* une autre escale toute proche : le nom s'écrit du côté opposé, pour que les deux ne se chevauchent pas */
+        var voisinE = false, voisinO = false;
+        reperes.forEach(function (q, j) {
+          if (j === i || Math.abs(q[1] - z[1]) > 30 * k || Math.abs(q[0] - z[0]) > 90 * k) { return; }
+          if (q[0] > z[0]) { voisinE = true; } else { voisinO = true; }
+        });
+        var ancreB = voisinE && !voisinO ? 'end' : (voisinO && !voisinE ? 'start' : 'middle');
+        s += '<text' + long + ' x="' + n1(z[0] + (ancreB === 'end' ? 6 * k : (ancreB === 'start' ? -6 * k : 0))) + '" y="' + n1(z[1] + 24 * k) + '" text-anchor="' + ancreB + '" fill="#16242e" stroke="#f3eee1" stroke-opacity="0.85" stroke-width="' + n1(3.4 * k) +
           '" paint-order="stroke" stroke-linejoin="round"' + (i === vue.segment + 1 && !vue.arrivee ? ' font-weight="600"' : '') + '>' + esc(pt.nom) + '</text>';
         return;
       }

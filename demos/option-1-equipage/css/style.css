@@ -194,6 +194,13 @@ button.objet:active { box-shadow: none; transform: translate(1px, 1px); }
 .pont-carte .carte-marine { max-height: 620px; }
 .cadre-carte--mini .carte-marine { max-height: 430px; }
 .carte-marine text { user-select: none; }
+/* la carte est dessinée pour 520 px de large. Plus petite (la carte du carré : 360 px ; le téléphone, plus bas),
+   tout ce qui se lit est grossi : noms d'escale, terres, mers, sondes. */
+.cadre-carte--mini .noms-escales text:not(.nom-long) { font-size: calc(16px * var(--k, 1)); }
+.cadre-carte--mini .nom-terre, .cadre-carte--mini .nom-mer { font-size: calc(14.5px * var(--k, 1)); }
+.cadre-carte--mini .nom-ocean { font-size: calc(19px * var(--k, 1)); }
+.cadre-carte--mini .nom-petit { font-size: calc(13px * var(--k, 1)); }
+.cadre-carte--mini .sonde { font-size: calc(12.5px * var(--k, 1)); }
 .point-dimanche { cursor: pointer; }
 .point-dimanche:focus-visible { outline: none; }
 .point-dimanche:focus-visible circle { fill-opacity: 0.7; stroke: #1f4e79; stroke-width: 3; }
@@ -264,7 +271,7 @@ button.objet:active { box-shadow: none; transform: translate(1px, 1px); }
 .poste-roles span { display: inline-flex; gap: 6px; align-items: center; }
 .poste-colonnes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; }
 .jauge { display: flex; gap: 2px; flex-wrap: wrap; }
-.cran { display: grid; place-items: center; width: 34px; height: 34px; color: rgba(22, 36, 46, 0.42); border: 1px solid var(--filet-fort); background: transparent; }
+.cran { display: grid; place-items: center; width: 34px; height: 34px; color: var(--filet-fort); border: 1px solid var(--filet-fort); background: transparent; }
 .cran.est-plein { color: var(--blanc); background: var(--bleu); border-color: var(--bleu); }
 .souffle-chiffre { margin-top: 8px; font-size: 17px; }
 .souffle-chiffre strong { font-family: var(--mono); font-weight: 500; font-size: 22px; }
@@ -600,6 +607,7 @@ tbody th .med { vertical-align: middle; margin-right: 4px; }
   .frise { display: none; }
   .frise-courte { display: block; }
   .temps--question h2 { font-size: 22px; }
+  .a-voir-texte, .merci-texte { font-size: 19px; }
   .carre-chiffre { font-size: 22px; }
   .propositions { grid-template-columns: 1fr; }
   .proposition { min-height: 0; }
@@ -608,18 +616,18 @@ tbody th .med { vertical-align: middle; margin-right: 4px; }
   .dialogue-tete h2 { font-size: 19px; }
   .presence th:nth-child(2), .presence td:nth-child(2), .presence th:nth-child(3), .presence td:nth-child(3) { display: none; }
   .presence th, .presence td { padding-left: 0; padding-right: 0; }
-  .presence .case { width: 36px; }
-  .presence .case::before { inset: 9px 5px; }
-  .presence .case:checked::after { left: 14px; }
-  .presence tbody th { padding-right: 4px; }
+  /* sept cases de 44 px : le médaillon cède la place, le prénom suffit */
+  .presence tbody th .med { display: none; }
+  .presence tbody th { padding-right: 2px; font-size: 15px; }
+  .presence thead th { letter-spacing: 0.02em; }
+  .presence td:nth-child(n+4), .presence th:nth-child(n+4) { padding-left: 0; padding-right: 0; }
   .accueil { padding: 16px 16px 14px; }
   .accueil h2 { font-size: 26px; }
   .accueil-pari { font-size: 17px; line-height: 1.4; }
   .accueil-pied .btn { flex: 1 1 auto; }
-  /* la carte est dessinée pour 520 px de large : sur un petit écran, tout ce qui se lit est grossi
-     (noms d'escale 12 px à l'écran, terres et mers 11 px, sondes 9,5 px) et les croix se touchent sur 44 px */
+  /* même grossissement sur un petit écran (noms d'escale 12 px à l'écran, terres et mers 11 px, sondes 9,5 px),
+     et les croix du dimanche se touchent sur 44 px */
   .carte-marine .noms-escales text:not(.nom-long) { font-size: calc(16px * var(--k, 1)); }
-  .carte-marine .noms-escales text.nom-long { font-size: calc(14.5px * var(--k, 1)); }
   .carte-marine .nom-terre { font-size: calc(14.5px * var(--k, 1)); }
   .carte-marine .nom-mer { font-size: calc(14.5px * var(--k, 1)); }
   .carte-marine .nom-ocean { font-size: calc(19px * var(--k, 1)); }
@@ -632,6 +640,15 @@ tbody th .med { vertical-align: middle; margin-right: 4px; }
   .treve-titre { font-size: 48px; }
   .voile-texte { font-size: 24px; }
   .bande { font-size: 16px; }
+}
+
+/* petits téléphones (360 à 380 px) : la date passe sur deux lignes, les quatre portraits restent entiers */
+@media (max-width: 380px) {
+  .bord { gap: 6px; padding-left: 8px; }
+  .bord-date { white-space: normal; max-width: 50px; line-height: 1.2; text-align: left; }
+  .presence .case { width: 40px; }
+  .presence .case::before { inset: 9px 7px; }
+  .presence .case:checked::after { left: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

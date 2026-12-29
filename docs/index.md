@@ -1,7 +1,7 @@
 ---
 type: index
 projet: FQ — gamification de la vie familiale
-maj: 2026-12-25
+maj: 2026-12-29
 ---
 
 # FQ — index du vault
@@ -45,3 +45,4 @@ _(aucune note de lecture pour l'instant — déposer les PDF dans `lectures/` pu
 - [[2026-09-19]]
 - [[2026-12-24]]
 - [[2026-12-25]]
+- [[2026-12-29]]

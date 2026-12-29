@@ -169,12 +169,163 @@ noté ici.
   n'est qu'une inscription au Journal.
 - En avançant de plusieurs semaines en mode Libre sans rien toucher, les
   Marchés manqués s'accumulent : le bandeau le dit, sans autre conséquence.
-- En mode Libre, la légende générale occupe de la place sur téléphone : on la
-  ferme d'une touche (bouton « Légende » pour la rouvrir).
-- Sur téléphone, la régie tient sur deux lignes (100 px au lieu de 56) : en
+- Sur téléphone, la légende tient en deux lignes (le chevron la déplie, la
+  croix la ferme, « Légende » la rouvre) ; au pas 1 elle s'ouvre entière,
+  avec sa ligne d'accueil.
+- Sur téléphone, la régie tient sur deux lignes (96 px au lieu de 56) : en
   haut l'étiquette, la date, Récit / Libre et « Réinitialiser » ; en bas les
   pas du Récit ou, en mode Libre, « Jour suivant » et « Semaine suivante ».
 - Pas de retour arrière en mode Libre (le Journal garde tout, les corrections
   s'y ajoutent) ; pour repartir, « Récit » ou « Réinitialiser ».
 - Les polices Spectral et IBM Plex viennent de Google Fonts ; hors ligne, le
   navigateur prend Georgia et la police système, et la mise en page tient.
+
+## Passe design (skill ui-ux-pro-max)
+
+Passe du 29 décembre 2026, avec le skill installé dans
+`.claude/skills/ui-ux-pro-max/`. Ni les règles, ni les chiffres, ni le moteur,
+ni les textes du récit n'ont changé : feuilles de style surtout, et quelques
+retouches de balisage dans `js/ui.js`, `js/ecrans.js`, `js/marche.js`,
+`js/icones.js` et `js/dialogues.js`.
+
+### Requêtes lancées, et ce qu'elles ont rendu
+
+| Requête | Ce qu'elle a rendu | Suite donnée |
+|---|---|---|
+| `"ledger bookkeeping family chores register calm data-dense" --design-system` | style *Flat Design* (aplats, pas d'ombre, survol par la couleur, transitions de 150 à 200 ms) ; palette bleu et vert « famille » ; polices Varela Round et Nunito Sans ; gabarit de page d'accueil commerciale | style retenu (il décrit l'existant) ; palette, polices et gabarit écartés |
+| `"ledger editorial serif paper" --domain style` | *E-Ink / Paper* : encre sur blanc cassé, transitions sèches, peu de chrome, pas de dégradé | retenu comme garde-fou : rien n'est animé hors les trois gestes du dossier |
+| `"bookkeeping ledger receipt" --domain typography` | aucun résultat | — |
+| `"tabular figures data table monospace"`, `"serif editorial classic elegant" --domain typography` | Fira Code et Fira Sans ; Playfair Display et Inter ; Cormorant et Libre Baskerville | écartés : Spectral et IBM Plex portent déjà le livre de comptes |
+| `"Spectral IBM Plex" --domain google-fonts` | les variantes d'IBM Plex seulement | polices inchangées, replis complétés |
+| `"paper ink warm neutral bookkeeping" --domain color` | « Notes & Writing App » : encre chaude sur crème, accent ambre | confirme la palette du dossier ; aucune couleur reprise |
+| `"data dense table mobile columns" --domain ux` | tableaux en cartes sur téléphone | déjà en place ; alignement des cellules corrigé |
+| `"status badge label wraps" --domain ux` | une étiquette compacte reste sur une ligne ; une collection d'étiquettes passe à la ligne avant de rétrécir | onglets du téléphone |
+| `"tabs overflow mobile wrap"`, `"sticky bottom bar content hidden" --domain ux` | ne pas rogner un contenu ; compenser toute barre fixe | onglets, marges de défilement |
+| `"focus not obscured sticky" --domain ux` | WCAG 2.2 : le focus ne passe pas sous une barre fixe ; `scroll-padding` | appliqué |
+| `"press feedback hover transition duration"`, `"disabled state button"`, `"empty state helpful message" --domain ux` | un état de survol et un état d'appui visibles ; état désactivé lisible ; état vide qui parle | appliqués |
+| `"receipt ledger stamp" --domain icons` | aucun résultat | pictogrammes maison gardés |
+
+Lus en entier : `SKILL.md`, `references/pro-rules.md` (liste de contrôle) et
+les sections 1 à 3 et 5 à 7 de `references/quick-reference.md`.
+
+### Retenu du skill
+
+- **Accessibilité et toucher** (priorités 1, 2 et 5) : contraste de 4,5 pour
+  tout texte ; aucun texte sous 12 px ; cibles de 44 px séparées de 8 px
+  (`touch-spacing`) ; survol, appui et focus visibles sur chaque commande ;
+  `touch-action: manipulation` ; `scroll-padding` pour que le focus ne passe
+  ni sous le bandeau ni sous la légende (`focus-not-obscured`) ; une
+  information jamais portée par la seule couleur (`color-not-only`) ; aucun
+  défilement horizontal (`horizontal-scroll`, `chip-collection-reflow`).
+- **Typographie** (priorité 6) : une échelle de neuf corps (`font-scale`),
+  interligne du texte à 1,5 (`line-height`), chiffres tabulaires dans des
+  colonnes fixes (`number-tabular`), titres équilibrés (`heading-line-balance`).
+- **Couleur** : des jetons sémantiques pour tous les états (`color-semantic`) ;
+  plus aucun code hexadécimal dans les composants de la feuille de style
+  (restent neuf transparences du papier et de l'encre, et les dessins SVG).
+- **Mouvement** (priorité 7) : une durée et une courbe communes (120 ms),
+  sur les couleurs seulement (`motion-consistency`, `layout-shift-avoid`) ;
+  `prefers-reduced-motion` coupe tout, comme avant.
+- **Contenu d'abord au téléphone** (`content-priority`) : la légende réduite.
+
+### Écarté, et pourquoi
+
+- La **palette** bleu et vert et les **polices** rondes (Varela Round, Nunito
+  Sans) de la recommandation d'ensemble : c'est l'esthétique « application
+  pour petits » que le projet a écartée. Les autres appariements proposés
+  (Fira, Playfair et Inter) n'apportent rien que Spectral et IBM Plex ne
+  fassent déjà.
+- Le **gabarit de page d'accueil** (bandeau, témoignages, appel à l'action) :
+  sans objet pour un registre.
+- L'**échelle à l'appui** (0,95), les **courbes à ressort**, l'**entrée
+  animée des dialogues** et l'apparition décalée des listes : le dossier dit
+  « rien ne joue, rien ne clignote ». Seules les couleurs changent à l'appui ;
+  les trois mouvements du dossier (galet, brique, sable) restent les seuls.
+- Les **ombres d'élévation** : les fiches sont posées, pas flottantes.
+- Le **mode sombre** : hors du dossier.
+- La **navigation basse à cinq entrées au plus** : le rail du téléphone en
+  garde sept, corrigé à la recette pour que tout écran soit à une touche.
+- Les règles propres aux applications natives de `pro-rules.md` (zones
+  sûres, retour haptique, gestes système) : la page est un site statique.
+
+### Changements, écran par écran
+
+- **Partout.** Échelle typographique : 12, 13, 14, 15, 17, 19, 22, 26 et
+  30 px (28 px pour les compteurs), au lieu de vingt-six corps de 10,5 à
+  32 px ; au téléphone, le corps passe à 16 px et les deux plus grands titres
+  à 22 et 26 px. Boutons : survol (le cadre s'encre), appui (le papier
+  fonce), état désactivé ; mêmes états pour les cachets, les onglets, le
+  rail, les étapes, les jours, le sablier. Espaces entre cibles portés de 4
+  ou 6 à 8 px. Polices de repli complétées pour les chiffres.
+- **L'Ardoise du jour.** Sur chaque ligne, « Fait » porte le geste (plus
+  large, gras, cadre brique) ; « Décaler » et « Relais » passent au second
+  rang ; les trois sont à 8 px l'un de l'autre. Chiffre de la bourse plus
+  foncé, libellé à sa droite. Rythme des colonnes resserré sur des pas de 4 px. État
+  vide (« Pas de ligne cette semaine. ») décollé du filet. **Au téléphone**,
+  la rangée de cachets porte les prénoms, occupe toute la largeur et reste
+  collée sous le bandeau : on change de personne sans remonter la page.
+- **Les Morel.** Les lignes sans titulaire forment un vrai registre : une
+  ligne par rangée, valeur alignée, bouton « Fait » à droite, sur trois
+  colonnes à la tablette et une au téléphone (c'était un paragraphe de
+  boutons).
+- **Le Comptoir, la Caisse du Marché.** Colonnes fixes dans les étals : les
+  prix tombent les uns sous les autres, quel que soit le geste à droite.
+- **Le Marché.** Les temps faits sont cochés d'une pastille verte (et dits
+  « fait » aux lecteurs d'écran), plus seulement teintés.
+- **Le Journal.** Colonnes élargies : la date ne touche plus le type ;
+  montants alignés à droite. Au téléphone, chiffres et zéros du tableau des
+  rappels sur une même ligne.
+- **L'Escalier.** Noms des marches en 12 unités au lieu de 8,6 (sur deux
+  lignes quand il le faut), numéros en 13 : lisibles au téléphone.
+- **Les Règles, le Journal, le Comptoir au téléphone.** Les onglets
+  deviennent des étiquettes qui passent à la ligne ; plus aucun onglet coupé
+  au bord de l'écran.
+- **Le bandeau au téléphone.** La date tient sur une ligne (l'année se lit
+  dans la régie).
+- **La légende au téléphone.** Réduite à deux lignes, titre en tête ; un
+  chevron la déplie, la croix la ferme. Rail à 50 px, régie à 96 px. Le bas
+  de l'écran occupait en moyenne 272 px sur 844 au fil des 33 pas (354 px au
+  pas 1) ; il en occupe 207 (322 au pas 1, où la légende s'ouvre entière).
+- **Le sablier.** Le deux-points ne se détache plus en début de ligne
+  (« 25 de trop : demain… »).
+
+### Contrastes et tailles mesurés
+
+Calculés (formule WCAG) sur les couleurs réellement rendues, par un script
+qui parcourt chaque texte de seize écrans aux deux formats.
+
+| Élément | Avant | Après |
+|---|---|---|
+| Chiffre de la bourse sur fond galet clair | `#1F6F8B` sur `#D6E8EE` : 4,49 | `#17586F` : 6,25 |
+| « Fait » survolé, sur fond brique clair (état nouveau) | `#A4492C` aurait donné 4,48 | `#8C3D24` : 5,69 |
+| « en sommeil », insignes, mention de semaine, rail du téléphone | 10,5 à 11,5 px | 12 px |
+| Noms des marches de l'Escalier, au téléphone | environ 8 px | environ 12 px |
+| Espace entre « Fait », « Décaler » et « Relais » | 4 px | 8 px |
+| Lien d'évitement | 43 px de haut | 44 px |
+
+Vérifiés et laissés tels quels : encre douce sur papier 5,59, sur carte
+6,05 ; brique sur carte 5,55 ; galet sur carte 5,34 ; vert sur carte 5,96 ;
+marge sur carte 5,60 ; sable sur sable clair 5,40 ; papier sur ardoise 8,43 ;
+blanc sur brique 5,89, sur galet 5,67, sur prune 8,03 ; filet fort (cadres)
+sur carte 3,54. Après la passe : aucun texte sous 4,5, aucune cible sous
+44 px, aucun débordement horizontal à 1180, 1024, 820, 390, 375 et 360 px.
+
+### Ce qui reste imparfait
+
+- Au pas 1, sur téléphone, la légende s'ouvre entière (accueil compris) : le
+  bas de l'écran occupe encore 322 px. Dès le pas 2, 203 px.
+- La légende réduite coupe le texte après deux lignes : il faut toucher le
+  chevron pour tout lire (le choix est gardé d'un pas à l'autre).
+- La régie du téléphone reste sur deux lignes (96 px) : ses libellés et leur
+  ordre sont ceux du contrat. Vers 820 px de large, elle défile encore
+  horizontalement.
+- L'Ardoise à cinq colonnes reste dense à la tablette : c'est le parti de
+  l'option (une colonne par personne présente).
+- Le dessin du « tableau de la cuisine » (onglet Barème) garde des libellés
+  de 11 px : c'est une photo simulée.
+- Les Morel n'ont toujours ni Récit ni titulaires : l'écran est rangé, pas
+  enrichi.
+- Les polices Google n'ont pas pu être vues (le réseau ne les sert pas) :
+  les captures montrent Georgia et la police système.
+- Captures avant et après : `tests/captures/design-avant-*.png` et
+  `design-apres-*.png` (hors git).

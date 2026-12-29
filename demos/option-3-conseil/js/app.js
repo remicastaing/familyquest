@@ -10,14 +10,17 @@
   var A = window.FQ3App = {
     D: D, E: E, I: I, ECRANS: ECRANS,
     mode: 'recit', pas: 1, etat: null, ecran: 'table', acteur: 'samia',
-    ui: { f: {} }, ecrans: {}, voiles: [], actions: {}, legendeFermee: false, regieRepliee: false
+    ui: { f: {} }, ecrans: {}, voiles: [], actions: {}, legendeFermee: false, legendeRepliee: false, regieRepliee: false
   };
 
   /* ------------------------------ outils ------------------------------ */
   function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  /* Espaces insécables à la française, posées sur le texte rendu. */
+  /* Typographie française, posée sur le texte rendu : apostrophes courbes, puis espaces insécables.
+     L'apostrophe n'est changée que dans le texte affiché : ni dans les balises (attributs, valeurs des champs),
+     ni dans le contenu des zones de saisie, pour que rien de ce qui est écrit ou enregistré ne soit modifié. */
   function typo(html) {
-    return html.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) h (\d)/g, '$1\u00a0h\u00a0$2').replace(/(\d) h\b/g, '$1\u00a0h')
+    return html.replace(/(<textarea\b[^>]*>[\s\S]*?<\/textarea>)|(<[^>]*>)|'/g, function (tout, zone, balise) { return zone || balise || '\u2019'; })
+      .replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) h (\d)/g, '$1\u00a0h\u00a0$2').replace(/(\d) h\b/g, '$1\u00a0h')
       .replace(/n° /g, 'n°\u00a0').replace(/(\d) (min|ans|sur|minutes|jours|sujets?|conseils)\b/g, '$1\u00a0$2');
   }
   function jourCourt(date) { var p = date.split('-'); return (+p[2] === 1 ? '1er' : +p[2]) + ' ' + MOIS[+p[1] - 1]; }
@@ -228,9 +231,12 @@
       '<p class="accueil-geste">Touchez <b>Suivant ▶</b> pour suivre le récit pas à pas, ou <b>Libre</b> pour essayer chaque geste vous-même.</p></div>' : '';
     /* Dans une légende, [[…]] marque une réplique : elle garde sa place dans la phrase. */
     var texte = esc(p.legende).replace(/\[\[/g, '<em>').replace(/\]\]/g, '</em>');
-    return accueil + '<div class="legende-pas"><p><b>' + esc(p.heure ? jour + ', ' + p.heure : jour) + '.</b> ' + texte +
+    /* Au téléphone, la légende se replie en une ligne (et le reste, d'un pas à l'autre) : le chevron remplace la croix. */
+    var pli = A.legendeRepliee;
+    return (pli ? '' : accueil) + '<div class="legende-pas' + (pli ? ' repliee' : '') + '"><p' + (pli ? ' data-a="legende-plier"' : '') + '><b>' + esc(p.heure ? jour + ', ' + p.heure : jour) + '.</b> ' + texte +
       (p.replique ? ' <em>' + esc(p.replique) + '</em>' : '') + '</p>' +
-      '<button type="button" data-a="legende-fermer" aria-label="Refermer la légende">' + I.croix() + '</button></div>';
+      '<button type="button" class="legende-plier" data-a="legende-plier" aria-expanded="' + !pli + '" aria-label="' + (pli ? 'Déplier la légende' : 'Replier la légende en une ligne') + '">' + I.chevron(pli ? 'h' : 'b') + '</button>' +
+      '<button type="button" class="legende-fermer" data-a="legende-fermer" aria-label="Refermer la légende">' + I.croix() + '</button></div>';
   }
   function rendre() {
     var s = A.etat, app = document.getElementById('app');
@@ -267,6 +273,7 @@
   X.mode = function (d) { changerMode(d.m); };
   X.pas = function (d) { if (A.mode === 'recit') allerAuPas(A.pas + (+d.d)); };
   X['legende-fermer'] = function () { A.legendeFermee = true; rendre(); };
+  X['legende-plier'] = function () { A.legendeRepliee = !A.legendeRepliee; rendre(); };
   X['regie-replier'] = function () { A.regieRepliee = true; rendre(); };
   X['regie-deplier'] = function () { A.regieRepliee = false; rendre(); };
   X.reinitialiser = reinitialiser;

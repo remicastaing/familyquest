@@ -23,6 +23,9 @@
 .legende-pas em { color: #ffd9a0; font-style: italic; }
 .legende-pas button { flex: none; width: 44px; height: 44px; margin: -6px -4px -6px 0; background: transparent; border: 0; color: #f2f2f0; cursor: pointer; border-radius: 6px; display: inline-grid; place-items: center; }
 .legende-pas button svg { width: 18px; height: 18px; }
+.legende-pas button:hover { background: #39414b; }
+/* Le pli en une ligne ne sert qu'au téléphone ; ailleurs, la croix referme la légende comme avant. */
+.legende-pas .legende-plier { display: none; }
 .legende-pas button:focus-visible { outline: 3px solid #8fc1ff; }
 .accueil-demo { background: #f2f2f0; color: #1f2329; padding: 10px 16px 11px; font-size: 15px; line-height: 1.4; border-top: 3px solid #e8a33d; }
 .accueil-demo p { margin: 0; max-width: 118ch; }
@@ -33,11 +36,23 @@
   /* L'étiquette reste visible au premier regard : une ligne fine au-dessus des boutons. */
   .regie-titre { flex: 1 0 100%; font-size: 11px; line-height: 14px; letter-spacing: .05em; text-transform: uppercase; color: #c9cdd3; }
   /* Téléphone : la régie passe à la ligne plutôt que de défiler ; app.js mesure sa hauteur. */
-  .regie-barre { gap: 5px 6px; padding: 5px 6px; height: auto; min-height: 56px; flex-wrap: wrap; overflow: hidden; }
+  .regie-barre { gap: 5px 5px; padding: 5px 6px; height: auto; min-height: 56px; flex-wrap: wrap; overflow: hidden; }
   .regie-barre button, .regie-barre select { padding: 0 10px; }
   .regie-barre button[data-a="pas"] { min-width: 44px; }
+  .regie-pas { min-width: 48px; }
   .regie-aller select { max-width: 104px; }
-  .legende-pas { font-size: 14px; max-height: 30vh; overflow: auto; }
-  .accueil-demo { font-size: 14px; padding: 9px 12px 10px; }
+  /* En Récit, l'étiquette se range à gauche de la première rangée (trois petites lignes) : une rangée de moins. */
+  .regie-barre:has(.regie-pas) .regie-titre { flex: 0 0 auto; width: min-content; white-space: normal; line-height: 12px; font-size: 10.5px; letter-spacing: .04em; padding-right: 2px; }
+  /* La légende : plus serrée, et repliable en une ligne (le chevron) ; repliée, elle le reste d'un pas à l'autre. */
+  .legende-pas { font-size: 14px; line-height: 1.36; gap: 2px; padding: 7px 4px 8px 12px; max-height: 30vh; overflow: auto; }
+  .legende-pas .legende-fermer { display: none; }
+  .legende-pas .legende-plier { display: inline-grid; margin: -5px 0 -6px 0; }
+  .legende-pas.repliee { align-items: center; padding-top: 0; padding-bottom: 0; overflow: hidden; }
+  .legende-pas.repliee p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 44px; cursor: pointer; }
+  .legende-pas.repliee .legende-plier { margin: 0; }
+  .accueil-demo { font-size: 14px; line-height: 1.36; padding: 8px 12px 9px; }
+}
+@media (max-width: 379px) {
+  .regie-barre:has(.regie-pas) .regie-titre { flex: 1 0 100%; width: auto; white-space: nowrap; line-height: 14px; font-size: 11px; }
 }
 .regie-barre .regie-mode button[aria-pressed="true"]:hover:not(:disabled) { background: #f2f2f0; }

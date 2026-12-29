@@ -167,19 +167,27 @@
       }).join('') + '</div>';
   }
   function voletPresence(s) {
-    var jours = [], i, d;
-    for (i = 0; i < 28; i++) jours.push(E.plusJours(s.date, i));
-    var tete = '<tr><th></th>' + jours.map(function (j) { return '<th' + (j === s.prochainConseil || E.nomDuJour(j) === s.famille.creneau.jour ? ' class="conseil"' : '') + '><span>' + E.nomDuJour(j).charAt(0).toUpperCase() + '</span>' + (+j.slice(8)) + '</th>'; }).join('') + '</tr>';
-    var lignes = s.membres.map(function (x) {
-      return '<tr><th>' + marque(x.id, 26) + esc(x.prenom) + '</th>' + jours.map(function (j) {
-        var abs = E.estAbsent(s, x.id, j);
-        return '<td><button type="button" class="jour-presence' + (abs ? ' absent' : '') + '" data-a="presence" data-m="' + x.id + '" data-j="' + j + '" aria-pressed="' + abs + '" aria-label="' + esc(x.prenom) + ', ' + A.jourLong(j) + (abs ? ' : absence' : '') + '"></button></td>';
-      }).join('') + '</tr>';
+    /* Quatre semaines, une grille par semaine : chaque case fait 44 px, et rien ne défile en largeur. */
+    var semaines = [], i, w, d;
+    for (w = 0; w < 4; w++) {
+      var jours = [];
+      for (i = 0; i < 7; i++) jours.push(E.plusJours(s.date, w * 7 + i));
+      semaines.push(jours);
+    }
+    var grilles = semaines.map(function (jours) {
+      var tete = '<tr><th scope="col"><span class="hors-vue">Semaine du ' + A.jourCourt(jours[0]) + '</span></th>' + jours.map(function (j) { return '<th scope="col"' + (j === s.prochainConseil || E.nomDuJour(j) === s.famille.creneau.jour ? ' class="conseil"' : '') + '><span>' + E.nomDuJour(j).charAt(0).toUpperCase() + '</span>' + (+j.slice(8)) + '</th>'; }).join('') + '</tr>';
+      var lignes = s.membres.map(function (x) {
+        return '<tr><th scope="row">' + marque(x.id, 26) + '<span class="qui-est">' + esc(x.prenom) + '</span></th>' + jours.map(function (j) {
+          var abs = E.estAbsent(s, x.id, j);
+          return '<td><button type="button" class="jour-presence' + (abs ? ' absent' : '') + '" data-a="presence" data-m="' + x.id + '" data-j="' + j + '" aria-pressed="' + abs + '" aria-label="' + esc(x.prenom) + ', ' + A.jourLong(j) + (abs ? ' : absence' : '') + '"></button></td>';
+        }).join('') + '</tr>';
+      }).join('');
+      return '<table>' + tete + lignes + '</table>';
     }).join('');
     var dimanches = [];
     d = s.prochainConseil || s.date;
     for (i = 1; i <= 6; i++) dimanches.push(E.plusJours(d, 7 * i));
-    return '<h2>Présence</h2><p class="note">Toucher une case bascule l\'absence. Les jours du conseil sont cerclés.</p><div class="grille-presence"><table>' + tete + lignes + '</table></div>' +
+    return '<h2>Présence</h2><p class="note">Toucher une case pour noter une absence ; la toucher encore pour l\'effacer. Les jours du conseil sont cerclés.</p><div class="grille-presence">' + grilles + '</div>' +
       '<h3>Mettre le conseil en vacances jusqu\'au…</h3>' + (s.presence.vacances ? '<p class="note">Le conseil est en vacances jusqu\'au ' + A.jourCourt(s.presence.vacances.jusquAu) + '. Les engagements dorment.</p>'
         : '<p>' + dimanches.map(function (j) { return bouton(A.jourCourt(j), 'vacances', { j: j }, 'petit'); }).join('') + '</p>');
   }

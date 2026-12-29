@@ -117,8 +117,10 @@
   };
   function pupitre(s) {
     var c = s.conseil, t = c.tempsListe[c.temps], fond = c.format === 'fondateur', aide = E.aideAuPresident(s), duree = dureeTemps(c);
+    /* Un texte long (le temps des engagements) est composé un cran plus petit, pour tenir dans son carton sans défiler. */
+    var dit = aide === 'texte' && !fond ? texteDuPresident(s) : '';
     var carton = fond ? '<p class="rappel">' + FONDATEUR[t] + '</p>'
-      : aide === 'texte' ? '<p class="a-dire">À dire :</p><p class="texte-president">' + mettreEnPage(texteDuPresident(s)) + '</p>'
+      : aide === 'texte' ? '<p class="a-dire">À dire :</p><p class="texte-president' + (dit.length > 190 ? ' long' : '') + '">' + mettreEnPage(dit) + '</p>'
         : '<p class="rappel">' + (D.RAPPELS_TITRES[c.reprise && t === 'bilan' ? 'nouvelles' : t] || '') + '</p>';
     return '<aside class="pupitre"><h1><span>Temps ' + (c.temps + 1) + '</span> ' + (c.reprise && t === 'bilan' ? 'Les nouvelles' : D.NOMS_TEMPS[t]) + '</h1><p class="duree">' + duree + ' min' + (c.fantaisie ? ' — carte Fantaisie : ' + esc(E.trouver(D.FANTAISIES, c.fantaisie).titre) : '') + '</p>' +
       '<div class="carton' + (aide !== 'texte' || fond ? ' court' : '') + '">' + carton + '</div>' +

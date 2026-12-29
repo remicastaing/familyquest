@@ -89,6 +89,20 @@ async function parcours(navigateur, nom, largeur, hauteur) {
   let e = await sain("ouverture");
   verifier(e.mode === "recit" && e.pas === 1, nom + " — l'ouverture n'est pas au pas 1 du Récit");
   verifier(/Démonstrateur — famille fictive/.test(e.regie), nom + " — la régie ne porte pas son étiquette");
+  /* petit écran : la légende se tient à quelques lignes et se déplie sans quitter le Récit */
+  if (largeur < 700) {
+    const hauteur0 = await page.evaluate(function () { return document.getElementById("legende").offsetHeight; });
+    verifier(await present(".legende.est-repliable .legende-etendre"), nom + " — la légende du pas 1 devrait être repliable sur petit écran");
+    await toucher(".legende-etendre");
+    const hauteur1 = await page.evaluate(function () { return document.getElementById("legende").offsetHeight; });
+    verifier(hauteur1 > hauteur0, nom + " — la légende ne se déplie pas (" + hauteur0 + " puis " + hauteur1 + " px)");
+    verifier(await page.evaluate(function () { return document.querySelector(".legende-etendre").getAttribute("aria-expanded") === "true"; }), nom + " — la légende dépliée ne le dit pas (aria-expanded)");
+    await toucher(".legende-etendre");
+    e = await sain("légende repliée");
+    verifier(e.mode === "recit" && e.pas === 1, nom + " — déplier la légende ne doit pas quitter le Récit");
+  } else {
+    verifier(!(await present(".legende.est-repliable")), nom + " — sur tablette la légende n'a pas à se replier");
+  }
   const total = await page.evaluate(function () { return window.FQDonnees.recit.length; });
   const vus = {};
   for (let i = 0; i < 80; i++) {

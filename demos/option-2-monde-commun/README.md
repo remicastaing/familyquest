@@ -24,7 +24,8 @@ système prennent le relais sans elle.
 Format de référence : tablette en paysage (1180 × 820). La page reste
 utilisable sur un téléphone en portrait (390 × 844) : le rail devient une barre
 d'onglets au-dessus de la régie, la carte défile de gauche à droite, la
-Cueillette passe en plein écran.
+Cueillette passe en plein écran, et la légende du Récit se tient à cinq lignes
+(le bouton ▾ la déplie).
 
 ## La visite en dix gestes
 
@@ -160,16 +161,17 @@ construisant ni à la recette (`RECETTE.md`).
 ## Limites connues
 
 - **Téléphone.** Tout est utilisable, mais serré : la régie tient sur deux
-  lignes, la légende prend de la place (elle se ferme d'une croix), les
-  visages et la carte défilent de gauche à droite, la pose d'un emplacement à
-  la Veillée demande de faire défiler. C'est un démonstrateur de tablette.
+  lignes, la légende sur cinq (elle se déplie d'un ▾, se ferme d'une croix),
+  les visages et la carte défilent de gauche à droite, la pose d'un emplacement
+  à la Veillée demande de faire défiler. C'est un démonstrateur de tablette.
 - **Clavier.** Tout bouton est atteignable et le focus est visible ; la pose
   libre d'un cairn sur la carte se fait au doigt ou à la souris (au clavier,
   « Plus tard » le laisse près du Feu).
 - **Petites cibles sur la carte.** Les gestes (visages, besoins, Feu, tas de
-  pierres) font au moins 44 px sur tablette ; les traces que l'on écoute
-  (fleurs, empreintes, cairns) sont plus petites, et tout rétrécit de moitié
-  sur téléphone, où la Cueillette offre les mêmes gestes en grand.
+  pierres, Chantier) font au moins 44 px sur tablette ; les traces que l'on
+  écoute (fleurs, empreintes, cairns) ont une zone sensible d'au moins 24 px
+  sur tablette, 18 px sur téléphone, où tout rétrécit de près de moitié et où
+  la Cueillette offre les mêmes gestes en grand.
 - **Les mois 2 à 12 du Récit** passent par des ellipses : des lots
   d'événements écrits d'avance qui amènent l'état exact du dossier. Entre deux
   ellipses, les journaux sont plausibles mais résumés ; le Journal y montre des
@@ -185,11 +187,132 @@ construisant ni à la recette (`RECETTE.md`).
 - Les polices tracées à la main (Caveat) dépendent du réseau ; hors ligne, la
   police de repli est moins manuscrite.
 
+## Passe design (skill ui-ux-pro-max)
+
+Une passe de design seulement : ni règle, ni chiffre, ni texte du Récit n'a
+changé (`js/engine.js` et `js/data.js` sont intacts). Captures avant et après
+dans `tests/captures/` (hors dépôt), sous les noms `design-avant-<écran>-…` et
+`design-apres-<écran>-…`, en tablette et en téléphone.
+
+### Requêtes lancées, et ce qu'elles ont rendu
+
+| Requête | Ce qu'elle a rendu d'utile |
+|---|---|
+| `"hand-drawn storybook nature family calm" --design-system` | Style « Minimalism & Swiss », palette bleu `#2563EB` sur gris ardoise, polices Kalam et Patrick Hand : rien à garder, sauf la liste de contrôle (survols de 150 à 300 ms, focus visible, `prefers-reduced-motion`, 375 px). |
+| `"hand-drawn illustration storybook organic" --domain style` | « Anti-Polish / Raw » (papier, trait à la main, imperfection voulue) et « Organic Biophilic » (coins de 16 à 24 px, ombres douces, tons de terre) : confirment la direction existante, n'y ajoutent rien. |
+| `"nature earthy organic calm" --domain color` | Palettes « suivi de plantes », « santé », « méditation » (vert `#15803D`, fonds blancs bleutés) : écartées. |
+| `"storybook serif handwritten legible" --domain typography` | « Caveat, à employer avec parcimonie, pour les accents » : c'est l'emploi actuel (prénoms, noms d'ouvrages). Le couple Kalam et Patrick Hand est écarté. |
+| `"icon navigation non-readers children" --domain ux` | Rien de propre aux non-lecteurs ; rappel : l'écran courant doit se voir dans la navigation autrement que par la couleur. |
+| `"touch target size spacing" --domain ux` | 44 px au doigt, 8 px entre deux cibles, et le plancher du web (24 px, WCAG 2.2) pour ce qui ne peut pas grandir. |
+| `"map dense markers small targets" --domain ux` | Regrouper les points (sans objet ici, chaque trace est une histoire) ; ne jamais coder une catégorie par la seule teinte (déjà la règle de l'option). |
+| `"bottom banner collapsible mobile content priority" --domain ux` | « Tronquer avec une suite à déplier » (`line-clamp` et bouton) : retenu pour la légende au téléphone. |
+| `"reduced motion easing duration" --domain ux` | Durées partagées plutôt qu'une valeur copiée partout ; décélérer à l'arrivée. |
+| `"press feedback hover state" --domain ux` | Un état d'appui et un état de survol sur tout ce qui se touche ; rien d'important au seul survol. |
+| `"heading line balance orphan" --domain ux` | `text-wrap: balance` sur les titres courts, avec une mesure bornée. |
+| `"focus not obscured sticky" --domain ux` | Le focus ne doit pas passer sous un bandeau fixe : la légende reste dans le flux. |
+
+### Retenu du skill, et où
+
+- **Priorités 1 et 2 (accessibilité, toucher)** : contrastes recalculés ; focus
+  visible sur fond sombre (Veillée) ; zones sensibles des traces de la carte
+  élargies ; survol et appui sur chaque pièce touchable, sans rien déplacer
+  autour (`css/produit.css`, bloc « Survol »).
+- **Priorité 5 (mise en page)** : au téléphone, le contenu d'abord — légende
+  tronquée à cinq lignes avec un bouton pour la déplier, régie de 100 px au
+  lieu de 106 ; plus de débordement en tablette tenue debout (Carnet).
+- **Priorités 6 et 7 (typographie, couleur, mouvement)** : une échelle de sept
+  corps (14 · 16 · 18 · 20 · 22 · 26 · 30, et 38 pour le seul nom d'un cartel)
+  à la place de dix-sept valeurs ;
+  interligne du texte courant à 1,5 ; jetons de rôle (`--touche`, `--filet`,
+  `--focus`, `--ombre-piece`) ; trois durées (`--d-appui` 110 ms, `--d-etat`
+  200 ms, `--d-pose` 300 ms) et une courbe qui décélère à l'arrivée.
+- **Liste de contrôle de `pro-rules.md`** : passée ; aucun émoji, une seule
+  famille de pictogrammes, états désactivés distincts (`cursor: not-allowed`),
+  essais à 360, 390, 820, 1180 et 1440 px de large.
+
+### Écarté, et pourquoi
+
+- **Le style, la palette et les polices proposés** (suisse minimal, bleu et
+  vert vifs sur blanc, Kalam et Patrick Hand, Baloo) : c'est soit un tableau de
+  bord, soit l'application pour petits que le projet a écartée. La gouache sur
+  papier crème, Fraunces, Atkinson Hyperlegible et Caveat restent.
+- **« Navigation du bas : cinq entrées au plus, avec leur libellé »** : le rail
+  a six écrans et reste sans texte, parce qu'un habitant de six ans ne lit
+  pas ; chaque pictogramme dit son nom (l'oreille, l'appui long, `aria-label`).
+- **Regrouper les marqueurs denses** : chaque fleur, chaque empreinte est une
+  phrase de quelqu'un ; on ne les fond pas en un compteur.
+- **Ressorts, entrées en cascade, transitions de page** : le mouvement de
+  l'option est « lent et rare ».
+- **« Cible de 44 px partout »** pour les traces de la carte : impossible sans
+  les faire se recouvrir ; le plancher de 24 px est tenu sur tablette.
+
+### Changements, écran par écran
+
+- **La Vallée.** La carte est une feuille : proportions gardées, coins doux,
+  cernée de brou, posée au milieu de la place libre (elle flottait sans bord
+  entre deux bandes de papier). Les rangées qui l'entourent sont resserrées, et
+  au grain de la saison la date rejoint la ligne du mot : en tablette, la
+  carte de fin d'année gagne 11 % (1056 × 484 px au lieu de 947 × 434), celle
+  de la première semaine 3 % (1003 × 460 au lieu de 972 × 446). Chiffres des tas
+  plus grands (17 au lieu de 15 unités). Zones sensibles : fleurs de 18 à 34
+  unités, empreintes de 30 à 34, tas de pierres et Chantier portés à 44 px.
+  Pastille de marque des empreintes agrandie. Noms de zones à pleine encre. Un
+  besoin fait pâlit son pictogramme mais garde sa coche nette.
+- **La saisie et la Cueillette.** Tuiles et phrases sur un même fond de pièce,
+  survol et appui partout, phrase de résultat équilibrée sur deux lignes.
+- **Le Chantier, le Carnet.** Corps alignés sur l'échelle ; tuiles « pas
+  encore » plus lisibles ; la grille des savoir-faire se replie au lieu de
+  déborder en tablette tenue debout.
+- **La Veillée.** Focus couleur de lueur sur le fond de nuit ; pierres à venir
+  moins effacées ; le constat d'un accord tient sur une ligne ; un peu d'air
+  au-dessus du titre.
+- **Le Journal et l'Album.** Onglets, bouton d'impression et pages alignés sur
+  la même largeur ; lignes du Journal à 48 px.
+- **L'Atelier (premier écran du Récit).** Il s'ouvre sur une feuille large : la
+  Vallée du jour en vignette (« La Vallée des Lefèvre ») à côté des cinq
+  médaillons, avant les réglages.
+- **Rail.** L'écran courant porte un trait d'encre au bord, en plus de la
+  couleur et de l'anneau.
+- **Téléphone.** Légende à cinq lignes et dépliable (68 à 110 px, contre 75 à
+  269) ; carte plus haute (324 px au lieu de 300, donc 8 % plus grande) ; la
+  phrase de constat et le titre de chaque écran prennent toute la largeur ;
+  cinq visages tiennent sur une ligne dans les feuilles.
+- **Test.** `tests/parcours.js` vérifie en plus que la légende se déplie sur
+  petit écran sans quitter le Récit (784 vérifications au lieu de 777).
+
+### Contrastes mesurés (rapport WCAG calculé)
+
+| Paire | Avant | Après |
+|---|---|---|
+| Anneau de focus sur le fond de la Veillée (bord, puis centre) | 2,65 et 2,05 | 8,34 et 6,45 |
+| Pictogramme d'une tuile « pas encore » sur papier clair | 2,78 | 3,81 |
+| Pierre à venir dans le fil de la Veillée | 2,98 | 3,74 |
+| Nom de zone sur le sol ombré d'automne, puis d'été | 3,36 et 3,41 | 4,49 et 4,53 |
+| Texte indicatif d'un champ sur blanc (avant : gris par défaut du navigateur) | 4,61 | 5,98 |
+
+Inchangés et bons : encre douce sur papier 6,5, sur papier clair 7,2, sur le
+rail 5,8 ; papier clair sur forêt 7,2 ; encre sur terre 8,7 ; texte de la
+Veillée 5,5 à 8,4 ; légende 12,0.
+
+### Ce qui reste imparfait
+
+- **La carte de fin d'année reste dense autour du Feu** : elle est plus
+  grande, pas moins peuplée. Le ruban « Le Banc du Feu » passe encore devant
+  le tas de pierres, et les cairns s'y serrent.
+- **Au téléphone**, les traces de la carte ont une zone sensible de 18 px, le
+  Feu et le tas de pierres de 38 à 50 px ; les cases de présence font 34 × 44.
+  Dans la Vallée, la rangée des trois gestes (œil, fleur, panier) dépasse d'un
+  tiers sous le rail quand la légende est ouverte : il faut faire défiler.
+- **Les polices Google** n'ont pas pu être vues ici (réseau fermé) : les
+  captures montrent les replis ; l'échelle a été réglée sur eux.
+- **Sans requêtes de conteneur** (navigateurs d'avant 2023), la carte revient
+  à l'ancien affichage, sans cadre.
+
 ## Tests
 
 ```
 node --test tests/        # le moteur : 60 tests (états du Récit, règles, seconde famille)
-node tests/parcours.js    # le parcours : Récit entier, gestes en Libre, Veillée, grains (Playwright)
+node tests/parcours.js    # le parcours : Récit entier, légende, gestes en Libre, Veillée, grains (Playwright)
 ```
 
 Le parcours échoue à la moindre erreur de console, exception de page, texte

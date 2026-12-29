@@ -426,7 +426,7 @@
       var q = placeFleur(i, v), de = H(f.de), a = H(f.a);
       var dit = "De " + de.prenom + " à " + a.prenom + ", " + X.dateCourte(f.date) + ".";
       fleursSvg += "<g" + touche(o, "bulle", dit, ' data-voix="' + ech(f.voix || "") + '" data-de="' + f.de + '" data-a="' + f.a + '"') +
-        ' transform="translate(' + n(q[0]) + " " + n(q[1]) + ')">' + '<circle r="13" fill="transparent" stroke="none"/>' + G.fleur(de, a, rang[f.de] || 0) +
+        ' transform="translate(' + n(q[0]) + " " + n(q[1]) + ')">' + '<circle r="17" fill="transparent" stroke="none"/>' + G.fleur(de, a, rang[f.de] || 0) +
         (f.ecoutee ? "" : c(6, -7, 2.2, PAPIER, 'stroke="' + BROU + '" stroke-width="0.8"')) + "</g>";
     });
 

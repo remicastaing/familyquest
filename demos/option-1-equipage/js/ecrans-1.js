@@ -362,9 +362,9 @@
       v.privileges[m.id].forEach(function (pr) {
         var r = D.roles[pr.role];
         s += '<div class="role"><p class="role-nom">' + picto(pr.role, 20) + esc(r.nom) + ' <span class="note">— ' + esc(r.service) + '</span></p>' +
-          '<p><span class="etiq">Devoir</span> ' + esc(r.devoir) + ' ' + (pr.devoirFait ? H.etat('fait', 'vert', 'coche')
+          '<p class="role-ligne"><span class="etiq">Devoir</span> <span class="role-texte">' + esc(r.devoir) + '</span> ' + (pr.devoirFait ? H.etat('fait', 'vert', 'coche')
             : (r.rythme === 'semaine' ? H.etat('au carré', 'gris') : H.btn('Fait', 'devoir', pr.role, { classe: 'btn--petit' }))) + '</p>' +
-          '<p><span class="etiq">Privilège</span> ' + esc(r.privilege) + ' — ' + (pr.enVigueur ? '<strong>en vigueur' + (r.rythme === 'semaine' ? '' : ' aujourd\u2019hui') + '</strong>' : 'en attente du devoir') + '</p></div>';
+          '<p class="role-ligne"><span class="etiq">Privilège</span> <span class="role-texte">' + esc(r.privilege) + ' — ' + (pr.enVigueur ? '<strong>en vigueur' + (r.rythme === 'semaine' ? '' : ' aujourd\u2019hui') + '</strong>' : 'en attente du devoir') + '</span></p></div>';
       });
       if (v.roleVacantAChoisir && etat.semaine.bosco === m.id) { s += H.btn('Choisir ton second rôle de Bosco', 'dialogue', 'role_vacant'); }
       s += '</section>';

@@ -12,7 +12,7 @@
   var ui = {
     mode: 'recit', pas: 1, etat: null, acteur: null, ecran: 'pont',
     pointDuSoir: false, temps: 1, tempsDebut: 0, notes: {}, propositions: [], traverseeVue: null, adulteACote: false, voileLeve: false,
-    dialog: null, bande: null, legende: true, regie: true, pile: [], treve: null, tAvant: null, ouvreur: null, accueil: false
+    dialog: null, bande: null, legende: true, legendeReduite: false, legendeAuto: false, regie: true, pile: [], treve: null, tAvant: null, ouvreur: null, accueil: false
   };
   var minuteries = { bande: null, seconde: null };
 
@@ -111,6 +111,7 @@
     ui.temps = pas.sous && pas.sous.indexOf('temps:') === 0 ? +pas.sous.slice(6) : 1;
     ui.tempsDebut = Date.now();
     ui.notes = {}; ui.propositions = []; ui.traverseeVue = null; ui.voileLeve = true; ui.dialog = null; ui.treve = null; ui.legende = true;
+    if (ui.legendeAuto) { ui.legendeReduite = false; ui.legendeAuto = false; }      /* repliée d'elle-même au défilement : elle se rouvre au pas suivant */
     allerA(pas.ecran);
     sauver();
     rendre();
@@ -213,9 +214,21 @@
     var zone = doc.getElementById('legende'), pas = D.recit[ui.pas - 1];
     if (ui.mode !== 'recit' || !ui.legende || !pas) { zone.innerHTML = ''; zone.hidden = true; return; }
     zone.hidden = false;
-    zone.innerHTML = '<div class="legende-corps"><p class="legende-titre">' + esc(typo(pas.titre)) + '</p><p class="legende-texte">' + esc(typo(pas.legende)) + '</p>' +
+    /* Sur un petit écran la légende se replie sur une ligne (son titre et le début du texte) : un bouton,
+       ou le premier défilement de l'écran. Sur tablette, ce bouton n'est pas affiché. */
+    var reduite = !!ui.legendeReduite;
+    zone.className = 'legende' + (reduite ? ' legende--reduite' : '');
+    zone.innerHTML = '<div class="legende-corps" data-action="legende_corps"><p class="legende-titre">' + esc(typo(pas.titre)) + '</p><p class="legende-texte">' + esc(typo(pas.legende)) + '</p>' +
       (pas.replique ? '<p class="legende-replique">' + esc(typo(pas.replique)) + '</p>' : '') + '</div>' +
-      '<button type="button" class="legende-fermer" data-action="legende_fermer" aria-label="Fermer la légende">' + picto('croix', 18) + '</button>';
+      '<div class="legende-outils"><button type="button" class="legende-plier" data-action="legende_plier" aria-expanded="' + !reduite + '" aria-label="' +
+      (reduite ? 'Déplier la légende' : 'Replier la légende') + '"><svg class="picto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
+      (reduite ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6') + '"/></svg></button>' +
+      '<button type="button" class="legende-fermer" data-action="legende_fermer" aria-label="Fermer la légende">' + picto('croix', 18) + '</button></div>';
+  }
+  function petitEcran() { return !!(racine.matchMedia && racine.matchMedia('(max-width: 700px)').matches); }
+  function replierLegendeAuDefilement() {
+    if (ui.mode !== 'recit' || !ui.legende || ui.legendeReduite || !petitEcran()) { return; }
+    ui.legendeReduite = true; ui.legendeAuto = true; rendreLegende(); mesurerBas();
   }
   function rendreRegie() {
     var zone = doc.getElementById('regie'), etat = ui.etat, recit = ui.mode === 'recit';
@@ -224,8 +237,8 @@
       zone.innerHTML = '<button type="button" class="regie-pastille" data-action="regie_plier" aria-expanded="false">Régie</button>';
       return;
     }
-    zone.className = 'regie';
-    var s = '<span class="regie-label">Démonstrateur — famille fictive</span><span class="regie-date">' + esc(dateRegie(etat.date)) + '</span>';
+    zone.className = 'regie ' + (recit ? 'regie--recit' : 'regie--libre');
+    var s = '<span class="regie-qui"><span class="regie-label">Démonstrateur — famille fictive</span><span class="regie-date">' + esc(dateRegie(etat.date)) + '</span></span>';
     s += '<span class="regie-groupe" role="group" aria-label="Mode"><button type="button" class="regie-btn" data-action="regie_mode" data-arg="recit" aria-pressed="' + recit + '">Récit</button>' +
       '<button type="button" class="regie-btn" data-action="regie_mode" data-arg="libre" aria-pressed="' + !recit + '">Libre</button></span>';
     if (recit) {
@@ -375,7 +388,10 @@
       case 'regie_defaire': defaire(); break;
       case 'regie_plier': ui.regie = !ui.regie; rendreRegie(); rendreLegende(); mesurerBas(); break;
       case 'legende_fermer': ui.legende = false; rendreLegende(); rendreRegie(); mesurerBas(); break;
-      case 'legende_ouvrir': ui.legende = true; rendreLegende(); rendreRegie(); mesurerBas(); break;
+      case 'legende_plier': ui.legendeReduite = !ui.legendeReduite; ui.legendeAuto = false; rendreLegende(); mesurerBas();
+        var lp = doc.querySelector('.legende-plier'); if (lp) { lp.focus(); } break;
+      case 'legende_corps': if (ui.legendeReduite) { ui.legendeReduite = false; ui.legendeAuto = false; rendreLegende(); mesurerBas(); } break;
+      case 'legende_ouvrir': ui.legende = true; ui.legendeReduite = false; ui.legendeAuto = false; rendreLegende(); rendreRegie(); mesurerBas(); break;
       /* --- navigation, acteur */
       case 'acteur':
         ui.acteur = arg; ui.notes = {};
@@ -599,6 +615,8 @@
     doc.addEventListener('keydown', surTouche);
     racine.addEventListener('hashchange', surAncre);
     racine.addEventListener('resize', mesurerBas);
+    var ecranEl = doc.getElementById('ecran');
+    ['touchmove', 'wheel'].forEach(function (nom) { ecranEl.addEventListener(nom, replierLegendeAuDefilement, { passive: true }); });
     minuteries.seconde = racine.setInterval(chaqueSeconde, 1000);
     var memoire = charger(), ancre = racine.location.hash.replace('#', '');
     if (memoire && memoire.mode === 'libre' && memoire.etat && memoire.etat.version === 1) {

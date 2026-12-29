@@ -28,7 +28,7 @@
         { texte: 'FRANCE', lon: 1.2, lat: 47.6, genre: 'terre' },
         { texte: 'ANGLETERRE', lon: -1.4, lat: 52.3, genre: 'terre' },
         { texte: 'IRLANDE', lon: -8.1, lat: 53.3, genre: 'terre' },
-        { texte: 'ÉCOSSE', lon: -4.3, lat: 57.0, genre: 'terre' },
+        { texte: 'ÉCOSSE', lon: -3.9, lat: 56.5, genre: 'terre' },
         { texte: 'ISLANDE', lon: -18.6, lat: 64.9, genre: 'terre' },
         { texte: 'Féroé', lon: -5.2, lat: 62.3, genre: 'ile' },
         { texte: 'Hébrides', lon: -10.6, lat: 58.2, genre: 'ile' },

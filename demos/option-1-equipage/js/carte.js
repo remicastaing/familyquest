@@ -147,10 +147,16 @@
       return 'M' + points.map(function (pt) { var z = P(c, pt[0], pt[1]); return n1(z[0]) + ' ' + n1(z[1]); }).join('L') + 'Z';
     }
     var terres = c.terres.map(function (tr) { return chemin(tr.points); });
-    s += '<g fill="#bfd8dc" stroke="#bfd8dc" stroke-width="' + n1(11 * k) + '" stroke-linejoin="round">';
-    terres.forEach(function (d) { s += '<path d="' + d + '"/>'; });
-    s += '</g><g fill="#e6d5a4" stroke="#16242e" stroke-width="' + n1(0.9 * k) + '" stroke-linejoin="round">';
-    terres.forEach(function (d) { s += '<path d="' + d + '"/>'; });
+    var tracesTerres = terres.map(function (d) { return '<path d="' + d + '"/>'; }).join('');
+    /* la ligne de sonde : un filet bleu-gris au bord du haut-fond, comme sur une carte du large */
+    s += '<g fill="none" stroke="#8fb4bb" stroke-width="' + n1(12.6 * k) + '" stroke-linejoin="round">' + tracesTerres + '</g>';
+    s += '<g fill="#bfd8dc" stroke="#bfd8dc" stroke-width="' + n1(11 * k) + '" stroke-linejoin="round">' + tracesTerres + '</g>';
+    s += '<g fill="#e6d5a4">' + tracesTerres + '</g>';
+    /* l'estompe : une bande plus soutenue à l'intérieur du trait de côte, qui donne du corps aux terres */
+    s += '<clipPath id="' + id + '-terres">' + tracesTerres + '</clipPath>';
+    s += '<g clip-path="url(#' + id + '-terres)" fill="none" stroke="#d9c58c" stroke-width="' + n1(9 * k) + '" stroke-linejoin="round">' + tracesTerres + '</g>';
+    s += '<g fill="none" stroke="#16242e" stroke-width="' + n1(1.1 * k) + '" stroke-linejoin="round" stroke-linecap="round">' + tracesTerres + '</g>';
+    s += '<g fill="#e6d5a4" stroke="#16242e" stroke-width="' + n1(0.9 * k) + '">';
     (c.ilots || []).forEach(function (il) { var z = P(c, il[0], il[1]); s += '<circle cx="' + n1(z[0]) + '" cy="' + n1(z[1]) + '" r="' + n1(2.2 * k) + '"/>'; });
     s += '</g>';
 
@@ -158,7 +164,7 @@
     s += '<g font-family="Source Serif 4, Iowan Old Style, Palatino, Georgia, serif" fill="#4a5a63">';
     (c.sondes || []).forEach(function (so) {
       var z = P(c, so.lon, so.lat);
-      s += '<text x="' + n1(z[0]) + '" y="' + n1(z[1]) + '" font-size="' + n1(11 * k) + '" font-style="italic" text-anchor="middle" opacity="0.8">' + esc(so.texte) + '</text>';
+      s += '<text x="' + n1(z[0]) + '" y="' + n1(z[1]) + '" class="sonde" font-size="' + n1(11 * k) + '" font-style="italic" text-anchor="middle">' + esc(so.texte) + '</text>';
     });
     var nomsDEscale = def.points.map(function (pt) { return pt.nom.toLowerCase(); }).join('|');
     (c.noms || []).forEach(function (nm) {
@@ -169,7 +175,7 @@
       var z = P(c, ou.lon, ou.lat), mer = nm.genre === 'mer' || nm.genre === 'ocean';
       if (nm.genre === 'ile' && def.points.some(function (pt) { var q = P(c, pt.lon, pt.lat); return Math.abs(q[0] - z[0]) < 50 * k && Math.abs(q[1] - z[1]) < 26 * k; })) { return; }
       var taille = (nm.genre === 'ocean' ? 17 : (nm.genre === 'terre' ? 13 : 12)) * (nm.petit ? 0.85 : 1) * k;
-      s += '<text x="' + n1(z[0]) + '" y="' + n1(z[1]) + '" font-size="' + n1(taille) + '" text-anchor="middle"' +
+      s += '<text class="nom-' + (nm.genre === 'ocean' ? 'ocean' : (nm.genre === 'terre' ? 'terre' : 'mer')) + (nm.petit ? ' nom-petit' : '') + '" x="' + n1(z[0]) + '" y="' + n1(z[1]) + '" font-size="' + n1(taille) + '" text-anchor="middle"' +
         (mer ? ' font-style="italic"' : '') + (nm.genre === 'terre' ? ' letter-spacing="' + n1(1.6 * k) + '" fill="#16242e" opacity="0.72"' : '') + '>' + esc(nm.texte) + '</text>';
     });
     s += '</g>';
@@ -203,7 +209,7 @@
 
     /* points du dimanche */
     var points = etat.historique.filter(function (h) { return (h.traversee || 1) === t.numero; });
-    s += '<g font-family="IBM Plex Mono, ui-monospace, Menlo, monospace" font-size="' + n1(10.5 * k) + '">';
+    s += '<g class="points-dimanche" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace" font-size="' + n1(10.5 * k) + '">';
     points.forEach(function (h, i) {
       var th = sansChiffres ? Math.min(segs.length, i + 1) : Math.max(0, Math.min(segs.length, (h.cumul - t.departCumul) / t.etape));
       var z = pointSur(segs, th), b = 4.2 * k;
@@ -213,7 +219,7 @@
         var dernier = i >= points.length - 4 && !pres(z.x, z.y, 46) &&
           !reperes.some(function (q) { return Math.abs(q[0] - z.x) < 60 * k && Math.abs(q[1] - z.y) < 20 * k; });
         s += '<g class="point-dimanche" data-action="sillage" data-arg="' + h.semaine + '" tabindex="0" role="button" aria-label="' +
-          esc('Point du ' + FQ.dateCourte(h.date)) + '"><circle cx="' + n1(z.x) + '" cy="' + n1(z.y) + '" r="' + n1(16 * k) + '" fill="#fffdf7" fill-opacity="0.01"/>' + croix +
+          esc('Point du ' + FQ.dateCourte(h.date)) + '"><circle cx="' + n1(z.x) + '" cy="' + n1(z.y) + '" r="' + n1(22 * k) + '" fill="#fffdf7" fill-opacity="0.01"/>' + croix +
           (dernier ? '<text x="' + n1(z.x + 9 * k) + '" y="' + n1(z.y + 13 * k) + '" fill="#16242e" stroke="#d7e6e6" stroke-width="' + n1(3 * k) + '" paint-order="stroke">' +
             esc(FQ.dateCourte(h.date) + (sansChiffres ? '' : ' — ' + FQ.nombre(h.milles))) + '</text>' : '') + '</g>';
       } else { s += croix; }
@@ -233,8 +239,12 @@
       } else {
         s += '<circle cx="' + n1(z[0]) + '" cy="' + n1(z[1]) + '" r="' + n1(4.2 * k) + '" fill="#fffdf7" stroke="#9c1a5b" stroke-width="' + n1(1.5 * k) + '"/>';
       }
-      var long = pt.nom.length >= 17 ? ' class="nom-long"' : '';        /* un nom long n'est pas grossi sur petit écran : il sortirait du cadre */
       var cote = COTE[t.numero + ':' + pt.id] || COTE[pt.id] || 'o', sousLeBateau = !o.sansBateau && pres(z[0], z[1], 20);
+      /* un nom n'est pas grossi sur petit écran s'il devait sortir du cadre : trop long, ou trop près du bord */
+      var larg = pt.nom.length * 8.6 * k, bordO = ca.x + 9 * k, bordE = ca.x + ca.w - 9 * k;
+      var deborde = sousLeBateau ? (z[0] - larg / 2 < bordO || z[0] + larg / 2 > bordE)
+        : (cote.indexOf('e') >= 0 ? z[0] + 11 * k + larg > bordE : z[0] - 11 * k - larg < bordO);
+      var long = pt.nom.length >= 17 || deborde ? ' class="nom-long"' : '';
       if (sousLeBateau) {
         s += '<text' + long + ' x="' + n1(z[0]) + '" y="' + n1(z[1] + 24 * k) + '" text-anchor="middle" fill="#16242e" stroke="#f3eee1" stroke-opacity="0.85" stroke-width="' + n1(3.4 * k) +
           '" paint-order="stroke" stroke-linejoin="round"' + (i === vue.segment + 1 && !vue.arrivee ? ' font-weight="600"' : '') + '>' + esc(pt.nom) + '</text>';
@@ -294,7 +304,7 @@
       var titre = 'De ' + def.de + ' à ' + def.a, l2 = 'Traversée ' + t.numero + ' — ' + def.nom,
         l3 = sansChiffres ? '' : 'une étape : ' + FQ.nombre(t.etape) + ' milles',
         lg = Math.max(titre.length * 7.7, l2.length * 6.1, 150) * k, ht = (l3 ? 68 : 50) * k;
-      s += '<g font-family="Source Serif 4, Iowan Old Style, Palatino, Georgia, serif">' +
+      s += '<g class="cartouche-carte" font-family="Source Serif 4, Iowan Old Style, Palatino, Georgia, serif">' +
         '<rect x="' + n1(cz[0]) + '" y="' + n1(cz[1]) + '" width="' + n1(lg + 22 * k) + '" height="' + n1(ht) + '" fill="#f3eee1" stroke="#16242e" stroke-width="' + n1(1 * k) + '"/>' +
         '<rect x="' + n1(cz[0] + 3 * k) + '" y="' + n1(cz[1] + 3 * k) + '" width="' + n1(lg + 16 * k) + '" height="' + n1(ht - 6 * k) + '" fill="none" stroke="#16242e" stroke-width="' + n1(0.5 * k) + '"/>' +
         '<text x="' + n1(cz[0] + 11 * k) + '" y="' + n1(cz[1] + 22 * k) + '" font-size="' + n1(14 * k) + '" font-weight="600" fill="#16242e">' + esc(titre) + '</text>' +

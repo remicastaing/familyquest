@@ -1016,12 +1016,14 @@
     var phrase = S.constat && /noté|réglé|invité|dort|réveille|Entre|moins|scann|étiquette/i.test(S.constat) ? S.constat : "L'Atelier s'ouvre ensemble.";
     var s = '<section class="atelier">' + A.entete("L'Atelier", phrase) + '<div class="atelier-sections">';
     /* habitants */
-    s += '<section class="carte-papier" id="at-habitants"><h2>Les habitants</h2><div class="at-habitants">';
+    s += '<section class="carte-papier at-accueil" id="at-habitants"><figure class="at-vignette">' +
+      C.dessiner(e, { id: "at", affiche: true, sansNoms: true, titre: "La Vallée des " + e.famille.nom + ", aujourd'hui" }) +
+      '<figcaption class="nom-main">' + h("La Vallée des " + e.famille.nom) + '</figcaption></figure><div class="at-accueil-texte"><h2>Les habitants</h2><div class="at-habitants">';
     res.forEach(function (x) {
       var age = M.age(x.naissance, e.date);
       s += '<div class="at-habitant">' + A.med(x, { gardien: e.gardien === x.id }) + '<p class="prenom">' + h(x.prenom) + '</p><p class="aide">' + h(x.adulte ? "adulte" : X.lettres(age) + " ans") + "<br>" + h("ruban " + X.ruban(x)) + "</p></div>";
     });
-    s += "</div>" + A.simule("chacun dessine sa marque au doigt — ici, les marques sont fournies") + '<p class="aide">Ni visage ni photo : un ruban et une marque. La couleur seule ne suffit jamais.</p></section>';
+    s += "</div>" + A.simule("chacun dessine sa marque au doigt — ici, les marques sont fournies") + '<p class="aide">Ni visage ni photo : un ruban et une marque. La couleur seule ne suffit jamais.</p></div></section>';
     /* présence */
     s += '<section class="carte-papier' + (S.vue === "presence" ? " est-montree" : "") + '" id="at-presence"><h2>La présence</h2><div class="presence-cadre"><table class="presence"><thead><tr><th></th>';
     JOURS1.forEach(function (j, i) { s += '<th scope="col"><abbr title="' + X.JOURS[i] + '">' + j + "</abbr></th>"; });

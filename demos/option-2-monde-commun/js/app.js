@@ -24,7 +24,7 @@
     ecran: "vallee", vue: null,
     sel: [], attente: null, feuille: null, poser: null, cueillette: null,
     carnet: null, onglet: "journal", v: {}, nuit: false, oreille: false,
-    regieRepliee: false, legendeFermee: false, grainVu: "geste"
+    regieRepliee: false, legendeFermee: false, legendeEtendue: false, grainVu: "geste"
   };
   A.S = S;
   A.TABLEAUX = TABLEAUX;
@@ -318,10 +318,24 @@
     el.hidden = false;
     var accueil = S.pas === 1 && S.tableau === 0 ? '<p class="legende-accueil"><b>Le Monde commun.</b> Une famille, une vallée dessinée : chaque coup de main, de qui que ce soit, y apporte du bois pour tous, et personne n\'a de score. ' +
       '<b>Suivant ▶</b> fait avancer le récit des Lefèvre, un an en trente pas ; toucher un visage ou un besoin du jour, c\'est jouer à leur place.</p>' : "";
-    el.innerHTML = '<div class="legende-texte">' + accueil + '<p class="legende-quand">' + h(X.maj(r.quand)) + points + '</p><p class="legende-recit">' + h(r.legende) +
+    el.className = "legende";
+    el.innerHTML = '<div class="legende-texte" id="legende-texte">' + accueil + '<p class="legende-quand">' + h(X.maj(r.quand)) + points + '</p><p class="legende-recit">' + h(r.legende) +
       (r.replique ? ' <span class="legende-replique">' + h(r.replique) + "</span>" : "") + "</p>" +
       (S.passage ? '<p class="legende-passage"><b>Un passage : la Vallée s\'efface d\'un cran.</b> <span>' + h(X.phrases["grain_fait_" + S.passage]) + "</span></p>" : "") + "</div>" +
-      '<button type="button" class="legende-fermer" data-action="fermer-legende" aria-label="Fermer la légende">×</button>';
+      '<div class="legende-boutons"><button type="button" class="legende-fermer" data-action="fermer-legende" aria-label="Fermer la légende">×</button>' +
+      '<button type="button" class="legende-etendre" data-action="etendre-legende" aria-controls="legende-texte" aria-expanded="' + !!S.legendeEtendue + '" aria-label="' +
+      (S.legendeEtendue ? "Réduire la légende" : "Lire toute la légende") + '">' + (S.legendeEtendue ? "▴" : "▾") + "</button></div>";
+    ajusterLegende();
+  }
+  /* Sur un petit écran la légende se tient à quelques lignes ; si le texte
+     est coupé, un bouton la déplie. Rien ne se replie quand tout tient. */
+  function ajusterLegende() {
+    var el = document.getElementById("legende"), t = document.getElementById("legende-texte");
+    if (!el || el.hidden || !t) return;
+    el.classList.remove("est-etendue");
+    var coupee = t.scrollHeight > t.clientHeight + 3;
+    el.classList.toggle("est-repliable", coupee);
+    el.classList.toggle("est-etendue", coupee && !!S.legendeEtendue);
   }
   function regie() {
     var el = document.getElementById("regie");
@@ -436,10 +450,14 @@
     S.constat = M.enBrume(S.etat) ? X.phrases.brume : ""; S.dit = null; S.gain = null;
     A.rendre();
   };
-  ACT.reinitialiser = function () { effacer(); S.grainVu = "geste"; S.regieRepliee = false; S.oreille = false; A.allerAuPas(1, 0); };
+  ACT.reinitialiser = function () { effacer(); S.grainVu = "geste"; S.regieRepliee = false; S.legendeEtendue = false; S.oreille = false; A.allerAuPas(1, 0); };
   ACT["replier-regie"] = function () { S.regieRepliee = true; A.rendre(); };
   ACT["deplier-regie"] = function () { S.regieRepliee = false; A.rendre(); };
   ACT["fermer-legende"] = function () { S.legendeFermee = true; A.rendre(); };
+  ACT["etendre-legende"] = function () {
+    S.legendeEtendue = !S.legendeEtendue; legende(); mesurerLegende();
+    var b = document.querySelector(".legende-etendre"); if (b) b.focus();
+  };
   ACT["fermer-feuille"] = function () { S.feuille = null; A.arreter("sablier"); A.rendre(); };
   ACT.oreille = function () { S.oreille = !S.oreille; A.rendre(); };
   ACT.lune = function () { S.nuit = !S.nuit; if (S.ecran !== "vallee") return A.aller("vallee"); A.rendre(); };
@@ -473,7 +491,7 @@
     }
     if (el.disabled) return;
     var nom = el.getAttribute("data-action");
-    var regieOuOutil = !!cible(e, "data-regie") || el.closest("#regie") || nom === "oreille" || nom === "fermer-legende";
+    var regieOuOutil = !!cible(e, "data-regie") || el.closest("#regie") || nom === "oreille" || nom === "fermer-legende" || nom === "etendre-legende";
     if (S.oreille && !regieOuOutil && el.getAttribute("data-dit")) { A.dire(el); return; }
     if (ACT[nom]) ACT[nom](el, e);
   }
@@ -519,7 +537,7 @@
       if (el && S.feuille) S.feuille[el.getAttribute("data-saisie")] = el.value;
       else if (el) S.v[el.getAttribute("data-saisie")] = el.value;
     });
-    racine.addEventListener("resize", mesurerLegende);
+    racine.addEventListener("resize", function () { ajusterLegende(); mesurerLegende(); });
     racine.addEventListener("hashchange", function () { if (lireHash()) { sauver(); A.rendre(); } });
 
     var garde = relire();

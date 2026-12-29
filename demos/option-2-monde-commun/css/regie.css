@@ -41,6 +41,9 @@
   max-height: 34vh; overflow-y: auto;
 }
 .legende-texte { flex: 1; min-width: 0; }
+.legende-boutons { flex: none; display: flex; flex-direction: column; gap: 4px; margin: -4px -4px 0 0; }
+.legende-etendre { display: none; }
+.legende.est-repliable .legende-etendre { display: block; }
 .legende-quand { font-weight: 700; color: #f2b24a; font-size: 13px; letter-spacing: .03em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
 .legende-tableaux { display: inline-flex; gap: 5px; }
 .legende-tableaux i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #f2b24a; }
@@ -52,17 +55,20 @@
 .legende-passage b { font-size: 12px; letter-spacing: .03em; text-transform: uppercase; color: #5b5247; }
 .legende-passage span { font: 600 16px/1.3 Fraunces, Georgia, serif; }
 .legende-replique { font-style: italic; color: #d9dde2; }
-.legende-fermer {
-  flex: none; width: 44px; height: 44px; margin: -4px -4px 0 0; background: none; color: #f2f2f0; border: 1px solid #4a525d; border-radius: 8px;
+.legende-fermer, .legende-etendre {
+  flex: none; width: 44px; height: 44px; background: none; color: #f2f2f0; border: 1px solid #4a525d; border-radius: 8px;
   font: 400 22px/1 system-ui, sans-serif;
 }
+.legende-etendre { font-size: 16px; }
+.legende-fermer:hover, .legende-etendre:hover { background: #38404a; }
+.legende :focus-visible { outline: 3px solid #f2b24a; outline-offset: 1px; }
 
 /* Téléphone : la régie tient sur deux lignes, sans défilement. Première
    ligne : étiquette, date, mode, repli ; seconde : la navigation. */
 @media (max-width: 700px) {
-  body:not(.regie-repliee) { --regie: 106px; }
+  body:not(.regie-repliee) { --regie: 100px; }
   .regie:not(.est-repliee) {
-    height: 106px; flex-wrap: wrap; align-content: flex-start; gap: 4px 5px; padding: 5px 6px;
+    height: 100px; flex-wrap: wrap; align-content: flex-start; gap: 4px 5px; padding: 4px 6px;
     font-size: 12.5px; overflow: hidden; white-space: nowrap;
   }
   .regie:not(.est-repliee)::after { content: ""; flex: 0 0 100%; height: 0; order: 1; }
@@ -76,7 +82,17 @@
   .regie-pas { min-width: 44px; }
   .regie-aller { flex: 1 1 56px; min-width: 56px; }
   .regie-aller select { width: 100%; min-width: 0; }
-  .legende { font-size: 14px; max-height: 34vh; }
+  /* La légende se tient à cinq lignes ; si elle est plus longue, le bouton ▾
+     la déplie (et ▴ la replie). Elle reste dans le flux : rien n'est recouvert. */
+  .legende { font-size: 14px; line-height: 1.38; max-height: 46vh; padding: 6px 8px 6px 12px; gap: 8px; }
+  .legende-boutons { margin: 0; }
+  .legende:not(.est-etendue) { overflow: hidden; }
+  .legende:not(.est-etendue) .legende-texte { max-height: 97px; overflow: hidden; }
+  .legende.est-repliable:not(.est-etendue) .legende-texte {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent);
+  }
+  .legende-quand { font-size: 12px; }
+  .legende-accueil { margin-bottom: 6px; padding-bottom: 6px; }
 }
 /* Petits téléphones : la seconde ligne doit encore tenir entière. */
 @media (max-width: 380px) {

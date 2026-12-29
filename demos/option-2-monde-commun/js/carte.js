@@ -134,9 +134,9 @@
     return '<text x="' + n(x) + '" y="' + n(y) + '" text-anchor="middle" class="' + classe + '"' + (plus || "") + ">" + ech(texte) + "</text>";
   }
   function chiffre(x, y, nombre, picto) {
-    var t = String(nombre), w = 20 + t.length * 10.5;
-    return en(x, y, '<rect x="' + n(-w / 2) + '" y="-12" width="' + n(w) + '" height="23" rx="11.5" fill="' + PAPIER + '" stroke="' + BROU + '" stroke-width="1.2"/>' +
-      (picto || "") + '<text x="' + (picto ? 6 : 0) + '" y="5.5" text-anchor="middle" class="c-chiffre">' + t + "</text>");
+    var t = String(nombre), w = 22 + t.length * 12;
+    return en(x, y, '<rect x="' + n(-w / 2) + '" y="-14" width="' + n(w) + '" height="27" rx="13.5" fill="' + PAPIER + '" stroke="' + BROU + '" stroke-width="1.3"/>' +
+      (picto || "") + '<text x="' + (picto ? 6 : 0) + '" y="6" text-anchor="middle" class="c-chiffre">' + t + "</text>");
   }
   function ruban(x, y, texte, vide) {
     var w = Math.max(44, texte.length * 6.6 + 18);
@@ -426,7 +426,7 @@
       var q = placeFleur(i, v), de = H(f.de), a = H(f.a);
       var dit = "De " + de.prenom + " à " + a.prenom + ", " + X.dateCourte(f.date) + ".";
       fleursSvg += "<g" + touche(o, "bulle", dit, ' data-voix="' + ech(f.voix || "") + '" data-de="' + f.de + '" data-a="' + f.a + '"') +
-        ' transform="translate(' + n(q[0]) + " " + n(q[1]) + ')">' + '<circle r="9" fill="transparent" stroke="none"/>' + G.fleur(de, a, rang[f.de] || 0) +
+        ' transform="translate(' + n(q[0]) + " " + n(q[1]) + ')">' + '<circle r="13" fill="transparent" stroke="none"/>' + G.fleur(de, a, rang[f.de] || 0) +
         (f.ecoutee ? "" : c(6, -7, 2.2, PAPIER, 'stroke="' + BROU + '" stroke-width="0.8"')) + "</g>";
     });
 
@@ -450,8 +450,8 @@
       var x = q[0] + Math.cos(perp) * dec, y = q[1] + Math.sin(perp) * dec, h = H(f.habitants[0]);
       var dit = "J'ai vu que… — " + X.prenoms(e, f.habitants) + ", " + X.dateCourte(f.date) + ".";
       pas += "<g" + touche(o, "bulle", dit, ' data-voix="' + ech(f.voix || "") + '" data-de="' + f.habitants[0] + '"') + ' transform="translate(' + n(x) + " " + n(y) + ')">' +
-        '<circle r="15" fill="transparent" stroke="none"/>' + G.empreinte(h, q[2] + 90) +
-        en(Math.cos(perp) * 10.5, Math.sin(perp) * 10.5, G.pastille(h, 4.6)) + "</g>";
+        '<circle r="17" fill="transparent" stroke="none"/>' + G.empreinte(h, q[2] + 90) +
+        en(Math.cos(perp) * 11.5, Math.sin(perp) * 11.5, G.pastille(h, 5.6)) + "</g>";
     });
 
     /* — lanternes : tous les 36 px le long des sentiers visibles — */
@@ -478,7 +478,7 @@
     if (ui.tas || o.jusqua || o.affiche) {
       tas += "<g" + touche(o, "", X.maj(X.enLettres(e.matieres.buches, "bûche")) + ".") + ' transform="translate(410 385)"><rect x="-28" y="-50" width="56" height="56" fill="transparent" stroke="none"/>' +
         tasBois(niveauBois(e.matieres.buches)) + "</g>";
-      tas += "<g" + touche(o, ui.reparation ? "pierres" : "", X.maj(X.enLettres(e.matieres.pierres, "pierre")) + ".") + ' transform="translate(290 390)"><rect x="-36" y="-44" width="62" height="62" fill="transparent" stroke="none"/>' +
+      tas += "<g" + touche(o, ui.reparation ? "pierres" : "", X.maj(X.enLettres(e.matieres.pierres, "pierre")) + ".") + ' transform="translate(290 390)"><rect x="-40" y="-46" width="70" height="68" fill="transparent" stroke="none"/>' +
         tasPierres(niveauPierres(e.matieres.pierres)) + "</g>";
       if (ui.chiffres && !o.affiche && !o.jusqua) {
         labels += chiffre(410, 404, e.matieres.buches) + chiffre(290, 409, e.matieres.pierres) + chiffre(350, 392, e.matieres.braises);
@@ -489,9 +489,9 @@
     var ch = T.chantier;
     if (!o.jusqua) {
       if (etc.etat === "aucun") {
-        poser(ch[1], "<g" + touche(o, "aller-chantier", X.phrases.pas_de_chantier) + ' transform="translate(' + ch[0] + " " + ch[1] + ')"><rect x="-36" y="-30" width="76" height="46" fill="transparent" stroke="none"/>' + piquets() + "</g>");
+        poser(ch[1], "<g" + touche(o, "aller-chantier", X.phrases.pas_de_chantier) + ' transform="translate(' + ch[0] + " " + ch[1] + ')"><rect x="-36" y="-44" width="76" height="62" fill="transparent" stroke="none"/>' + piquets() + "</g>");
       } else if (etc.etat === "reel") {
-        poser(ch[1], "<g" + touche(o, "aller-chantier", X.phrases.chantier_reel) + ' transform="translate(' + ch[0] + " " + ch[1] + ')"><rect x="-36" y="-40" width="76" height="56" fill="transparent" stroke="none"/>' + piquets() +
+        poser(ch[1], "<g" + touche(o, "aller-chantier", X.phrases.chantier_reel) + ' transform="translate(' + ch[0] + " " + ch[1] + ')"><rect x="-36" y="-46" width="76" height="64" fill="transparent" stroke="none"/>' + piquets() +
           trait(p("M0 4v-26", null, 'stroke-width="2" stroke="' + BOIS + '"') + r(-15, -40, 30, 19, PAPIER, 2) + p("M-9-34h18M-9-29h12", null, 'stroke-width="1"'), 1.2) + "</g>");
       } else {
         var part = etc.buches.cout ? etc.buches.a / etc.buches.cout : 1;

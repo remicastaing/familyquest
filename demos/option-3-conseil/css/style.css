@@ -488,6 +488,17 @@ textarea.champ { font-family: var(--main); font-size: 24px; line-height: 1.15; r
 .reparation-choisie .main { font-size: 30px; }
 .pause-page .choix.membres { justify-content: center; }
 
+/* --- tablette tenue debout (entre le téléphone et la tablette en paysage) --- */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .bandeau { grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; padding: 0 12px; }
+  .enseigne strong { font-size: 18px; }
+  .onglets a { padding: 0 9px; font-size: 17px; }
+  .table { padding: 20px 22px 28px; }
+  .rang { gap: 16px; padding: 0 14px; }
+  .centre { grid-template-columns: minmax(200px, 250px) minmax(0, 1fr) 130px; grid-template-areas: "defi bougie boite" "question question question"; padding: 0 14px; column-gap: 14px; row-gap: 14px; }
+  .adultes-ecran { grid-template-columns: 200px 1fr; }
+}
+
 /* --- téléphone --- */
 @media (max-width: 760px) {
   body { font-size: 16px; }
@@ -539,6 +550,7 @@ textarea.champ { font-family: var(--main); font-size: 24px; line-height: 1.15; r
   .volets button { white-space: nowrap; border-left: 0; border-bottom: 4px solid transparent; font-size: 16px; }
   .volets button[aria-current] { border-bottom-color: var(--encre); }
   .volet { padding: 14px 10px 24px; }
+  .grille-presence { overflow-x: auto; }
   .grille-presence th[scope="row"] { min-width: 44px; width: 44px; padding: 0; text-align: center; font-size: 12px; line-height: 1.1; }
   .grille-presence th[scope="row"] .marque { margin: 0 auto; display: grid; }
   .grille-presence th[scope="row"] .qui-est { display: block; overflow: hidden; text-overflow: clip; }

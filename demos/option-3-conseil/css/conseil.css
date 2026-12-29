@@ -100,7 +100,8 @@
 .texte-president .geste { display: block; font-family: var(--texte); font-size: 16px; font-style: italic; color: var(--encre-douce); margin: .35em 0; line-height: 1.3; }
 .carton .rappel { font-family: var(--titre); font-size: 22px; line-height: 1.25; margin: 0; }
 .copilote { margin: 0; font-size: 16px; }
-.roles-pupitre { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: 6px 12px; }
+/* Les rôles : deux par colonne, la colonne prenant la largeur de son plus long insigne. */
+.roles-pupitre { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-rows: auto auto; grid-auto-flow: column; grid-auto-columns: minmax(0, max-content); justify-content: start; gap: 6px 20px; }
 .roles-pupitre li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; font-size: 14px; min-width: 0; }
 .roles-pupitre b { font-weight: 400; padding-left: 2px; }
 .scene { background: var(--nuit-claire); border-radius: 8px; margin: 14px 0 12px; padding: 18px 22px 18px; overflow: auto; min-height: 0; scroll-padding: 16px; }
@@ -294,6 +295,14 @@
 .dix-jeux li { font-size: 26px; }
 .comme { margin: 12px 0 0; }
 
+@media (min-width: 761px) and (max-width: 1000px) {
+  .chapelet { gap: 12px; padding: 0 10px; }
+  .chapelet li { font-size: 14px; letter-spacing: -.01em; }
+  .horloge { width: 176px; }
+  .trois-zones { grid-template-columns: 38% minmax(0, 1fr) 19%; }
+  .roles-pupitre { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .cartes-personnes { grid-template-columns: 1fr; }
+}
 @media (max-width: 760px) {
   .deux { grid-template-columns: 1fr; }
   .roles-semaine li { grid-template-columns: 1fr 34px 1fr; }
@@ -314,7 +323,7 @@
   .texte-president, .texte-president.long { font-size: 20px; line-height: 1.3; }
   .texte-president .geste { font-size: 15px; }
   .carton .rappel { font-size: 20px; }
-  .roles-pupitre { gap: 4px 8px; margin: 0; }
+  .roles-pupitre { gap: 4px 14px; margin: 0; }
   .scene { margin: 8px 0; padding: 14px 12px; overflow: visible; }
   .colonne-sablier { overflow: visible; }
   .pied { min-height: 64px; flex: none; padding: 6px 8px; gap: 4px; }

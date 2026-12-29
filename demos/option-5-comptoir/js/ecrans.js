@@ -249,7 +249,7 @@
     s += '<div class="colonnes-points" role="group" aria-label="Colonnes">';
     ids.forEach(function (id) {
       s += '<button type="button" class="point" data-a="colonne" data-id="' + id + '" aria-pressed="' + (id === courante) + '" aria-label="Colonne ' + h(de(id)) + '">' +
-        CU.cachetDe(id, { taille: 28, choisi: id === courante }) + '</button>';
+        CU.cachetDe(id, { taille: 28, choisi: id === courante }) + '<span class="point__nom" aria-hidden="true">' + h(prenom(id)) + '</span></button>';
     });
     s += '</div>';
     s += '<div class="colonnes colonnes--' + ids.length + '">';
@@ -262,7 +262,7 @@
         s += '<section class="libres"><h2 class="libres__titre">Lignes sans titulaire cette semaine</h2><div class="libres__liste">';
         libres.forEach(function (l) {
           var c = CAT.lignes[l], fait = e.jour.lignes[l];
-          s += '<div class="libre"><span>' + h(c.nom) + ' ' + I.brique(15) + '<span class="chiffre">' + c.valeur + '</span></span>' +
+          s += '<div class="libre"><span class="libre__nom">' + h(c.nom) + '</span><span class="ligne__valeur" aria-label="' + pluriel(c.valeur, 'brique') + '">' + I.brique(16) + '<span class="chiffre">' + c.valeur + '</span></span>' +
             (fait ? '<span class="ligne__etat">fait par ' + h(prenom(fait)) + '</span>' : btn('ligne-faite', 'Fait', { l: l }, 'btn--mini btn--brique')) + '</div>';
         });
         s += '</div></section>';

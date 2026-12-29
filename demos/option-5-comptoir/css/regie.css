@@ -32,8 +32,8 @@
 /* Téléphone : la régie tient sur deux lignes, sans défilement. Ligne 1 : étiquette et date, Récit / Libre,
    Réinitialiser, replier. Ligne 2 : les pas du Récit (ou « Jour suivant », « Semaine suivante » en mode Libre) et « Aller à… ». */
 @media (max-width: 760px) {
-  :root { --regie-h: 100px; }
-  .regie { flex-wrap: wrap; align-content: center; gap: 4px 6px; height: 100px; padding: 0 6px; overflow: hidden; font-size: 13.5px; }
+  :root { --regie-h: 96px; }
+  .regie { flex-wrap: wrap; align-content: center; gap: 4px 6px; height: 96px; padding: 0 6px; overflow: hidden; font-size: 13.5px; }
   .regie::after { content: ''; order: 2; flex: 0 0 100%; height: 0; }
   .regie__identite, .regie__mode, .regie [data-a="reinitialiser"], .regie .regie__plier { order: 1; }
   .regie__pas, .regie__aller, .regie [data-a="jour-suivant"], .regie [data-a="semaine-suivante"] { order: 3; }

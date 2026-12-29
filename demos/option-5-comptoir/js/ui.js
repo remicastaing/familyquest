@@ -223,10 +223,12 @@
   function rendreBandeau() {
     var e = A.etat, ids = e.membres.map(function (m) { return m.id; });
     var s = '<div class="bandeau__titre"><span class="bandeau__nom">Le Comptoir</span></div>';
-    s += '<p class="bandeau__date"><span class="bandeau__jour">' + h(dt.dateLongue(e.horloge.date)) + '</span> <span class="bandeau__config">' +
+    /* l'année se détache : au téléphone, elle ne se lit que dans la régie */
+    var jour = dt.dateLongue(e.horloge.date), coupe = jour.lastIndexOf(' ');
+    s += '<p class="bandeau__date"><span class="bandeau__jour">' + h(jour.slice(0, coupe)) + '<span class="bandeau__an">' + h(jour.slice(coupe)) + '</span></span> <span class="bandeau__config">' +
       (e.comptoir.ferme ? 'comptoir fermé' : h(nomConfig(e))) + '</span></p>';
     var courant = A.qui ? cachetDe(A.qui, { taille: 40, choisi: true, filet: '#F4EFE3' }) + '<span>' + h(prenom(A.qui)) + '</span>'
-      : '<span class="qui__personne">?</span><span>Qui touche ?</span>';
+      : '<span class="qui__personne">?</span><span>Qui touche\u00a0?</span>';
     s += '<div class="qui' + (A.ui.feuilleQui ? ' qui--ouverte' : '') + '">';
     s += '<button type="button" class="qui__resume" data-a="qui-feuille" aria-expanded="' + (!!A.ui.feuilleQui) + '">' + courant + '</button>';
     s += '<div class="qui__liste" role="group" aria-label="Qui touche ?"><span class="qui__titre">Qui touche ?</span>';
@@ -267,7 +269,9 @@
     if (!A.legendeOuverte) {
       return '<button type="button" class="legende-rappel" data-a="legende-ouvrir">Légende</button>';
     }
-    s += '<aside class="legende" aria-label="Légende du pas en cours">';
+    /* au téléphone, la légende tient en deux lignes ; un chevron la déplie (au pas 1, elle s'ouvre entière : c'est l'accueil) */
+    var entiere = A.legendeEntiere === null || A.legendeEntiere === undefined ? (A.mode === 'recit' && A.pas === 1) : A.legendeEntiere;
+    s += '<aside class="legende' + (entiere ? '' : ' legende--courte') + '" aria-label="Légende du pas en cours"><div class="legende__corps">';
     if (A.mode === 'recit') {
       s += '<p class="legende__titre"><span class="legende__pas">Pas ' + A.pas + ' sur ' + D.recit.pas.length + '</span> ' + h(p.titre) + '</p>';
       s += '<p class="legende__texte">' + h(p.legende) + (p.replique ? ' <span class="legende__replique">' + h(p.replique) + '</span>' : '') + '</p>';
@@ -282,6 +286,7 @@
       s += '<p class="legende__titre"><span class="legende__pas">Mode Libre</span> ' + (A.libreDepuis ? 'à partir du pas ' + A.libreDepuis + ' — ' + h(D.recit.pas[A.libreDepuis - 1].titre) : '') + '</p>';
       s += '<p class="legende__texte">Touche un cachet, puis ce que tu veux : le comptoir accepte ou refuse, avec ses mots.<span class="legende__plus"> « Jour suivant » fait passer la validation de 21 h. « Récit » reprend l\u2019histoire.</span></p>';
     }
+    s += '</div><button type="button" class="legende__suite" data-a="legende-suite" aria-expanded="' + entiere + '" aria-label="' + (entiere ? 'Réduire la légende' : 'Lire toute la légende') + '">' + I.picto('chevron', 20) + '</button>';
     s += '<button type="button" class="legende__fermer" data-a="legende-fermer" aria-label="Fermer la légende">' + I.picto('croix', 20) + '</button></aside>';
     return s;
   }
@@ -338,6 +343,14 @@
     });
     document.documentElement.style.setProperty('--bas', Math.round(bas) + 'px');
   }
+  /* le chevron de la légende ne s'affiche que s'il y a quelque chose à déplier (la feuille de style ne le montre qu'au téléphone) */
+  function mesurerLaLegende() {
+    var l = document.querySelector('.legende'), c, courte;
+    if (!l) { return; }
+    c = l.querySelector('.legende__corps');
+    courte = l.classList.contains('legende--courte');
+    if (!courte || l.querySelector('.legende__accueil') || (c && c.scrollHeight > c.clientHeight + 2)) { l.classList.add('legende--depliable'); }
+  }
   function rendre(enHaut) {
     var actif = cleFocus(document.activeElement), y = racine.pageYOffset;
     var ecran = CU.ecrans[A.ecran] || CU.ecrans.ardoise;
@@ -349,6 +362,7 @@
     document.getElementById('pied').innerHTML = rendrePied();
     document.getElementById('legende').innerHTML = rendreLegende();
     document.getElementById('regie').innerHTML = rendreRegie();
+    mesurerLaLegende();
     mesurerLeBas();
     var dz = document.getElementById('dialogue'), dia = A.dialogue && CU.dialogues[A.dialogue.type];
     dz.innerHTML = dia ? '<div class="dialogue-fond" data-a="dialogue-fond"><div class="dialogue dialogue--' + A.dialogue.type + '" role="dialog" aria-modal="true" aria-labelledby="dialogue-titre" tabindex="-1">' +
@@ -402,6 +416,11 @@
   X['avis-fermer'] = function () { A.avis = null; rendreAvis(); };
   X['legende-fermer'] = function () { A.legendeOuverte = false; rendre(); };
   X['legende-ouvrir'] = function () { A.legendeOuverte = true; rendre(); };
+  X['legende-suite'] = function () {
+    var l = document.querySelector('.legende');
+    A.legendeEntiere = !!(l && l.classList.contains('legende--courte'));
+    rendre();
+  };
   X['regie-plier'] = function () { A.regiePliee = !A.regiePliee; A.menuAller = false; rendre(); };
   X['mode'] = function (d) {
     A.menuAller = false;

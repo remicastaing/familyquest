@@ -36,6 +36,7 @@
     main: 'M12 3v10 M12 3l-3.5 3.5 M12 3l3.5 3.5 M5 14v4a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-4',
     plume: 'M4 20l1.5-5.5L16 4l4 4L9.5 18.5z M13.5 6.5l4 4 M4 20l5.5-1.5',
     croix: 'M6 6l12 12 M18 6L6 18',
+    chevron: 'M6 9l6 6 6-6',
     fleche: 'M5 12h14 M13 6l6 6-6 6',
     retourFleche: 'M19 12H5 M11 6l-6 6 6 6',
     imprimante: 'M7 8V3h10v5 M5 8h14a2 2 0 0 1 2 2v7h-4 M7 17H3v-7a2 2 0 0 1 2-2 M7 14h10v7H7z',
@@ -182,9 +183,11 @@
   /* ---- Escalier : six marches en coupe, numérotées ; le cachet sur la marche en cours ---- */
   function escalier(r, m, o) {
     o = o || {};
-    var L = 54, Hm = 19, x0 = 8, yBase = 164, W = x0 * 2 + L * 6, s;
+    var L = 56, Hm = 19, x0 = 2, yBase = 174, W = x0 * 2 + L * 6, s;
     var noms = ['Relevé', 'Pas à pas', 'Par bloc', 'À la semaine', 'Relais', 'Acquis'];
-    function dessus(i) { return yBase - 32 - i * Hm; }
+    /* les noms des marches, en 12 px lisibles au téléphone : sur deux lignes quand ils ne tiennent pas en une */
+    var lignes = [['Relevé'], ['Pas', 'à pas'], ['Par', 'bloc'], ['À la', 'semaine'], ['Relais'], ['Acquis']];
+    function dessus(i) { return yBase - 38 - i * Hm; }
     var d = 'M' + x0 + ' ' + yBase;
     for (var i = 0; i < 6; i++) { d += 'V' + dessus(i) + 'H' + (x0 + (i + 1) * L); }
     d += 'V' + yBase + 'Z';
@@ -196,8 +199,10 @@
       if (courant) {
         s += '<rect x="' + (xa + 0.75) + '" y="' + (dessus(k) + 0.75) + '" width="' + (L - 1.5) + '" height="' + (yBase - dessus(k) - 1.5) + '" fill="' + (r.palier === 5 ? '#DCE8DF' : '#EFE9DB') + '"/>';
       }
-      s += '<text x="' + (xa + L / 2) + '" y="' + (yBase - 6) + '" text-anchor="middle" font-family="\'IBM Plex Mono\', ui-monospace, Consolas, monospace" font-weight="500" font-size="11" fill="' + (courant ? '#1F2A33' : '#55606B') + '">' + k + '</text>';
-      s += '<text x="' + (xa + L / 2) + '" y="' + (dessus(k) + 13) + '" text-anchor="middle" font-family="\'IBM Plex Sans\', system-ui, sans-serif" font-weight="' + (courant ? 600 : 400) + '" font-size="8.6" fill="' + (courant ? '#1F2A33' : '#55606B') + '">' + noms[k] + '</text>';
+      s += '<text x="' + (xa + L / 2) + '" y="' + (yBase - 6) + '" text-anchor="middle" font-family="\'IBM Plex Mono\', ui-monospace, Consolas, monospace" font-weight="500" font-size="13" fill="' + (courant ? '#1F2A33' : '#55606B') + '">' + k + '</text>';
+      for (var q = 0; q < lignes[k].length; q++) {
+        s += '<text x="' + (xa + L / 2) + '" y="' + (dessus(k) + 15 + q * 13) + '" text-anchor="middle" font-family="\'IBM Plex Sans\', system-ui, sans-serif" font-weight="' + (courant ? 600 : 400) + '" font-size="12" fill="' + (courant ? '#1F2A33' : '#55606B') + '">' + lignes[k][q] + '</text>';
+      }
     }
     s += '<path d="' + d + '" fill="none" stroke="#1F2A33" stroke-width="1.5" stroke-linejoin="round"/>';
     /* le cachet posé sur la marche */
@@ -206,7 +211,7 @@
     s += '<g transform="translate(' + (cx - 13) + ' ' + (cy - 13) + ') scale(0.54)"><g fill="' + (r.palier === 5 ? '#2F6B4A' : m.cachet.couleur) + '">' + f(0) + '</g>' +
       '<text x="24" y="31.5" text-anchor="middle" font-family="Spectral, Georgia, serif" font-weight="600" font-size="22" fill="#fff">' + m.prenom.charAt(0) + '</text></g>';
     if (r.demi) {
-      s += '<text x="' + (cx + 17) + '" y="' + (cy + 4) + '" font-family="\'IBM Plex Mono\', ui-monospace, monospace" font-size="11" font-weight="500" fill="#1F2A33">½</text>';
+      s += '<text x="' + (cx + 17) + '" y="' + (cy + 4) + '" font-family="\'IBM Plex Mono\', ui-monospace, monospace" font-size="13" font-weight="500" fill="#1F2A33">½</text>';
     }
     /* un retour : flèche descendante fine depuis la marche du dessus */
     if (r.retourRestant > 0 && r.palier < 5) {

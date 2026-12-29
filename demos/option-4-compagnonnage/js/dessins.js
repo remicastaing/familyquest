@@ -101,6 +101,10 @@
   // Une ferme : deux arbalétriers, un entrait, huit poteaux de deux assemblages.
   // En haut Compagnon, en bas Apprenti. Tenu : plein laiton. Sur une seule épaule
   // (ou moins que le seuil) : hachures. Sur personne : contour, vide.
+  function nomSansArticle(nom) {
+    var n = String(nom).replace(/^(la|le|les)\s+|^l['’]/i, "");
+    return n.charAt(0).toUpperCase() + n.slice(1);
+  }
   function charpente(etat, options) {
     var o = options || {}, ch = E.charpente(etat), s = [];
     s.push('<svg class="charpente" viewBox="4 0 336 200" role="img" aria-label="La Charpente : ' + ch.n +
@@ -141,7 +145,8 @@
         s.push("</g>");
       });
       s.push('<g class="ch-metier" transform="translate(' + (x + 8) + ' 157)"><g transform="scale(.8333)">' + PICTO[m.id] + "</g></g>");
-      s.push('<text class="ch-nom" x="' + (x + 18) + '" y="193" text-anchor="middle">' + esc(m.court) + "</text>");
+      // le nom du métier en entier, sans son article : « Table », « Linge », « Atelier »… (les trois lettres ne disaient rien)
+      s.push('<text class="ch-nom" x="' + (x + 18) + '" y="193" text-anchor="middle">' + esc(nomSansArticle(m.nom)) + "</text>");
     });
     s.push("</svg>");
     return s.join("");

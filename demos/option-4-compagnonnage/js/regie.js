@@ -25,17 +25,26 @@
       "<p>" + A.typo("On y suit pendant un an une famille fictive : Élodie Garnier, 36 ans, et son fils Tom, 9 ans. « Suivant ▶ » déroule leur récit pas à pas ; « Libre » laisse agir à leur place.") + "</p>" +
       '<button type="button" class="regie-btn regie-btn--suivant accueil-bouton" data-r="commencer">Commencer le récit ▶</button>';
   }
+  // Le chevron de la légende : vers le bas pour replier, retourné pour déplier.
+  var CHEVRON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
   function legende() {
     var el = document.getElementById("legende");
     el.className = "legende";
     if (st.mode !== "recit" || ui.regieRepliee) { el.hidden = true; el.innerHTML = ""; return; }
     if (ui.accueil && st.pas === 1) { accueil(el); return; }
-    if (ui.legendeFermee) { el.hidden = true; el.innerHTML = ""; return; }
     var p = D.RECIT[st.pas - 1];
     var texte = A.typo(esc(p.legende)).replace(/«[^»]*»/g, function (r) { return '<span class="legende-replique">' + r + "</span>"; });
     el.hidden = false;
-    el.innerHTML = '<p><span class="legende-pas">Pas ' + st.pas + "</span> " + texte + "</p>" +
-      '<button type="button" class="legende-fermer" data-r="fermer-legende" aria-label="Fermer la légende">×</button>';
+    // Repliée, la légende tient sur une ligne : le texte reste là, coupé, et un toucher la rouvre.
+    if (ui.legendeFermee) {
+      el.className = "legende legende--pliee";
+      el.innerHTML = '<button type="button" class="legende-ouvrir" data-r="ouvrir-legende" aria-expanded="false">' +
+        '<span class="regie-cache">Déplier la légende. </span><span class="legende-pas">Pas ' + st.pas + "</span>" +
+        '<span class="legende-extrait">' + texte + "</span>" + CHEVRON + "</button>";
+      return;
+    }
+    el.innerHTML = '<button type="button" class="legende-fermer" data-r="fermer-legende" aria-expanded="true" aria-label="Replier la légende">' + CHEVRON + "</button>" +
+      '<p><span class="legende-pas">Pas ' + st.pas + "</span> " + texte + "</p>";
   }
   function panneau() {
     var el = document.getElementById("regie-panneau");
@@ -99,11 +108,14 @@
     }
     else if (r === "jour") A.emettre({ type: "jour_suivant" });
     else if (r === "semaine") A.semaineSuivante();
-    else if (r === "fermer-legende") { ui.legendeFermee = true; rendre(); }
+    else if (r === "fermer-legende" || r === "ouvrir-legende") {
+      ui.legendeFermee = r === "fermer-legende"; rendre();
+      var b = document.querySelector("#legende button"); if (b) b.focus();      // le focus suit le bouton qui a changé
+    }
     else if (r === "replier") { ui.regieRepliee = true; ui.panneau = null; rendre(); }
     else if (r === "deplier") { ui.regieRepliee = false; rendre(); }
     else if (r === "panneau") { var p = el.getAttribute("data-panneau"); ui.panneau = ui.panneau === p ? null : (p || null); rendre(); }
-    else if (r === "famille") { A.oublier(); ui.panneau = null; ui.accueil = el.getAttribute("data-famille") === "garnier"; A.chargerFamille(el.getAttribute("data-famille")); }
+    else if (r === "famille") { A.oublier(); ui.panneau = null; ui.legendeFermee = false; ui.accueil = el.getAttribute("data-famille") === "garnier"; A.chargerFamille(el.getAttribute("data-famille")); }
   }
   function surChoix(ev) {
     if (!ev.target.getAttribute || ev.target.getAttribute("data-r") !== "aller-a" || !ev.target.value) return;

@@ -106,7 +106,6 @@
     st.etat = etatDuPas(n);
     st.mode = mode || "recit";
     ui.annonces = nouvellesTransmissions(etatDuPas(n - 1), st.etat);
-    ui.legendeFermee = false;
     if (n !== 1 || st.mode !== "recit") ui.accueil = false;
     racine.clearTimeout(minuterie); document.getElementById("avis").classList.remove("visible");
     mettreEnScene(n);

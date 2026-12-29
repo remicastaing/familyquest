@@ -125,9 +125,10 @@
       '<div class="charpente-pied"><p class="charpente-compte"><strong>' + ch.n + "</strong> sur 16</p>" +
       '<p class="charpente-devise">Rien ne repose sur un seul.</p></div>' +
       '<p class="charpente-detail">' + esc(phraseCharpente(ch)) + "</p>" +
-      '<p class="charpente-legende"><span class="lg lg--tenu"></span> tient sur ' + nb(ch.seuil) + " épaules " +
-      '<span class="lg lg--partiel"></span> sur ' + (ch.seuil === 2 ? "une seule" : "moins de " + nb(ch.seuil)) +
-      ' <span class="lg lg--vide"></span> sur personne.<span class="charpente-rangs">En haut, Compagnon ; en bas, Apprenti.</span></p></section>';
+      '<p class="charpente-legende"><span class="lg-item"><span class="lg lg--tenu"></span>tient sur ' + nb(ch.seuil) + " épaules</span> " +
+      '<span class="lg-item"><span class="lg lg--partiel"></span>sur ' + (ch.seuil === 2 ? "une seule" : "moins de " + nb(ch.seuil)) +
+      '</span> <span class="lg-item"><span class="lg lg--vide"></span>sur personne</span> ' +
+      '<span class="charpente-rangs">En haut, Compagnon ; en bas, Apprenti.</span></p></section>';
   }
   function plaque(pid, etatOcc) {
     var p = S().postes[pid], dbl = E.doublurePar(S(), pid), rel = S().semaine.releves[pid + "|" + S().date];
@@ -338,8 +339,8 @@
       h += '<div class="pli"><div class="pli-tete"><span class="pli-nom">' + esc(mod.nom) + "</span>" +
         '<span class="pli-compte">' + pl[p].n + " sur " + S().reglages.seuil_pli + "</span></div>" +
         '<div class="pli-ligne">' + X.grillePli(pl[p].n, S().reglages.seuil_pli) +
-        (pourquoi ? '<span class="pli-etat">' + pourquoi + "</span>"
-          : A.bouton("Fait aujourd'hui", "pli-cocher", { membre: m, pli: p }, { cls: "btn--plein" })) + "</div>" +
+        (pourquoi ? '<span class="pli-etat' + (code === "deja_coche" ? " pli-etat--coche" : "") + '">' + pourquoi + "</span>"
+          : A.bouton("Fait aujourd'hui", "pli-cocher", { membre: m, pli: p }, { cls: "btn--ligne" })) + "</div>" +
         '<p class="pli-quand"><span>' + esc(A.maj(D.MOMENTS[mod.moment].nom)) + ", " + esc(joursDits(pl[p].jours)) + ".</span>" +
         A.lien("Mettre de côté", "pli-de-cote", { membre: m, pli: p }, "lien--discret") + "</p></div>";
     });

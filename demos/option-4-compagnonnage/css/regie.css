@@ -1,80 +1,104 @@
 /* La régie du démonstrateur : distincte du produit, identique dans les cinq options.
- * Fond #1f2329, texte #f2f2f0, police système, 56 px de haut dépliée.
- * Sur téléphone, une ligne d'information fine la surmonte (décision notée au README).
+ * Fond #1f2329, texte #f2f2f0, police système, 56 px de haut dépliée, sur téléphone
+ * comme sur tablette. Sur téléphone, une ligne d'information fine surmonte les
+ * commandes : les boutons gardent une cible de 44 px, leur plaque visible en fait 34.
  */
 .legende, .regie, .regie-panneau, .regie-pastille {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: #f2f2f0;
 }
+.regie button, .regie select, .regie-panneau button, .regie-panneau select, .legende button, .regie-pastille {
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
 
-/* --- la légende du pas, juste au-dessus de la régie */
+/* --- la légende du pas, juste au-dessus de la régie : dépliée ou repliée sur une ligne */
 .legende {
   flex: none; position: relative; z-index: 5;
   background: #2b3038; border-top: 1px solid #454c57;
-  padding: 10px 52px 10px 14px;
+  padding: 8px 12px 9px;
   max-height: 27vh; overflow-y: auto;
 }
-.legende p { margin: 0; font-size: 14px; line-height: 1.45; max-width: 92ch; }
+.legende p { margin: 0; font-size: 13.5px; line-height: 1.42; max-width: 92ch; }
 .legende-pas {
   display: inline-block; margin-right: 6px; padding: 0 7px; border-radius: 3px;
-  background: #f2f2f0; color: #1f2329; font-size: 12px; font-weight: 700; line-height: 20px;
+  background: #f2f2f0; color: #1f2329; font-size: 12px; font-weight: 700; line-height: 19px; white-space: nowrap;
 }
 .legende-replique { color: #ffe6ad; }
+/* le bouton flotte à droite : le texte reprend toute la largeur dès la troisième ligne */
 .legende-fermer {
-  position: absolute; top: 2px; right: 2px; width: 44px; height: 44px;
-  background: none; border: 0; color: #f2f2f0; font-size: 24px; line-height: 1; cursor: pointer; border-radius: 6px;
+  float: right; width: 44px; height: 44px; margin: -8px -10px -12px 4px;
+  display: grid; place-items: center; padding: 0;
+  background: none; border: 0; color: #c9ced6; cursor: pointer; border-radius: 6px;
 }
+.legende-fermer:hover, .legende-ouvrir:hover { color: #fff; }
+.legende-fermer:active, .legende-ouvrir:active { background: #383e48; }
+.legende svg { display: block; flex: none; }
+.legende--pliee { padding: 0; overflow: hidden; }
+.legende-ouvrir {
+  display: flex; align-items: center; gap: 2px; width: 100%; height: 44px; padding: 0 10px 0 12px;
+  background: none; border: 0; color: #c9ced6; font: inherit; font-size: 13.5px; text-align: left; cursor: pointer;
+}
+.legende-extrait { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.legende-ouvrir svg { transform: rotate(180deg); margin-left: 8px; }
 
 /* --- l'accueil : montré une fois, avant le pas 1 */
-.legende--accueil { padding: 14px 14px 14px; max-height: 46vh; }
-.legende--accueil p + p { margin-top: 8px; }
-.legende .accueil-titre { font-size: 17px; font-weight: 700; }
+.legende--accueil { padding: 12px 14px 14px; max-height: 46vh; }
+.legende--accueil p + p { margin-top: 6px; }
+.legende .accueil-titre { font-size: 16px; font-weight: 700; line-height: 1.3; }
 .accueil-titre span { margin-left: 6px; font-size: 12px; font-weight: 400; color: #aab1bb; }
-.accueil-bouton { margin-top: 12px; padding: 0 16px; font-size: 14px; }
+.accueil-bouton { margin-top: 10px; padding: 0 16px; font-size: 14px; }
 
 /* --- la barre */
 .regie {
   flex: none; position: relative; z-index: 6;
   background: #1f2329; border-top: 1px solid #000;
-  display: flex; flex-direction: column; justify-content: center; gap: 0;
-  padding: 2px 8px 3px;
+  display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 16px;
+  height: 56px; padding: 0 12px;
 }
 .regie[hidden] { display: none; }
-.regie-info { display: flex; gap: 10px; align-items: baseline; font-size: 11.5px; line-height: 16px; white-space: nowrap; overflow: hidden; }
+.regie-info { display: flex; flex-direction: column; flex: none; font-size: 12px; line-height: 17px; white-space: nowrap; overflow: hidden; }
 .regie-etiquette { color: #aab1bb; }
-.regie-date { color: #f2f2f0; font-weight: 600; text-overflow: ellipsis; overflow: hidden; }
-.regie-commandes { display: flex; align-items: center; gap: 4px; min-height: 44px; }
+.regie-date { color: #f2f2f0; font-weight: 600; font-size: 13.5px; text-overflow: ellipsis; overflow: hidden; }
+.regie-commandes { display: flex; flex: 1; align-items: center; gap: 8px; min-height: 44px; }
 .regie-mode { display: inline-flex; border: 1px solid #5a626e; border-radius: 6px; overflow: hidden; flex: none; }
 .regie-mode button {
-  min-width: 46px; height: 44px; padding: 0 6px; background: none; border: 0; color: #c9ced6;
-  font: inherit; font-size: 13px; cursor: pointer;
+  min-width: 52px; height: 44px; padding: 0 10px; background: none; border: 0; color: #c9ced6;
+  font: inherit; font-size: 13.5px; cursor: pointer; transition: background-color .12s ease-out, color .12s ease-out;
 }
 .regie-mode button[aria-pressed="true"] { background: #f2f2f0; color: #1f2329; font-weight: 700; }
 .regie-btn {
-  min-width: 44px; height: 44px; padding: 0 7px; flex: none;
+  min-width: 44px; height: 44px; padding: 0 12px; flex: none;
   background: #343a44; border: 1px solid #5a626e; border-radius: 6px; color: #f2f2f0;
-  font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap;
+  font: inherit; font-size: 13.5px; cursor: pointer; white-space: nowrap;
+  transition: background-color .12s ease-out, border-color .12s ease-out;
 }
-.regie-btn:disabled { opacity: .38; cursor: default; }
 .regie-btn--suivant { background: #f2f2f0; color: #1f2329; border-color: #f2f2f0; font-weight: 700; }
+/* inactif : contour en tirets et texte atténué, mais lisible (6,5 sur le fond de la régie) */
+.regie-btn:disabled { background: transparent; border-style: dashed; border-color: #5a626e; color: #9aa1ab; font-weight: 400; cursor: default; }
 .regie-pas { min-width: 54px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; font-weight: 600; }
-.regie-mot { display: none; }
-.regie-btn--suivant .regie-mot { display: inline; }   /* « Suivant ▶ » reste écrit, même sur téléphone */
-.regie-large { display: none; }
-.regie-etroit { margin-left: auto; font-size: 20px; }
+.regie-large { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.regie-etroit { display: none; margin-left: auto; font-size: 20px; }
 .regie-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .regie-aller select {
   height: 44px; max-width: 150px; padding: 0 8px; background: #343a44; color: #f2f2f0;
-  border: 1px solid #5a626e; border-radius: 6px; font: inherit; font-size: 13.5px;
+  border: 1px solid #5a626e; border-radius: 6px; font: inherit; font-size: 13.5px; cursor: pointer;
 }
 .regie button:focus-visible, .regie select:focus-visible, .regie-panneau button:focus-visible,
-.regie-panneau select:focus-visible, .legende-fermer:focus-visible, .regie-pastille:focus-visible {
+.regie-panneau select:focus-visible, .legende button:focus-visible, .regie-pastille:focus-visible {
   outline: 3px solid #ffd27a; outline-offset: 1px;
 }
+.legende-ouvrir:focus-visible { outline-offset: -3px; }
+@media (hover: hover) {
+  .regie-btn:not(:disabled):not(.regie-btn--suivant):hover, .regie-aller select:hover { background: #3f4651; border-color: #7a8492; }
+  .regie-btn--suivant:not(:disabled):hover { background: #fff; }
+  .regie-mode button[aria-pressed="false"]:hover { background: #2f353e; color: #f2f2f0; }
+}
+.regie-btn:not(:disabled):not(.regie-btn--suivant):active { background: #4a515d; }
+.regie-btn--suivant:not(:disabled):active { background: #d9dadb; }
 
 /* --- le panneau intégré (réinitialiser, aller à… sur téléphone) */
 .regie-panneau {
-  position: absolute; z-index: 7; right: 8px; bottom: 76px; width: min(340px, calc(100% - 16px));
+  position: absolute; z-index: 7; right: 12px; bottom: 64px; width: min(340px, calc(100% - 16px));
   background: #1f2329; border: 1px solid #5a626e; border-radius: 10px; padding: 12px;
   display: flex; flex-direction: column; gap: 8px;
   box-shadow: 0 6px 0 rgba(0, 0, 0, .25);
@@ -84,7 +108,7 @@
 .regie-panneau-date { margin: 0; font-size: 13px; color: #c9ced6; }
 .regie-panneau .regie-btn { width: 100%; text-align: left; }
 .regie-panneau .regie-aller select { width: 100%; max-width: none; }
-.regie-btn--large { height: auto; padding: 9px 10px; line-height: 1.25; white-space: normal; font-weight: 700; }
+.regie-btn--large { height: auto; padding: 9px 12px; line-height: 1.25; white-space: normal; font-weight: 700; }
 .regie-btn--large small { display: block; font-weight: 400; font-size: 12.5px; color: #c9ced6; margin-top: 2px; }
 
 /* --- repliée : une pastille */
@@ -96,16 +120,47 @@
 .regie-pastille[hidden] { display: none; }
 
 @media (min-width: 720px) {
-  .regie { flex-direction: row; align-items: center; justify-content: flex-start; gap: 16px; height: 56px; padding: 0 12px; }
-  .regie-info { flex-direction: column; gap: 0; font-size: 12px; line-height: 17px; flex: none; }
-  .regie-date { font-size: 13.5px; }
-  .regie-commandes { flex: 1; gap: 8px; }
-  .regie-btn { padding: 0 12px; font-size: 13.5px; }
-  .regie-mode button { min-width: 52px; padding: 0 10px; font-size: 13.5px; }
-  .regie-mot { display: inline; }
-  .regie-large { display: flex; align-items: center; gap: 8px; margin-left: auto; }
-  .regie-etroit { display: none; }
-  .regie-panneau { bottom: 64px; right: 12px; }
-  .legende { padding-left: 16px; }
+  .legende { padding: 10px 16px 11px; }
+  .legende p { font-size: 14px; line-height: 1.45; }
+  .legende-fermer { margin-top: -6px; }
   .legende--accueil { padding: 16px; }
+  .legende .accueil-titre { font-size: 17px; }
+}
+
+/* --- téléphone : la même barre de 56 px, la mention et la date sur une ligne fine au-dessus des commandes */
+@media (max-width: 719.98px) {
+  .regie { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding: 1px 8px; }
+  .regie-info { flex-direction: row; gap: 8px; align-items: baseline; height: 14px; font-size: 11px; line-height: 14px; }
+  .regie-date { font-size: 11px; }
+  .regie-commandes { flex: none; gap: 4px; margin-top: -5px; }
+  .regie-large { display: none; }
+  .regie-etroit { display: inline-block; }
+  .regie-mot { display: none; }
+  .regie-btn--suivant .regie-mot { display: inline; }   /* « Suivant ▶ » reste écrit, même sur téléphone */
+  .regie-pas { padding-top: 4px; }
+
+  /* la cible fait 44 px, la plaque dessinée 34 : elle laisse la ligne d'information respirer */
+  .regie .regie-btn, .regie .regie-mode button {
+    position: relative; isolation: isolate; background: none; border: 0; padding: 4px 8px 0; font-size: 13px;
+  }
+  .regie .regie-btn::before, .regie .regie-mode::before, .regie .regie-mode button[aria-pressed="true"]::before {
+    content: ""; position: absolute; z-index: -1; inset: 7px 0 3px; border-radius: 6px;
+  }
+  .regie .regie-btn::before { background: #343a44; border: 1px solid #5a626e; transition: background-color .12s ease-out; }
+  .regie .regie-btn--suivant::before { background: #f2f2f0; border-color: #f2f2f0; }
+  .regie .regie-btn:disabled::before { background: transparent; border-style: dashed; }
+  .regie .regie-btn:not(:disabled):not(.regie-btn--suivant):active::before { background: #4a515d; }
+  .regie .regie-btn--suivant:not(:disabled):active::before { background: #d9dadb; }
+  .regie .regie-mode { position: relative; border: 0; overflow: visible; }
+  .regie .regie-mode::before { border: 1px solid #5a626e; pointer-events: none; z-index: 0; }
+  .regie .regie-mode button { min-width: 46px; }
+  .regie .regie-mode button[aria-pressed="true"] { background: none; }
+  .regie .regie-mode button[aria-pressed="true"]::before { background: #f2f2f0; }
+  .regie .regie-mode button:first-child::before { border-radius: 6px 0 0 6px; }
+  .regie .regie-mode button:last-child::before { border-radius: 0 6px 6px 0; }
+  .regie .regie-btn:focus-visible, .regie .regie-mode button:focus-visible { outline: none; }
+  .regie .regie-btn:focus-visible::before { outline: 3px solid #ffd27a; outline-offset: 0; }
+  .regie .regie-mode button:focus-visible::after { content: ""; position: absolute; inset: 7px 0 3px; border-radius: 6px; outline: 3px solid #ffd27a; }
+  .regie .regie-etroit { font-size: 20px; line-height: 1; }
+  .regie-panneau { right: 8px; }
 }

@@ -453,7 +453,7 @@
     s = CU.entete('Le Marché du dimanche', h(prenom(e.semaine.caissier)) + ' tient la Caisse ; ' + h(prenom(e.semaine.temoin)) + ' est Témoin.');
     s += '<ol class="temps" aria-label="Les sept temps du Marché">';
     for (var i = 1; i <= 7; i++) {
-      s += '<li class="temps__pas' + (i < n ? ' est-fait' : (i === n ? ' est-courant' : '')) + '"' + (i === n ? ' aria-current="step"' : '') + '><span class="temps__n chiffre">' + i + '</span><span class="temps__nom">' + TEMPS[i].nom + '</span></li>';
+      s += '<li class="temps__pas' + (i < n ? ' est-fait' : (i === n ? ' est-courant' : '')) + '"' + (i === n ? ' aria-current="step"' : '') + '><span class="temps__n chiffre">' + i + '</span><span class="temps__nom">' + TEMPS[i].nom + '</span>' + (i < n ? '<span class="hors-ecran"> — fait</span>' : '') + '</li>';
     }
     s += '</ol>';
     dit = t.dit;

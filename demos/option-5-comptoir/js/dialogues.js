@@ -32,7 +32,7 @@
       if (utilise >= m.total) { s += '<p class="sablier-zone__sonne">Il sonne.</p>'; }
     } else if (m.utilise > 0) {
       s += '<p class="sablier-zone__resultat">' + m.utilise + ' minutes. ' + (m.depassement > 0
-        ? (m.leve ? 'Règle levée aujourd\u2019hui : rien n\u2019est retiré.' : m.depassement + ' de trop' + (m.resteDemain != null ? ' : demain, il t\u2019en reste ' + m.resteDemain + '.' : '.'))
+        ? (m.leve ? 'Règle levée aujourd\u2019hui\u00a0: rien n\u2019est retiré.' : m.depassement + ' de trop' + (m.resteDemain != null ? '\u00a0: demain, il t\u2019en reste ' + m.resteDemain + '.' : '.'))
         : 'Il t\u2019en reste ' + m.reste + ' aujourd\u2019hui.') + '</p>';
     } else {
       s += '<p>Pas encore lancé aujourd\u2019hui.</p>';
